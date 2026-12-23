@@ -1,0 +1,11 @@
+.pageHeader {
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem);
+}
+
+.pageHeader h1 {
+  margin: 0 0 1rem;
+}
+
+.pageHeader p {
+  margin: 0;
+}

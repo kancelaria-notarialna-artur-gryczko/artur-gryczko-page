@@ -1,0 +1,58 @@
+.footer {
+  margin-top: var(--section);
+  padding-block: 3.5rem;
+  background: var(--tint);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
+  gap: 2rem 2.5rem;
+}
+
+.grid p,
+.grid address {
+  margin: 0;
+  font-style: normal;
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.brand strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.grid nav {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
+.grid a {
+  color: var(--ink);
+  text-decoration-color: var(--line-strong);
+}
+
+.grid a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

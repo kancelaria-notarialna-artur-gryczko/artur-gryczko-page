@@ -1,0 +1,71 @@
+.seal {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.disc {
+  fill: var(--bg);
+}
+
+.band {
+  transform-origin: 0 0;
+}
+
+.band path {
+  fill: none;
+  stroke: var(--seal);
+  stroke-width: 0.55;
+  stroke-dasharray: 1;
+  animation: draw 2.4s var(--ease-out) backwards;
+}
+
+.initials {
+  fill: var(--seal);
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 500;
+  text-anchor: middle;
+  letter-spacing: -0.02em;
+}
+
+.mark {
+  flex: none;
+}
+
+.mark path {
+  fill: none;
+  stroke: var(--seal);
+  stroke-width: 4.5;
+}
+
+.mark circle {
+  fill: var(--seal);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .band {
+      animation: turn linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 900px;
+    }
+
+    .band[data-reverse] {
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 70deg;
+  }
+}

@@ -1,0 +1,304 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3rem, 6vw, 4.5rem);
+}
+
+.intro h1 span {
+  display: block;
+  color: var(--brand);
+}
+
+.intro > :global(.lead) {
+  margin: 1.5rem 0 0;
+}
+
+.finder {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.matters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.matters a {
+  display: block;
+  padding-block: 0.25rem;
+}
+
+.matters a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.visual {
+  position: relative;
+}
+
+.heroPhoto {
+  height: clamp(24rem, 66vh, 39rem);
+}
+
+.seal {
+  position: absolute;
+  bottom: -2.25rem;
+  left: -3.5rem;
+  width: clamp(9.5rem, 15vw, 13rem);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin: 0;
+  padding-block: 1.75rem;
+  border-block: 1px solid var(--line);
+}
+
+.facts dt,
+.details dt {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.facts dd {
+  margin: 0.15rem 0 0;
+  font-weight: 550;
+}
+
+.facts a {
+  color: inherit;
+  text-decoration-color: var(--line-strong);
+}
+
+.facts a:hover {
+  text-decoration-color: currentColor;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 7vw, 6.5rem);
+  align-items: center;
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.about h2 {
+  margin-bottom: 1.25rem;
+}
+
+.about p {
+  margin: 0 0 1.25rem;
+}
+
+.details {
+  margin: 2rem 0 0;
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.services {
+  margin: 2.25rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.services li {
+  border-bottom: 1px solid var(--line);
+}
+
+.services a {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.5rem 2rem;
+  align-items: center;
+  padding-block: 1.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: padding 0.4s var(--ease-out);
+}
+
+.services a::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -1.25rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+  content: '';
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.services h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+}
+
+.services p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.services svg {
+  color: var(--brand);
+  transition: translate 0.4s var(--ease-out);
+}
+
+.services a:hover::before {
+  opacity: 1;
+}
+
+.services a:hover svg {
+  translate: 0.4rem 0;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  margin: 2.5rem 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.steps li {
+  counter-increment: step;
+}
+
+.steps li::before {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--seal);
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+  content: counter(step);
+}
+
+.steps h3 {
+  font-size: 1.5rem;
+}
+
+.steps p {
+  margin: 0.6rem 0 0;
+  color: var(--ink-soft);
+}
+
+.visit {
+  position: relative;
+}
+
+.townPhoto {
+  height: clamp(24rem, 52vw, 36rem);
+}
+
+.visitPanel {
+  position: absolute;
+  bottom: clamp(1.25rem, 3vw, 2.5rem);
+  left: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.visitPanel p {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.1875rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 1139px) {
+  .seal {
+    left: -2rem;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .about,
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroPhoto {
+    height: 22rem;
+  }
+
+  .seal {
+    right: 1rem;
+    left: auto;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portrait {
+    max-width: 26rem;
+  }
+
+  .services a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .services p {
+    grid-row: 2;
+  }
+
+  .services svg {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 560px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .townPhoto {
+    height: 18rem;
+  }
+
+  .visitPanel {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin: -4rem 0.75rem 0;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+}
