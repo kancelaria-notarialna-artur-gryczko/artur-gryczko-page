@@ -41,7 +41,12 @@ export function Footer() {
           © {year} Kancelaria Notarialna w{'\u00a0'}Olecku Artur{'\u00a0'}Gryczko
         </p>
         <AppLink to={paths.privacy}>Polityka prywatności</AppLink>
-        <p>Projekt i{'\u00a0'}wykonanie strony: Arseni{'\u00a0'}Lysak</p>
+        <p>
+          Projekt i{'\u00a0'}wykonanie strony:{' '}
+          <a href="https://www.linkedin.com/in/arseni-lysak-10lk/" target="_blank" rel="noreferrer">
+            Arseni{'\u00a0'}Lysak
+          </a>
+        </p>
       </div>
     </footer>
   )
