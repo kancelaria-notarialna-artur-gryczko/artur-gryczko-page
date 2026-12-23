@@ -50,14 +50,15 @@
 .mark path {
   fill: none;
   stroke: var(--mark-mid);
-  stroke-width: 4.5;
+  stroke-width: 4;
 }
 
-.ring:nth-child(1) path {
+/* Different shades within a band make its rotation visible. */
+.ring path:nth-child(1) {
   stroke: var(--mark-soft);
 }
 
-.ring:nth-child(3) path {
+.ring path:nth-child(3) {
   stroke: var(--mark-deep);
 }
 
@@ -72,10 +73,6 @@
 
   .ring:nth-child(2) {
     animation-direction: reverse;
-  }
-
-  .ring:nth-child(3) {
-    animation-duration: 40s;
   }
 }
 

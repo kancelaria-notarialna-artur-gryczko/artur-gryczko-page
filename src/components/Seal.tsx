@@ -4,7 +4,10 @@ import styles from './Seal.module.css'
 const outer = guillocheBand({ radius: 84, amplitude: 9, lobes: 36, strands: 4 })
 const middle = guillocheBand({ radius: 63, amplitude: 13, lobes: 18, strands: 5 })
 const inner = guillocheBand({ radius: 45, amplitude: 6, lobes: 24, strands: 3 })
-const markBand = guillocheBand({ radius: 72, amplitude: 20, lobes: 12, strands: 3 })
+const markBands = [
+  guillocheBand({ radius: 79, amplitude: 14, lobes: 10, strands: 4 }),
+  guillocheBand({ radius: 53, amplitude: 10, lobes: 8, strands: 4 }),
+]
 
 /** Decorative rosette in the style of the security patterns printed on official documents. */
 export function Seal() {
@@ -26,15 +29,18 @@ export function Seal() {
 }
 
 /**
- * Small version for the header and footer. Its rings turn constantly in opposite directions.
- * Each ring is its own SVG, so the browser can move it without redrawing it.
+ * Small version for the header and footer. Its two bands turn constantly in opposite directions.
+ * The strands of a band turn together: if they moved separately, they would line up now and then
+ * and form a gear. Each band is its own SVG, so the browser can move it without redrawing it.
  */
 export function SealMark({ size = 42 }: { size?: number }) {
   return (
     <span className={styles.mark} style={{ width: size, height: size }} aria-hidden="true">
-      {markBand.map((d) => (
-        <svg key={d} className={styles.ring} viewBox="-100 -100 200 200">
-          <path d={d} />
+      {markBands.map((band, i) => (
+        <svg key={i} className={styles.ring} viewBox="-100 -100 200 200">
+          {band.map((d) => (
+            <path key={d} d={d} />
+          ))}
         </svg>
       ))}
       <svg viewBox="-100 -100 200 200">
