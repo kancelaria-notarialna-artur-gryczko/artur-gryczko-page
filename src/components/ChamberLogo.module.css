@@ -4,7 +4,7 @@
   height: 2.75rem;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 620px) {
   .logo {
     height: 2rem;
   }

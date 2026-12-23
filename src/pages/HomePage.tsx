@@ -42,7 +42,8 @@ export function HomePage() {
       <section className={`container ${styles.hero}`}>
         <div className={styles.intro}>
           <h1>
-            {office.officeName} <span>{office.notary}</span>
+            <span className={styles.officeName}>{office.officeName}</span>{' '}
+            <span className={styles.notary}>{office.notary}</span>
           </h1>
           <p className="lead">
             {t('Akty notarialne, sprawy spadkowe, pełnomocnictwa i poświadczenia dla mieszkańców Olecka i okolic.')}

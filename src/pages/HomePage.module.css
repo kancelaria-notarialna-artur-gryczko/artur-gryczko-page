@@ -6,7 +6,14 @@
   padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3rem, 6vw, 4.5rem);
 }
 
-.intro h1 span {
+.officeName {
+  display: block;
+  margin-bottom: 0.2em;
+  font-size: 0.72em;
+  letter-spacing: 0;
+}
+
+.notary {
   display: block;
   color: var(--brand);
 }

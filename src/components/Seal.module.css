@@ -16,7 +16,7 @@
 .band path {
   fill: none;
   stroke: var(--seal);
-  stroke-width: 0.95;
+  stroke-width: 1.7;
   stroke-dasharray: 1;
   animation: draw 2.4s var(--ease-out) backwards;
 }

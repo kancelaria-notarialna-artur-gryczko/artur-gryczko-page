@@ -11,8 +11,8 @@ export function Footer() {
         <div className={styles.brand}>
           <SealMark />
           <p>
-            {office.officeName}
-            <strong>{office.notary}</strong>
+            <strong>{office.officeName}</strong>
+            <span className={styles.notary}>{office.notary}</span>
           </p>
         </div>
         <address>
