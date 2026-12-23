@@ -45,7 +45,7 @@ export const documentLists: DocumentList[] = [
   {
     id: 'dokumenty-spadek',
     title: 'Sprawa spadkowa',
-    keywords: 'spadek dziedziczenie odrzucenie dział zgon śmierć',
+    keywords: 'spadek akt poświadczenie dziedziczenie odrzucenie dział zgon śmierć',
     items: [
       t('Odpis aktu zgonu i numer PESEL osoby zmarłej'),
       t('Odpisy aktów urodzenia lub małżeństwa spadkobierców'),

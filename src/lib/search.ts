@@ -1,3 +1,4 @@
+import { abbreviations } from '../content/abbreviations.ts'
 import { documentLists, alwaysNeeded } from '../content/documents.ts'
 import { costParts, feeTable } from '../content/fees.ts'
 import { office } from '../content/office.ts'
@@ -106,8 +107,23 @@ function matchQuality(token: string, candidates: string[]): number {
   return 0.8 * Math.max(0, ...closeness)
 }
 
+const fullNames = new Map(Object.entries(abbreviations).map(([short, full]) => [words(short).join(''), words(full)]))
+const longestShortcut = Math.max(...[...fullNames.keys()].map((short) => short.length))
+
+/** Replaces shortcuts with the words they stand for, also when typed in pieces ("A.P.D.", "sp. z o.o."). */
+function expandShortcuts([...typed]: string[]): string[] {
+  const result: string[] = []
+  while (typed.length > 0) {
+    let count = Math.min(longestShortcut, typed.length)
+    while (count > 1 && !fullNames.has(typed.slice(0, count).join(''))) count--
+    const taken = typed.splice(0, count)
+    result.push(...(fullNames.get(taken.join('')) ?? taken))
+  }
+  return result
+}
+
 export function queryTokens(query: string): string[] {
-  const all = words(query)
+  const all = expandShortcuts(words(query))
   const meaningful = all.filter((token) => !IGNORED.has(token))
   return meaningful.length > 0 ? meaningful : all
 }

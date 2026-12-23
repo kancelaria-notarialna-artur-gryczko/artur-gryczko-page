@@ -30,10 +30,19 @@
 }
 
 .bar {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1.5rem;
   height: var(--header-bar-height);
+}
+
+.bar::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--seal);
+  content: '';
 }
 
 .brand {
@@ -138,6 +147,11 @@
   .nav,
   .search {
     display: none;
+  }
+
+  /* Here the line shares its place with the gray one under the header. */
+  .bar::after {
+    z-index: 1;
   }
 
   .themeSwitch {
