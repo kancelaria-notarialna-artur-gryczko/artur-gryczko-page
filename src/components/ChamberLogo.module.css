@@ -1,0 +1,14 @@
+.logo {
+  display: block;
+  width: auto;
+  height: 3.25rem;
+}
+
+/* The logo's dark gray lettering needs a light background. */
+:global([data-theme='dark']) .logo {
+  box-sizing: content-box;
+  height: 2.625rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: #f4f8f8;
+}

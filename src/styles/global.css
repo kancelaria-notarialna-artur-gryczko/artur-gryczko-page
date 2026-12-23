@@ -13,6 +13,9 @@
   --brand-hover: #143f47;
   --on-brand: #ffffff;
   --seal: #a32e2a;
+  --mark-deep: #17507a;
+  --mark-mid: #2b7aa8;
+  --mark-soft: #6aa9cc;
   --highlight: #cfe3e4;
   --focus-halo: rgb(28 86 96 / 0.18);
   --contour-deep: #a6c5c8;
@@ -28,7 +31,8 @@
   --radius-lg: 20px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --section: clamp(4.5rem, 10vw, 8rem);
-  --header-height: 5rem;
+  --header-bar-height: 4.75rem;
+  --header-height: 7.25rem;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -48,12 +52,23 @@
   --brand-hover: #b4e0e4;
   --on-brand: #0d181c;
   --seal: #ea8a80;
+  --mark-deep: #a9d3ec;
+  --mark-mid: #6fb0d8;
+  --mark-soft: #41809f;
   --highlight: #24434b;
   --focus-halo: rgb(146 205 211 / 0.25);
   --contour-deep: #29505a;
   --contour-line: rgb(146 205 211 / 0.2);
   --shadow: 0 8px 24px -8px rgb(0 0 0 / 0.5);
   --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.7);
+}
+
+/* Below this width the menu is behind a button, so the header has one row. */
+@media (max-width: 899px) {
+  :root {
+    --header-bar-height: 5rem;
+    --header-height: 5rem;
+  }
 }
 
 *,

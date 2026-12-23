@@ -15,14 +15,22 @@
 
 .band path {
   fill: none;
-  stroke: var(--seal);
+  stroke: var(--mark-mid);
   stroke-width: 0.55;
   stroke-dasharray: 1;
   animation: draw 2.4s var(--ease-out) backwards;
 }
 
+.band:nth-of-type(1) path {
+  stroke: var(--mark-deep);
+}
+
+.band:nth-of-type(2) path {
+  stroke: var(--mark-soft);
+}
+
 .initials {
-  fill: var(--seal);
+  fill: var(--mark-deep);
   font-family: var(--font-display);
   font-size: 40px;
   font-weight: 500;
@@ -36,12 +44,16 @@
 
 .mark path {
   fill: none;
-  stroke: var(--seal);
+  stroke: var(--mark-mid);
   stroke-width: 4.5;
 }
 
+.mark path:first-child {
+  stroke: var(--mark-soft);
+}
+
 .mark circle {
-  fill: var(--seal);
+  fill: var(--mark-deep);
 }
 
 @keyframes draw {
