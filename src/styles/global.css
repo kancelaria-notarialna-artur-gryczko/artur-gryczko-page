@@ -11,6 +11,8 @@
   --line-field: #6f8b91;
   --brand: #1c5660;
   --brand-hover: #143f47;
+  --button: var(--brand);
+  --button-hover: var(--brand-hover);
   --on-brand: #ffffff;
   --seal: #a32e2a;
   --mark-deep: #1a1e8a;
@@ -40,27 +42,29 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #0d181c;
-  --surface: #15252b;
-  --tint: #14242a;
-  --ink: #e5eeee;
-  --ink-soft: #a2b7bc;
-  --line: #263c43;
-  --line-strong: #44616a;
-  --line-field: #6d8b93;
-  --brand: #92cdd3;
-  --brand-hover: #b4e0e4;
-  --on-brand: #0d181c;
-  --seal: #ea8a80;
-  --mark-deep: #b3b6ff;
-  --mark-mid: #8186f7;
-  --mark-soft: #5a60e6;
-  --highlight: #24434b;
-  --focus-halo: rgb(146 205 211 / 0.25);
-  --contour-deep: #29505a;
-  --contour-line: rgb(146 205 211 / 0.2);
-  --shadow: 0 8px 24px -8px rgb(0 0 0 / 0.5);
-  --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.7);
+  --bg: #0a0a0a;
+  --surface: #171717;
+  --tint: #131315;
+  --ink: #fafafa;
+  --ink-soft: #a6a6a6;
+  --line: #262626;
+  --line-strong: #404040;
+  --line-field: #737373;
+  --brand: #3b86ff;
+  --brand-hover: #7db0ff;
+  --button: #0065fc;
+  --button-hover: #0057d9;
+  --on-brand: #ffffff;
+  --seal: #3b86ff;
+  --mark-deep: #a9cbff;
+  --mark-mid: #3b86ff;
+  --mark-soft: #0065fc;
+  --highlight: #0b3a82;
+  --focus-halo: rgb(0 101 252 / 0.35);
+  --contour-deep: #0c2f66;
+  --contour-line: rgb(59 134 255 / 0.28);
+  --shadow: 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.8);
 }
 
 /* Below this width the menu is behind a button, so the header has one row. */
@@ -133,7 +137,7 @@ main:focus {
 }
 
 ::selection {
-  background: var(--brand);
+  background: var(--button);
   color: var(--on-brand);
 }
 
@@ -160,9 +164,9 @@ main:focus {
   gap: 0.6rem;
   min-height: 3.125rem;
   padding: 0.6rem 1.4rem;
-  border: 1px solid var(--brand);
+  border: 1px solid var(--button);
   border-radius: var(--radius);
-  background: var(--brand);
+  background: var(--button);
   color: var(--on-brand);
   font: inherit;
   font-weight: 550;
@@ -175,8 +179,8 @@ main:focus {
 }
 
 .button:hover {
-  border-color: var(--brand-hover);
-  background: var(--brand-hover);
+  border-color: var(--button-hover);
+  background: var(--button-hover);
 }
 
 .button.quiet {
@@ -242,7 +246,7 @@ main:focus {
   left: 0.75rem;
   padding: 0.6rem 1rem;
   border-radius: var(--radius-sm);
-  background: var(--brand);
+  background: var(--button);
   color: var(--on-brand);
   translate: 0 -200%;
 }
