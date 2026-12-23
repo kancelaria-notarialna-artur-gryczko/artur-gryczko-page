@@ -16,17 +16,13 @@
 .band path {
   fill: none;
   stroke: var(--mark-mid);
-  stroke-width: 0.55;
+  stroke-width: 0.7;
   stroke-dasharray: 1;
   animation: draw 2.4s var(--ease-out) backwards;
 }
 
-.band:nth-of-type(1) path {
+.band:nth-of-type(odd) path {
   stroke: var(--mark-deep);
-}
-
-.band:nth-of-type(2) path {
-  stroke: var(--mark-soft);
 }
 
 .initials {
@@ -39,7 +35,16 @@
 }
 
 .mark {
+  position: relative;
+  display: block;
   flex: none;
+}
+
+.mark svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .mark path {
@@ -48,12 +53,36 @@
   stroke-width: 4.5;
 }
 
-.mark path:first-child {
+.ring:nth-child(1) path {
   stroke: var(--mark-soft);
+}
+
+.ring:nth-child(3) path {
+  stroke: var(--mark-deep);
 }
 
 .mark circle {
   fill: var(--mark-deep);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring {
+    animation: spin 24s linear infinite;
+  }
+
+  .ring:nth-child(2) {
+    animation-direction: reverse;
+  }
+
+  .ring:nth-child(3) {
+    animation-duration: 40s;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
 }
 
 @keyframes draw {

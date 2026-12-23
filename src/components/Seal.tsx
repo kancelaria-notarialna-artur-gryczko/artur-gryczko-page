@@ -25,14 +25,21 @@ export function Seal() {
   )
 }
 
-/** Small version for the header and footer. */
+/**
+ * Small version for the header and footer. Its rings turn constantly in opposite directions.
+ * Each ring is its own SVG, so the browser can move it without redrawing it.
+ */
 export function SealMark({ size = 42 }: { size?: number }) {
   return (
-    <svg className={styles.mark} width={size} height={size} viewBox="-100 -100 200 200" aria-hidden="true">
+    <span className={styles.mark} style={{ width: size, height: size }} aria-hidden="true">
       {markBand.map((d) => (
-        <path key={d} d={d} />
+        <svg key={d} className={styles.ring} viewBox="-100 -100 200 200">
+          <path d={d} />
+        </svg>
       ))}
-      <circle r="34" />
-    </svg>
+      <svg viewBox="-100 -100 200 200">
+        <circle r="34" />
+      </svg>
+    </span>
   )
 }

@@ -38,7 +38,7 @@
   text-decoration: none;
 }
 
-.brand > span {
+.brand > span:last-child {
   display: grid;
 }
 
