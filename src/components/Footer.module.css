@@ -1,6 +1,6 @@
 .footer {
   margin-top: var(--section);
-  padding-block: 3.5rem;
+  padding-block: 3.5rem 1.5rem;
   background: var(--tint);
 }
 
@@ -43,6 +43,14 @@
 
 .grid a:hover {
   text-decoration-color: currentColor;
+}
+
+.credit {
+  margin-block: 3rem 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
 }
 
 @media (max-width: 900px) {

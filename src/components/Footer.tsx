@@ -33,6 +33,7 @@ export function Footer() {
           ))}
         </nav>
       </div>
+      <p className={`container ${styles.credit}`}>Projekt i{'\u00a0'}wykonanie strony: Arseni Lysak</p>
     </footer>
   )
 }
