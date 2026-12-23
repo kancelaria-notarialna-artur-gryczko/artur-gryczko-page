@@ -19,7 +19,7 @@
 }
 
 .sideNav a[aria-current] {
-  border-color: var(--seal);
+  border-color: var(--brand);
   color: var(--ink);
   font-weight: 550;
 }

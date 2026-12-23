@@ -12,7 +12,7 @@ export const pageMeta: Record<PageKey, { title: string | null; description: stri
   home: {
     title: null,
     description:
-      'Kancelaria Notarialna w Olecku Artur Gryczko, ul. 1 Maja 3/f. Akty notarialne, sprawy spadkowe, pełnomocnictwa i poświadczenia.',
+      'KANCELARIA Notarialna w Olecku Artur Gryczko, ul. 1 Maja 3/f. Akty notarialne, sprawy spadkowe, pełnomocnictwa i poświadczenia.',
   },
   contact: {
     title: 'Lokalizacja i kontakt',

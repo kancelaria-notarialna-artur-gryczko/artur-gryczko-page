@@ -1,29 +1,29 @@
 :root {
   color-scheme: light;
 
-  --bg: #f4f8f8;
+  --bg: #f5f7fa;
   --surface: #ffffff;
-  --tint: #e4eeee;
-  --ink: #11262c;
-  --ink-soft: #48616a;
-  --line: #d2dfe0;
-  --line-strong: #a9bec1;
-  --line-field: #6f8b91;
-  --brand: #1c5660;
-  --brand-hover: #143f47;
+  --tint: #e6ebf4;
+  --ink: #141c2b;
+  --ink-soft: #4b586e;
+  --line: #d5dce8;
+  --line-strong: #adb9cd;
+  --line-field: #7282a0;
+  --brand: #0057d9;
+  --brand-hover: #0044ad;
   --button: var(--brand);
   --button-hover: var(--brand-hover);
   --on-brand: #ffffff;
-  --seal: #a32e2a;
+  --seal: #dc143c;
   --mark-deep: #1a1e8a;
   --mark-mid: #272dc4;
   --mark-soft: #565ce0;
-  --highlight: #cfe3e4;
-  --focus-halo: rgb(28 86 96 / 0.18);
-  --contour-deep: #a6c5c8;
-  --contour-line: rgb(28 86 96 / 0.24);
-  --shadow: 0 1px 2px rgb(17 38 44 / 0.04), 0 8px 24px -8px rgb(17 38 44 / 0.12);
-  --shadow-lg: 0 2px 6px rgb(17 38 44 / 0.05), 0 24px 48px -16px rgb(17 38 44 / 0.24);
+  --highlight: #d3e1fb;
+  --focus-halo: rgb(0 87 217 / 0.18);
+  --contour-deep: #a9c3ee;
+  --contour-line: rgb(0 87 217 / 0.22);
+  --shadow: 0 1px 2px rgb(20 28 43 / 0.04), 0 8px 24px -8px rgb(20 28 43 / 0.12);
+  --shadow-lg: 0 2px 6px rgb(20 28 43 / 0.05), 0 24px 48px -16px rgb(20 28 43 / 0.24);
 
   --font-display: 'Brygada 1918 Variable', Georgia, serif;
   --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
@@ -55,7 +55,7 @@
   --button: #0065fc;
   --button-hover: #0057d9;
   --on-brand: #ffffff;
-  --seal: #3b86ff;
+  --seal: #dc143c;
   --mark-deep: #a9cbff;
   --mark-mid: #3b86ff;
   --mark-soft: #0065fc;
@@ -223,7 +223,7 @@ main:focus {
   left: 0.2rem;
   width: 0.8rem;
   height: 0.4rem;
-  border: solid var(--seal);
+  border: solid var(--brand);
   border-width: 0 0 1.75px 1.75px;
   content: '';
   rotate: -45deg;

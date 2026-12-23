@@ -15,18 +15,14 @@
 
 .band path {
   fill: none;
-  stroke: var(--mark-mid);
-  stroke-width: 0.7;
+  stroke: var(--seal);
+  stroke-width: 0.95;
   stroke-dasharray: 1;
   animation: draw 2.4s var(--ease-out) backwards;
 }
 
-.band:nth-of-type(even) path {
-  stroke: var(--mark-deep);
-}
-
 .initials {
-  fill: var(--mark-deep);
+  fill: var(--seal);
   font-family: var(--font-display);
   font-size: 40px;
   font-weight: 500;
