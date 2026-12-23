@@ -29,13 +29,14 @@ export function Seal() {
 }
 
 /**
- * Small version for the header and footer. Its two bands turn constantly in opposite directions.
+ * Small version for the header and footer. It pulses, and its two bands turn constantly in
+ * opposite directions. Set `--mark-size` on a parent to change its size.
  * The strands of a band turn together: if they moved separately, they would line up now and then
  * and form a gear. Each band is its own SVG, so the browser can move it without redrawing it.
  */
-export function SealMark({ size = 42 }: { size?: number }) {
+export function SealMark() {
   return (
-    <span className={styles.mark} style={{ width: size, height: size }} aria-hidden="true">
+    <span className={styles.mark} aria-hidden="true">
       {markBands.map((band, i) => (
         <svg key={i} className={styles.ring} viewBox="-100 -100 200 200">
           {band.map((d) => (

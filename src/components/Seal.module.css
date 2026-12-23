@@ -38,6 +38,8 @@
   position: relative;
   display: block;
   flex: none;
+  width: var(--mark-size, 2.625rem);
+  height: var(--mark-size, 2.625rem);
 }
 
 .mark svg {
@@ -67,6 +69,15 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .mark {
+    animation: pulse 1.6s ease-in-out infinite alternate;
+  }
+
+  /* The center beats a little stronger than the rings around it. */
+  .mark svg:last-child {
+    animation: pulse-center 1.6s ease-in-out infinite alternate;
+  }
+
   .ring {
     animation: spin 24s linear infinite;
   }
@@ -79,6 +90,26 @@
 @keyframes spin {
   to {
     rotate: 360deg;
+  }
+}
+
+@keyframes pulse {
+  from {
+    scale: 0.93;
+  }
+
+  to {
+    scale: 1.07;
+  }
+}
+
+@keyframes pulse-center {
+  from {
+    scale: 0.82;
+  }
+
+  to {
+    scale: 1.12;
   }
 }
 

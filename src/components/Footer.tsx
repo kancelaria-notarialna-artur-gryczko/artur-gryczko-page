@@ -9,7 +9,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.grid}`}>
         <div className={styles.brand}>
-          <SealMark size={56} />
+          <SealMark />
           <p>
             {office.officeName}
             <strong>{office.notary}</strong>

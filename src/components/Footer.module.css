@@ -17,6 +17,8 @@
 }
 
 .brand {
+  --mark-size: 3.5rem;
+
   display: flex;
   align-items: flex-start;
   gap: 1rem;
