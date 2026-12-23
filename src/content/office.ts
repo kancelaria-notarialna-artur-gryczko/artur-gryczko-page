@@ -1,6 +1,7 @@
 export const office = {
   name: 'KANCELARIA NOTARIALNA W\u00a0OLECKU Artur Gryczko',
   officeName: 'KANCELARIA NOTARIALNA W\u00a0OLECKU',
+  notaryTitle: 'NOTARIUSZ',
   notary: 'Artur Gryczko',
   street: 'ul.\u00a01\u00a0Maja\u00a03/f',
   city: '19-400\u00a0Olecko',

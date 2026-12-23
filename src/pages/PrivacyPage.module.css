@@ -1,0 +1,21 @@
+.text p,
+.text li {
+  max-width: 68ch;
+}
+
+.text h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+}
+
+.text section + section {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.text ul + p {
+  margin-top: 1.5rem;
+}
+
+.purposes {
+  composes: costs from './DocumentsPage.module.css';
+}

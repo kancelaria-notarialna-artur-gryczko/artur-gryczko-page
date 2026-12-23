@@ -3,6 +3,7 @@ export const paths = {
   contact: '/lokalizacja-i-kontakt',
   services: '/czynnosci-notarialne',
   documents: '/dokumenty-i-oplaty',
+  privacy: '/polityka-prywatnosci',
 } as const
 
 export type PageKey = keyof typeof paths
@@ -28,6 +29,11 @@ export const pageMeta: Record<PageKey, { title: string | null; description: stri
     title: 'Dokumenty i opłaty',
     description:
       'Jakie dokumenty przygotować na wizytę u notariusza w Olecku i z czego składa się koszt czynności notarialnej.',
+  },
+  privacy: {
+    title: 'Polityka prywatności',
+    description:
+      'Jakie dane osobowe przetwarza Kancelaria Notarialna w Olecku, w jakim celu i jak długo, oraz jakie prawa przysługują klientom.',
   },
 }
 

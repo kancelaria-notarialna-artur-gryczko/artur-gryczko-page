@@ -29,7 +29,9 @@ export function ContactPage() {
             {office.email}
           </a>
           <address>
-            {office.name}
+            {office.officeName}
+            <br />
+            {office.notaryTitle} {office.notary}
             <br />
             {office.street}
             <br />

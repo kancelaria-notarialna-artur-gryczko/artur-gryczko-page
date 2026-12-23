@@ -1,8 +1,11 @@
 import { office } from '../content/office.ts'
-import { navigation } from '../content/pages.ts'
+import { navigation, paths } from '../content/pages.ts'
 import { AppLink } from './AppLink.tsx'
 import styles from './Footer.module.css'
+import { NotaryName } from './NotaryName.tsx'
 import { SealMark } from './Seal.tsx'
+
+const year = new Date().getFullYear()
 
 export function Footer() {
   return (
@@ -12,7 +15,7 @@ export function Footer() {
           <SealMark />
           <p>
             <strong>{office.officeName}</strong>
-            <span className={styles.notary}>{office.notary}</span>
+            <NotaryName className={styles.notary} />
           </p>
         </div>
         <address>
@@ -33,7 +36,13 @@ export function Footer() {
           ))}
         </nav>
       </div>
-      <p className={`container ${styles.credit}`}>Projekt i{'\u00a0'}wykonanie strony: Arseni Lysak</p>
+      <div className={`container ${styles.credit}`}>
+        <p>
+          © {year} Kancelaria Notarialna w{'\u00a0'}Olecku Artur{'\u00a0'}Gryczko
+        </p>
+        <AppLink to={paths.privacy}>Polityka prywatności</AppLink>
+        <p>Projekt i{'\u00a0'}wykonanie strony: Arseni{'\u00a0'}Lysak</p>
+      </div>
     </footer>
   )
 }

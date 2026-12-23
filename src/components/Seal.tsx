@@ -23,7 +23,7 @@ export function Seal() {
     <div className={styles.seal} aria-hidden="true">
       <svg viewBox="-100 -100 200 200">
         <circle className={styles.disc} r="99" />
-        <text className={styles.initials} y="13">
+        <text className={styles.initials} y="13.7">
           AG
         </text>
       </svg>

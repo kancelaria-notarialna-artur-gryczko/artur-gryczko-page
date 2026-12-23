@@ -26,7 +26,7 @@
   --shadow: 0 1px 2px rgb(20 28 43 / 0.04), 0 8px 24px -8px rgb(20 28 43 / 0.12);
   --shadow-lg: 0 2px 6px rgb(20 28 43 / 0.05), 0 24px 48px -16px rgb(20 28 43 / 0.24);
 
-  --font-display: 'Brygada 1918 Variable', Georgia, serif;
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
   --font-body: 'Hanken Grotesk Variable', system-ui, sans-serif;
 
   --radius-sm: 7px;
@@ -103,7 +103,7 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.012em;
   text-wrap: balance;

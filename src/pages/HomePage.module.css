@@ -6,16 +6,26 @@
   padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3rem, 6vw, 4.5rem);
 }
 
+/* Both lines scale with the column, so neither of them ever wraps. */
+.intro h1 {
+  container-type: inline-size;
+}
+
 .officeName {
   display: block;
-  margin-bottom: 0.2em;
-  font-size: 0.72em;
+  margin-bottom: 0.3em;
+  font-size: min(5.3cqi, 2.375rem);
   letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .notary {
+  /* "NOTARIUSZ": the first size is for large screens, the second for phones. */
+  --notary-title-size: min(1.25rem, 0.55rem + 0.9vw);
+
   display: block;
   color: var(--brand);
+  font-size: min(0.6em, 7.8cqi);
 }
 
 .intro > :global(.lead) {
@@ -202,6 +212,7 @@
   color: var(--brand);
   font-family: var(--font-display);
   font-size: 3rem;
+  font-weight: 600;
   line-height: 1;
   content: counter(step);
 }

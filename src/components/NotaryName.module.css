@@ -1,0 +1,12 @@
+.name {
+  white-space: nowrap;
+}
+
+.title {
+  /* On the exact baseline the small caps look too low next to the large name. */
+  position: relative;
+  top: -1px;
+  color: var(--ink-soft);
+  font-size: var(--notary-title-size);
+  letter-spacing: 0.04em;
+}

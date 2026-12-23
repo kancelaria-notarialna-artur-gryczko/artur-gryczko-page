@@ -80,6 +80,10 @@ const entries: Entry[] = [
     'adres ulica gdzie lokalizacja parking samochód siedziba',
     `${office.street} ${office.city}`,
   ),
+  entry(
+    { title: 'Polityka prywatności', section: 'Strona', to: paths.privacy },
+    'rodo dane osobowe cookies ciasteczka prywatność administrator',
+  ),
 ]
 
 function sharedPrefix(a: string, b: string): number {

@@ -6,6 +6,7 @@ import { AppLink } from './AppLink.tsx'
 import { ChamberLogo } from './ChamberLogo.tsx'
 import styles from './Header.module.css'
 import { Icon } from './Icon.tsx'
+import { NotaryName } from './NotaryName.tsx'
 import { SealMark } from './Seal.tsx'
 import { SearchBox } from './SearchBox.tsx'
 import { ThemeSwitch } from './ThemeSwitch.tsx'
@@ -40,11 +41,11 @@ export function Header() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.bar}`}>
-        <AppLink to={paths.home} className={styles.brand} aria-label={`${office.name}, strona główna`} onClick={close}>
+        <AppLink to={paths.home} className={styles.brand} aria-label={`${office.officeName} ${office.notaryTitle} ${office.notary}, strona główna`} onClick={close}>
           <SealMark />
           <span>
             <span className={styles.officeName}>{office.officeName}</span>
-            <span className={styles.notary}>{office.notary}</span>
+            <NotaryName className={styles.notary} />
           </span>
         </AppLink>
 

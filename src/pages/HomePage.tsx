@@ -1,6 +1,7 @@
 import { AppLink } from '../components/AppLink.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { Missing } from '../components/Missing.tsx'
+import { NotaryName } from '../components/NotaryName.tsx'
 import { Photo } from '../components/Photo.tsx'
 import { Seal } from '../components/Seal.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
@@ -43,7 +44,7 @@ export function HomePage() {
         <div className={styles.intro}>
           <h1>
             <span className={styles.officeName}>{office.officeName}</span>{' '}
-            <span className={styles.notary}>{office.notary}</span>
+            <NotaryName className={styles.notary} />
           </h1>
           <p className="lead">
             {t('Akty notarialne, sprawy spadkowe, pełnomocnictwa i poświadczenia dla mieszkańców Olecka i okolic.')}
