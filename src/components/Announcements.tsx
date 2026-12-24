@@ -1,41 +1,31 @@
-import { useEffect, useState } from 'react'
-import { announcementsOn, officeToday } from '../content/announcements.ts'
+import { paths } from '../content/pages.ts'
+import { excerpt } from '../lib/text.ts'
+import { useAnnouncements } from '../lib/useAnnouncements.ts'
 import styles from './Announcements.module.css'
+import { AppLink } from './AppLink.tsx'
+import { Icon } from './Icon.tsx'
 
-const SHOWN_AT_FIRST = 2
+const SHOWN = 2
 
-/** The current announcements. Renders nothing when there are none. */
+/** The latest announcements. The whole box leads to the news page. Renders nothing when there are none. */
 export function Announcements() {
-  const [today, setToday] = useState(officeToday)
-  const [showAll, setShowAll] = useState(false)
-
-  // A page left open past midnight catches up when the visitor returns to it.
-  useEffect(() => {
-    const update = () => setToday(officeToday())
-    document.addEventListener('visibilitychange', update)
-    return () => document.removeEventListener('visibilitychange', update)
-  }, [])
-
-  const current = announcementsOn(today)
-  if (current.length === 0) return null
-
-  const shown = showAll ? current : current.slice(0, SHOWN_AT_FIRST)
+  const announcements = useAnnouncements()
+  if (announcements.length === 0) return null
 
   return (
-    <section className={styles.announcements} aria-label="Ogłoszenia">
+    <section className={styles.announcements} aria-label="Aktualności">
       <ul>
-        {shown.map(({ id, title, text }) => (
+        {announcements.slice(0, SHOWN).map(({ id, title, plain }) => (
           <li key={id}>
             <h2>{title}</h2>
-            {text && <p>{text}</p>}
+            {plain && <p>{excerpt(plain, 150)}</p>}
           </li>
         ))}
       </ul>
-      {current.length > SHOWN_AT_FIRST && (
-        <button type="button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
-          {showAll ? 'Pokaż mniej' : `Pokaż wszystkie (${current.length})`}
-        </button>
-      )}
+      <AppLink to={paths.news}>
+        Więcej w{'\u00a0'}aktualnościach
+        <Icon name="arrow" size={18} />
+      </AppLink>
     </section>
   )
 }

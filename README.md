@@ -15,7 +15,7 @@ All text lives in `src/content/`. Search picks up changes automatically.
 
 - `office.ts`: name, address, phone, e-mail
 - `opening-hours.json`: opening hours
-- `announcements/`: announcements on the home page, one file each
+- `announcements/`: announcements (Aktualności), one file each
 - `services.ts`: notarial acts (Czynności notarialne)
 - `documents.ts`: document checklists
 - `fees.ts`: fees
@@ -30,9 +30,13 @@ Announcements and opening hours can be edited in forms at https://app.pagescms.o
 `.pages.yml` describes the forms. Every save is a commit to `main`, so it is live after about a
 minute. Run `git pull` before working locally to get these commits.
 
-Every announcement needs both dates. It is shown from its "Pokaż od" day to the end of its
-"Pokaż do" day, in Polish time, and then disappears by itself. With no current announcements, the
-box on the home page disappears too.
+An announcement is shown from its "Pokaż od" day for the chosen period, or until the end of the
+exact last day when one is given, in Polish time. Without either it is shown for 3 months. Then it
+disappears from the whole site by itself. The file stays in the folder until someone deletes it.
+
+The box on the home page shows the start of the two newest announcements and disappears when there
+are none. The Aktualności page shows the three newest ones and a button for the older ones.
+`announcementTexts.ts` converts their text from Markdown to HTML during the build.
 
 ## Hosting
 

@@ -17,7 +17,7 @@
   display: none;
 }
 
-.disclosure h3 {
+.disclosure summary :is(h2, h3) {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1.125rem;
@@ -27,7 +27,7 @@
   transition: color 0.2s;
 }
 
-.disclosure summary:hover h3 {
+.disclosure summary:hover :is(h2, h3) {
   color: var(--brand);
 }
 
@@ -68,4 +68,43 @@
 
 .content > :last-child {
   margin-bottom: 0;
+}
+
+.dated {
+  --date-width: 11rem;
+}
+
+.dated summary {
+  display: grid;
+  grid-template-columns: var(--date-width) minmax(0, 1fr) auto;
+  gap: 0;
+}
+
+.dated summary :is(h2, h3) {
+  padding-right: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.dated time {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+.dated .content {
+  margin-left: var(--date-width);
+}
+
+@media (max-width: 700px) {
+  .dated {
+    --date-width: 0;
+  }
+
+  .dated summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .dated time {
+    grid-column: 1 / -1;
+    font-size: 0.9375rem;
+  }
 }

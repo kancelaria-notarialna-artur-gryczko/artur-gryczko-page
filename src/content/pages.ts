@@ -3,6 +3,7 @@ export const paths = {
   contact: '/lokalizacja-i-kontakt',
   services: '/czynnosci-notarialne',
   documents: '/dokumenty-i-oplaty',
+  news: '/aktualnosci',
   privacy: '/polityka-prywatnosci',
 } as const
 
@@ -30,6 +31,11 @@ export const pageMeta: Record<PageKey, { title: string | null; description: stri
     description:
       'Jakie dokumenty przygotować na wizytę u notariusza w Olecku i z czego składa się koszt czynności notarialnej.',
   },
+  news: {
+    title: 'Aktualności',
+    description:
+      'Bieżące informacje i ogłoszenia Kancelarii Notarialnej w Olecku: zmiany godzin otwarcia, dni wolne i komunikaty dla klientów.',
+  },
   privacy: {
     title: 'Polityka prywatności',
     description:
@@ -42,4 +48,5 @@ export const navigation = [
   { to: paths.contact, label: 'Lokalizacja i\u00a0kontakt' },
   { to: paths.services, label: 'Czynności notarialne' },
   { to: paths.documents, label: 'Dokumenty i\u00a0opłaty' },
+  { to: paths.news, label: 'Aktualności' },
 ]

@@ -2,7 +2,7 @@
 # Saving a form commits to `main`, which publishes the site.
 content:
   - name: announcements
-    label: Ogłoszenia
+    label: Aktualności
     type: collection
     icon: Megaphone01
     path: src/content/announcements
@@ -15,7 +15,7 @@ content:
       rename: false
     view:
       primary: title
-      fields: [title, from, to]
+      fields: [title, from, period, to]
       sort: [from, to, title]
       default:
         sort: from
@@ -30,20 +30,34 @@ content:
           maxlength: 90
       - name: text
         label: Treść
-        description: Najlepiej jedno lub dwa zdania. To pole może być puste.
-        type: text
+        description: Początek treści widać na stronie głównej, a całość na stronie „Aktualności”.
+        type: rich-text
+        required: true
         options:
-          maxlength: 500
+          media: false
+          switcher: false
       - name: from
         label: Pokaż od
         description: Pierwszy dzień, w którym ogłoszenie widać na stronie.
         type: date
         required: true
+      - name: period
+        label: Pokazuj przez
+        description: Po tym czasie ogłoszenie samo znika ze strony.
+        type: select
+        default: 3m
+        options:
+          values:
+            - { value: 7d, label: 1 tydzień }
+            - { value: 14d, label: 2 tygodnie }
+            - { value: 1m, label: 1 miesiąc }
+            - { value: 3m, label: 3 miesiące }
+            - { value: 6m, label: 6 miesięcy }
+            - { value: 12m, label: 1 rok }
       - name: to
-        label: Pokaż do
-        description: Ostatni dzień, w którym ogłoszenie widać na stronie. Następnego dnia samo znika.
+        label: Albo pokazuj do dnia
+        description: Niewymagane. Ostatni dzień, w którym ogłoszenie widać na stronie. Ta data zastępuje okres wybrany powyżej.
         type: date
-        required: true
         default: ''
 
   - name: opening-hours

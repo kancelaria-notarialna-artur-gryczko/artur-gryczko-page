@@ -1,4 +1,5 @@
 import { abbreviations } from '../content/abbreviations.ts'
+import { announcementsOn, officeToday } from '../content/announcements.ts'
 import { documentLists, alwaysNeeded } from '../content/documents.ts'
 import { costParts, feeTable } from '../content/fees.ts'
 import { office } from '../content/office.ts'
@@ -80,6 +81,9 @@ const entries: Entry[] = [
     { title: 'Adres, mapa i\u00a0dojazd', section: 'Kontakt', to: `${paths.contact}#dojazd` },
     'adres ulica gdzie lokalizacja parking samochód siedziba',
     `${office.street} ${office.city}`,
+  ),
+  ...announcementsOn(officeToday()).map(({ id, title, plain }) =>
+    entry({ title, section: 'Aktualności', to: `${paths.news}#${id}` }, 'ogłoszenie ogłoszenia komunikat', plain),
   ),
   entry(
     { title: 'Polityka prywatności', section: 'Strona', to: paths.privacy },

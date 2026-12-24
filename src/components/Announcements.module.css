@@ -1,10 +1,16 @@
 .announcements {
+  position: relative;
   margin-top: clamp(1.75rem, 3vw, 2.25rem);
-  padding: 1.15rem 1.25rem;
+  padding: 1.15rem 1.25rem 1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
+  transition: border-color 0.2s;
+}
+
+.announcements:hover {
+  border-color: var(--brand);
 }
 
 .announcements ul {
@@ -25,27 +31,42 @@
   overflow-wrap: anywhere;
 }
 
-/* Keeps the line breaks typed in the editor. */
 .announcements p {
   margin: 0.3rem 0 0;
   color: var(--ink-soft);
   overflow-wrap: anywhere;
-  white-space: pre-line;
 }
 
-.announcements button {
-  margin-top: 0.8rem;
-  padding: 0.25rem 0;
-  border: 0;
-  background: none;
-  color: var(--brand);
-  font: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
+.announcements a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+  font-weight: 550;
+  text-decoration: none;
 }
 
-.announcements button:hover {
-  text-decoration-thickness: 2px;
+/* Makes the whole box clickable. */
+.announcements a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  content: '';
+}
+
+.announcements a:focus-visible {
+  outline: none;
+}
+
+.announcements a:focus-visible::after {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.announcements a svg {
+  transition: translate 0.25s var(--ease-out);
+}
+
+.announcements:hover a svg {
+  translate: 0.25rem;
 }
