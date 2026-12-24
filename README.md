@@ -21,8 +21,8 @@ All text lives in `src/content/`. Search picks up changes automatically.
 - `fees.ts`: fees
 - `photos.ts`: photo slots
 
-A value of `null` (or an empty value in a `.json` file) shows a "do uzupełnienia" placeholder on the page. To add a photo, put the
-file in `public/photos/` and set `src` for its slot, for example `src: '/photos/portret.jpg'`.
+Empty opening hours show a "do uzupełnienia" placeholder on the page. To add a photo, put the file in
+`public/photos/` and set `src` for its slot, for example `src: '/photos/portret.jpg'`.
 
 ## Editing in Pages CMS
 

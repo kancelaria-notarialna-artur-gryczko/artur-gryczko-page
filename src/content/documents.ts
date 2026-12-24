@@ -7,12 +7,11 @@ export type DocumentList = {
   keywords?: string
 }
 
-// Draft copy: the notary should review it before publication.
 export const alwaysNeeded: string[] = [
-  t('Dowód osobisty lub paszport każdej osoby, która bierze udział w czynności'),
-  t('Numery PESEL, imiona rodziców i adresy zamieszkania'),
+  t('Dowód osobisty lub paszport każdej osoby, która bierze udział w czynności lub jest przy niej obecna'),
+  t('Pełnomocnictwa, o ile ich udzielono, oraz adresy zamieszkania stron'),
   t('Informacja o stanie cywilnym i ustroju majątkowym małżonków'),
-  t('W przypadku spółek: numer KRS i dane osób uprawnionych do reprezentacji'),
+  t('W przypadku spółek: numer KRS, dane osób uprawnionych do reprezentacji, zgody korporacyjne, umowy spółek, pełnomocnictwa'),
 ]
 
 export const documentLists: DocumentList[] = [
@@ -25,8 +24,8 @@ export const documentLists: DocumentList[] = [
       t('Podstawa nabycia, np. akt notarialny, postanowienie sądu albo akt poświadczenia dziedziczenia'),
       t('Cena oraz termin i sposób zapłaty, numer rachunku bankowego sprzedającego'),
       t('Świadectwo charakterystyki energetycznej budynku lub lokalu'),
-      t('Przy mieszkaniu: zaświadczenie o braku osób zameldowanych i o braku zaległości wobec wspólnoty lub spółdzielni'),
-      t('Przy działce: wypis z rejestru gruntów i zaświadczenie o przeznaczeniu w planie miejscowym'),
+      t('Przy mieszkaniu: zaświadczenie o braku osób zameldowanych'),
+      t('Przy działce: wypis z rejestru gruntów i zaświadczenie z gminy o przeznaczeniu w planie miejscowym lub planie ogólnym, wydanych decyzjach o warunkach zabudowy, dostępie do drogi i strefie rewitalizacji'),
       t('Przy zakupie na kredyt: umowa kredytu lub zaświadczenie z banku'),
     ],
   },
@@ -37,9 +36,9 @@ export const documentLists: DocumentList[] = [
     items: [
       t('Numer księgi wieczystej nieruchomości'),
       t('Podstawa nabycia przez darczyńcę'),
-      t('Stopień pokrewieństwa między stronami'),
+      t('Stopień pokrewieństwa między stronami (akty urodzenia)'),
       t('Szacunkowa wartość rynkowa przedmiotu umowy'),
-      t('Przy działce: wypis z rejestru gruntów i zaświadczenie o przeznaczeniu w planie miejscowym'),
+      t('Przy działce: wypis z rejestru gruntów'),
     ],
   },
   {
@@ -59,7 +58,7 @@ export const documentLists: DocumentList[] = [
     keywords: 'ostatnia wola spadek',
     items: [
       t('Dane osób powoływanych do spadku: imiona, nazwisko, imiona rodziców i data urodzenia'),
-      t('Opis składników majątku, jeżeli mają przypaść konkretnym osobom'),
+      t('Opis składników majątku, jeżeli mają przypaść konkretnym osobom (zapis windykacyjny)'),
       t('Informacja o wcześniejszych testamentach'),
     ],
   },

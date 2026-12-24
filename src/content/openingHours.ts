@@ -1,4 +1,7 @@
+import { t } from '../lib/text.ts'
 import data from './opening-hours.json'
+
+export const longerHours = t('W zależności od potrzeb konkretnej sprawy wydłużymy dla Państwa godziny urzędowania.')
 
 const days = [
   { key: 'monday', name: 'Poniedziałek', short: 'pon.' },

@@ -1,10 +1,8 @@
 import { Disclosure } from '../components/Disclosure.tsx'
-import { Missing } from '../components/Missing.tsx'
 import { PageHeader } from '../components/PageHeader.tsx'
 import { SideNav } from '../components/SideNav.tsx'
 import { alwaysNeeded, documentLists } from '../content/documents.ts'
 import { costParts, feeTable } from '../content/fees.ts'
-import { office } from '../content/office.ts'
 import { pageMeta } from '../content/pages.ts'
 import { t } from '../lib/text.ts'
 import { usePageMeta } from '../lib/usePageMeta.ts'
@@ -54,8 +52,7 @@ export function DocumentsPage() {
           <section id="oplaty" className="entry-group">
             <h2>Opłaty</h2>
             <p className="entry-summary">
-              {t('Koszt zależy od rodzaju czynności i wartości jej przedmiotu. Dokładną kwotę podajemy przed podpisaniem aktu, także telefonicznie:')}{' '}
-              <a href={office.phone.href}>{office.phone.label}</a>.
+              {t('Koszt zależy od rodzaju czynności i wartości jej przedmiotu. Dokładną kwotę podajemy przed podpisaniem aktu.')}
             </p>
 
             <h3 className={styles.subheading}>{t('Z czego składa się koszt')}</h3>
@@ -73,14 +70,18 @@ export function DocumentsPage() {
               <thead>
                 <tr>
                   <th scope="col">Czynność</th>
-                  <th scope="col">Kwota</th>
+                  <th scope="col">{t('Kwota (należy do niej doliczyć podatek VAT i opłatę za wypisy)')}</th>
                 </tr>
               </thead>
               <tbody>
                 {feeTable.map((row) => (
                   <tr key={row.service}>
                     <th scope="row">{row.service}</th>
-                    <td>{row.price ?? <Missing />}</td>
+                    <td>
+                      {row.price.map((line) => (
+                        <span key={line}>{line}</span>
+                      ))}
+                    </td>
                   </tr>
                 ))}
               </tbody>

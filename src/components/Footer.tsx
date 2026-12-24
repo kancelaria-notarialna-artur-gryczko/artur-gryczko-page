@@ -26,6 +26,8 @@ export function Footer() {
         <p>
           <a href={office.phone.href}>{office.phone.label}</a>
           <br />
+          <a href={office.mobile.href}>{office.mobile.label}</a>
+          <br />
           <a href={`mailto:${office.email}`}>{office.email}</a>
         </p>
         <nav aria-label="Menu w stopce">

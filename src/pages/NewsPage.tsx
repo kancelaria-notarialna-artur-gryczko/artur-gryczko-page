@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { Disclosure } from '../components/Disclosure.tsx'
+import { NotariatLogo } from '../components/NotariatLogo.tsx'
 import { PageHeader } from '../components/PageHeader.tsx'
 import { pageMeta } from '../content/pages.ts'
 import { t } from '../lib/text.ts'
@@ -28,9 +29,12 @@ export function NewsPage() {
 
   return (
     <>
-      <PageHeader title="Aktualności" lead={t('Bieżące informacje i ogłoszenia kancelarii.')} />
+      <PageHeader
+        title="Aktualności"
+        lead={t('Bieżące informacje o najnowszych zmianach prawa w zakresie działalności Notariusza i ogłoszenia naszej Kancelarii.')}
+      />
       <div className={`container ${styles.news}`}>
-        {announcements.length === 0 && <p>{t('Obecnie nie ma żadnych ogłoszeń.')}</p>}
+        {announcements.length === 0 && <NotariatLogo />}
         {(showOlder ? announcements : announcements.slice(0, SHOWN_AT_FIRST)).map(({ id, title, from, html }) => (
           <Disclosure key={id} id={id} title={title} date={from} heading="h2">
             <div className={styles.text} dangerouslySetInnerHTML={{ __html: html }} />

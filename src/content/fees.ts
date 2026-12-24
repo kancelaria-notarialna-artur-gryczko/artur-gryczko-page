@@ -1,6 +1,5 @@
 import { t } from '../lib/text.ts'
 
-// Draft copy: the notary should review it before publication.
 export const costParts: { title: string; text: string }[] = [
   {
     title: 'Taksa notarialna',
@@ -18,13 +17,23 @@ export const costParts: { title: string; text: string }[] = [
   { title: 'Wypisy aktu', text: t('Egzemplarze aktu dla stron, sądu i urzędów, rozliczane od strony.') },
 ]
 
-/** `null` renders a visible placeholder. */
-export const feeTable: { service: string; price: string | null }[] = [
-  { service: 'Umowa sprzedaży nieruchomości', price: null },
-  { service: 'Umowa darowizny', price: null },
-  { service: 'Testament', price: null },
-  { service: 'Akt poświadczenia dziedziczenia', price: null },
-  { service: 'Umowa majątkowa małżeńska', price: null },
-  { service: 'Pełnomocnictwo', price: null },
-  { service: 'Poświadczenie podpisu', price: null },
+/** Each entry of `price` is shown on its own line. */
+export const feeTable: { service: string; price: string[] }[] = [
+  { service: 'Umowa sprzedaży nieruchomości', price: [t('Co do zasady naliczana od wartości przedmiotu umowy')] },
+  { service: 'Umowa darowizny', price: [t('Od wartości przedmiotu umowy')] },
+  {
+    service: 'Testament',
+    price: [
+      'zwykły: 200\u00a0zł',
+      t('z zapisem, poleceniem lub wydziedziczeniem: 300\u00a0zł'),
+      'zapis windykacyjny: 400\u00a0zł',
+    ],
+  },
+  { service: 'Akt poświadczenia dziedziczenia', price: ['200\u00a0zł plus opłaty za protokoły'] },
+  { service: 'Umowa majątkowa małżeńska', price: ['400\u00a0zł'] },
+  { service: 'Pełnomocnictwo', price: ['do jednej czynności: 100\u00a0zł', 'do kilku: 200\u00a0zł'] },
+  {
+    service: 'Poświadczenie podpisu',
+    price: [t('60\u00a0zł za pełnomocnictwo i inny dokument bez określenia sumy w jego treści')],
+  },
 ]

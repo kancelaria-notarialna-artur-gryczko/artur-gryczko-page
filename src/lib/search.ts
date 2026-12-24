@@ -71,7 +71,7 @@ const entries: Entry[] = [
   entry(
     { title: 'Telefon i\u00a0e-mail', section: 'Kontakt', to: `${paths.contact}#kontakt` },
     'numer zadzwonić telefon mail poczta umówić wizyta termin spotkanie',
-    `${office.phone.label} ${office.email}`,
+    `${office.phone.label} ${office.mobile.label} ${office.email}`,
   ),
   entry(
     { title: 'Godziny otwarcia', section: 'Kontakt', to: `${paths.contact}#godziny` },

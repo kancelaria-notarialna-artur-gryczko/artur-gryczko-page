@@ -7,7 +7,7 @@ import { Photo } from '../components/Photo.tsx'
 import { Seal } from '../components/Seal.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
 import { office } from '../content/office.ts'
-import { openingHours } from '../content/openingHours.ts'
+import { longerHours, openingHours } from '../content/openingHours.ts'
 import { pageMeta, paths } from '../content/pages.ts'
 import { photos } from '../content/photos.ts'
 import { serviceGroups } from '../content/services.ts'
@@ -16,24 +16,31 @@ import { usePageMeta } from '../lib/usePageMeta.ts'
 import styles from './HomePage.module.css'
 
 const commonMatters = [
-  { label: 'Sprzedaż mieszkania', to: `${paths.documents}#dokumenty-sprzedaz` },
+  { label: t('Sprzedaż mieszkania i nieruchomości gruntowej'), to: `${paths.documents}#dokumenty-sprzedaz` },
   { label: 'Darowizna', to: `${paths.documents}#dokumenty-darowizna` },
-  { label: 'Spadek', to: `${paths.documents}#dokumenty-spadek` },
+  { label: 'Spadek, sukcesja majątku', to: `${paths.documents}#dokumenty-spadek` },
   { label: 'Pełnomocnictwo', to: `${paths.documents}#dokumenty-pelnomocnictwo` },
 ]
 
 const visitSteps = [
   {
     title: 'Kontakt z kancelarią',
-    text: t('Prosimy zadzwonić lub napisać i krótko opisać sprawę. Ustalimy, jaki akt jest potrzebny i kiedy można go podpisać.'),
+    text: [
+      t('Prosimy zadzwonić lub napisać i krótko opisać sprawę. Ustalimy, w jaki sposób możemy Państwu najlepiej pomóc, jaka czynność notarialna będzie optymalna. Wskażemy niezbędne dokumenty potrzebne do przygotowania i podpisania w dogodnym dla Państwa terminie aktu notarialnego. Czynności poświadczeniowe dostępne są „od ręki”.'),
+    ],
   },
   {
     title: 'Zebranie dokumentów',
-    text: t('Lista zależy od rodzaju czynności. Skany lub kopie warto przesłać wcześniej, żeby projekt aktu był gotowy na czas.'),
+    text: [
+      t('Lista wymaganych dokumentów zależy od rodzaju czynności. Skany lub kopie warto jest dostarczyć nam wcześniej lub przesłać elektronicznie w bezpieczny sposób, aby projekt aktu był gotowy na czas.'),
+    ],
   },
   {
     title: 'Podpisanie aktu',
-    text: t('Notariusz odczytuje akt, wyjaśnia jego skutki i odpowiada na pytania. Na wizytę należy zabrać dowód osobisty lub paszport.'),
+    text: [
+      t('Notariusz lub Zastępca Notarialny w razie konieczności wstępnie omówi z Państwem sprawę. Również podczas dokonywania czynności notarialnej przekażemy Państwu wszelkie przydatne informacje i udzielimy niezbędnych wyjaśnień zarówno co do treści samej czynności prawnej, jak i jej skutków. Odpowiemy na Państwa pytania, wskażemy optymalną drogę załatwienia sprawy. Podczas odczytania aktu notarialnego Notariusz upewni się co do woli stron i zadba o ważność czynności, weryfikując stan prawny przedmiotu umowy i brak wad oświadczeń woli.'),
+      t('Prosimy pamiętać o zabraniu dokumentu tożsamości. Jeżeli numer PESEL jest zastrzeżony, przed wizytą należy cofnąć zastrzeżenie.'),
+    ],
   },
 ]
 
@@ -54,7 +61,7 @@ export function HomePage() {
           <div className={styles.finder}>
             <SearchBox
               size="large"
-              label={t('W jakiej sprawie Państwo przychodzą?')}
+              label={t('W czym możemy Państwu pomóc?')}
               placeholder="np. testament"
             />
             <ul className={styles.matters} aria-label="Najczęstsze sprawy">
@@ -88,6 +95,9 @@ export function HomePage() {
             <dd>
               <a href={office.phone.href}>{office.phone.label}</a>
             </dd>
+            <dd>
+              <a href={office.mobile.href}>{office.mobile.label}</a>
+            </dd>
           </div>
           <div>
             <dt>E-mail</dt>
@@ -104,6 +114,7 @@ export function HomePage() {
             ))}
           </div>
         </dl>
+        <p className={styles.longerHours}>{longerHours}</p>
       </section>
 
       <section className={`container section ${styles.about}`}>
@@ -114,12 +125,16 @@ export function HomePage() {
             {t('Notariusz jest osobą zaufania publicznego. Dba o to, by czynność była zgodna z prawem, a każda ze stron rozumiała jej skutki.')}
           </p>
           <p>
-            <Missing>Opis kancelarii i notariusza do uzupełnienia: doświadczenie, rok powołania, wykształcenie</Missing>
+            {t('Jesteśmy do Państwa dyspozycji, aby przeprowadzić rzetelnie i sprawnie czynność notarialną adekwatną w Państwa sprawie. Udzielimy pomocy i wsparcia w załatwieniu formalności, zadbamy o poufność i bezpieczeństwo transakcji, aby każda Państwa czynność była zgodna z prawem.')}
           </p>
           <dl className={styles.details}>
             <div>
               <dt>Notariusz</dt>
               <dd>{office.notary}</dd>
+            </div>
+            <div>
+              <dt>Zastępca notarialny</dt>
+              <dd>{office.deputy}</dd>
             </div>
             <div>
               <dt>Izba</dt>
@@ -154,7 +169,9 @@ export function HomePage() {
           {visitSteps.map((step) => (
             <li key={step.title} className="reveal">
               <h3>{t(step.title)}</h3>
-              <p>{step.text}</p>
+              {step.text.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </li>
           ))}
         </ol>

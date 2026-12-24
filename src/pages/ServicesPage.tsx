@@ -14,7 +14,7 @@ export function ServicesPage() {
     <>
       <PageHeader
         title="Czynności notarialne"
-        lead={t('Najczęstsze sprawy załatwiane w kancelarii. Jeżeli jakiejś brakuje na liście, prosimy o telefon.')}
+        lead={t('Najczęstsze sprawy załatwiane w kancelarii. Jeżeli jakiejś brakuje na liście, prosimy o kontakt.')}
       />
       <div className="container with-side-nav">
         <SideNav items={serviceGroups} />

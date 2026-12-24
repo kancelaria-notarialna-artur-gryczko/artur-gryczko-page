@@ -1,4 +1,3 @@
-import { Missing } from '../components/Missing.tsx'
 import { PageHeader } from '../components/PageHeader.tsx'
 import { SideNav } from '../components/SideNav.tsx'
 import { office } from '../content/office.ts'
@@ -24,7 +23,7 @@ const purposes = [
   },
   {
     title: 'Przeciwdziałanie praniu pieniędzy',
-    text: 'Przy niektórych aktach notarialnych, na przykład przeniesieniu własności nieruchomości, przepisy wymagają ustalenia i sprawdzenia tożsamości klienta. Podstawa: art. 6 ust. 1 lit. c RODO w związku z ustawą o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu.',
+    text: 'Przy dokonywaniu czynności notarialnych, na przykład przeniesieniu własności nieruchomości, przepisy wymagają ustalenia i sprawdzenia tożsamości klienta. Podstawa: art. 6 ust. 1 lit. c RODO w związku z ustawą o przeciwdziałaniu praniu pieniędzy oraz finansowaniu terroryzmu.',
   },
   {
     title: 'Kontakt i umawianie wizyt',
@@ -52,7 +51,7 @@ const rights = [
   'przeniesienia danych przetwarzanych automatycznie na podstawie art. 6 ust. 1 lit. b RODO',
 ]
 
-/** Draft text. The notary has to review and approve it, including the placeholders. */
+/** Draft text. The notary has to review and approve it. */
 export function PrivacyPage() {
   usePageMeta(pageMeta.privacy)
 
@@ -65,10 +64,6 @@ export function PrivacyPage() {
       <div className="container with-side-nav">
         <SideNav items={sections} />
         <div className={styles.text}>
-          <p>
-            <Missing>Projekt do sprawdzenia i zatwierdzenia przez notariusza</Missing>
-          </p>
-
           <section id="administrator" className="entry-group">
             <h2>Administrator danych</h2>
             <p>
@@ -79,9 +74,6 @@ export function PrivacyPage() {
               {t('W sprawach dotyczących danych osobowych można napisać na adres')}{' '}
               <a href={`mailto:${office.email}`}>{office.email}</a> {t('lub zadzwonić pod numer')}{' '}
               <a href={office.phone.href}>{office.phone.label}</a>.
-            </p>
-            <p>
-              <Missing>Dane inspektora ochrony danych, jeżeli został wyznaczony</Missing>
             </p>
           </section>
 
@@ -118,9 +110,6 @@ export function PrivacyPage() {
                 {t('Dane zebrane na podstawie przepisów o przeciwdziałaniu praniu pieniędzy: co do zasady 5 lat od przeprowadzenia transakcji lub zakończenia stosunków gospodarczych (art. 49 ustawy).')}
               </li>
               <li>{t('Dokumenty księgowe: przez okres wymagany przepisami podatkowymi.')}</li>
-              <li>
-                Korespondencja: <Missing>okres do ustalenia przez kancelarię</Missing>
-              </li>
             </ul>
           </section>
 
@@ -177,9 +166,6 @@ export function PrivacyPage() {
               </li>
               <li>{t('Przycisk „Wyznacz trasę” otwiera Mapy Google, gdzie obowiązują zasady Google.')}</li>
             </ul>
-            <p>
-              Ostatnia aktualizacja: <Missing>data zatwierdzenia</Missing>
-            </p>
           </section>
         </div>
       </div>

@@ -53,6 +53,15 @@
   text-align: right;
 }
 
+.fees td span {
+  display: block;
+  text-wrap: balance;
+}
+
+.fees td span + span {
+  margin-top: 0.35rem;
+}
+
 .fees thead th {
   color: var(--ink-soft);
   font-size: 0.9375rem;
