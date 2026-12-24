@@ -1,5 +1,5 @@
 import { Outlet, ScrollRestoration, type Location } from 'react-router'
-import { Contours } from './Contours.tsx'
+import { Backdrop } from './Backdrop.tsx'
 import { Footer } from './Footer.tsx'
 import { Header } from './Header.tsx'
 import { RouteEffects } from './RouteEffects.tsx'
@@ -15,7 +15,7 @@ export function Layout() {
       <a className="skip-link" href="#tresc">
         Przejdź do treści
       </a>
-      <Contours seed={4.2} backdrop />
+      <Backdrop />
       <Header />
       <main id="tresc" tabIndex={-1}>
         <Outlet />

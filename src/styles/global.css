@@ -22,7 +22,7 @@
   --focus-halo: rgb(0 87 217 / 0.18);
   --contour-deep: #a9c3ee;
   --contour-line: rgb(0 87 217 / 0.22);
-  --backdrop-line: rgb(0 87 217 / 0.1);
+  --backdrop-opacity: 0.1;
   --shadow: 0 1px 2px rgb(20 28 43 / 0.04), 0 8px 24px -8px rgb(20 28 43 / 0.12);
   --shadow-lg: 0 2px 6px rgb(20 28 43 / 0.05), 0 24px 48px -16px rgb(20 28 43 / 0.24);
 
@@ -64,7 +64,7 @@
   --focus-halo: rgb(0 101 252 / 0.35);
   --contour-deep: #0c2f66;
   --contour-line: rgb(59 134 255 / 0.28);
-  --backdrop-line: rgb(59 134 255 / 0.13);
+  --backdrop-opacity: 0.13;
   --shadow: 0 8px 24px -8px rgb(0 0 0 / 0.6);
   --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.8);
 }
