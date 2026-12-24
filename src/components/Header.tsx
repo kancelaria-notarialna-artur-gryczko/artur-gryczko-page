@@ -101,9 +101,6 @@ export function Header() {
             <Icon name="phone" />
             {office.phone.label}
           </a>
-          <div className={styles.panelThemeSwitch}>
-            <ThemeSwitch labeled />
-          </div>
         </div>
       </div>
     </header>

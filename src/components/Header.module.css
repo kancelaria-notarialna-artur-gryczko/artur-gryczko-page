@@ -158,6 +158,10 @@
     margin-inline: 0 -1.25rem;
   }
 
+  .themeSwitch button {
+    color: var(--ink);
+  }
+
   .toggles {
     display: flex;
   }
@@ -214,22 +218,7 @@
   }
 }
 
-/* On phones the switch moves into the menu. */
-.panelThemeSwitch {
-  display: none;
-}
-
-@media (max-width: 560px) {
-  .themeSwitch {
-    display: none;
-  }
-
-  .panelThemeSwitch {
-    display: grid;
-  }
-}
-
-/* The name, the logo and both buttons have to fit in one row on phones. */
+/* The name, the logo and the buttons have to fit in one row on phones. */
 @media (max-width: 620px) {
   .brand {
     --mark-size: 2.25rem;
@@ -247,10 +236,15 @@
     padding-left: 0.5rem;
   }
 
+  .themeSwitch {
+    margin-right: -0.5rem;
+  }
+
   .toggles {
     gap: 0;
   }
 
+  .themeSwitch button,
   .toggles button {
     width: 2.5rem;
   }
@@ -268,17 +262,37 @@
 }
 
 /* The menu has its own search box, so the shortcut makes room for the name. */
-@media (max-width: 429px) {
-  .brand {
-    --mark-size: 2rem;
-  }
-
+@media (max-width: 479px) {
   .toggles button:first-child {
     display: none;
   }
+}
+
+@media (max-width: 429px) {
+  .brand {
+    --mark-size: 1.75rem;
+  }
+
+  .bar,
+  .brand {
+    gap: 0.375rem;
+  }
+
+  .chamber {
+    padding-left: 0.375rem;
+  }
+
+  .themeSwitch {
+    margin-right: -0.375rem;
+  }
+
+  .themeSwitch button,
+  .toggles button {
+    width: 2.25rem;
+  }
 
   .officeName {
-    font-size: min(0.6875rem, 2.8vw);
+    font-size: min(0.6875rem, 2.7vw);
   }
 }
 

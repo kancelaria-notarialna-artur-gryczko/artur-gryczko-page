@@ -1,4 +1,4 @@
-.iconButton {
+.button {
   display: grid;
   width: 2.75rem;
   height: 2.75rem;
@@ -11,6 +11,6 @@
   transition: color 0.2s;
 }
 
-.iconButton:hover {
+.button:hover {
   color: var(--ink);
 }
