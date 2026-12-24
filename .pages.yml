@@ -15,7 +15,7 @@ content:
       rename: false
     view:
       primary: title
-      fields: [title, from, period, to]
+      fields: [title, from, to]
       sort: [from, to, title]
       default:
         sort: from
@@ -28,11 +28,17 @@ content:
         required: true
         options:
           maxlength: 90
-      - name: text
-        label: Treść
-        description: Początek treści widać na stronie głównej, a całość na stronie „Aktualności”.
-        type: rich-text
+      - name: intro
+        label: Krótka treść (strona główna)
+        description: Widać ją od razu na stronie głównej, w całości. Najwyżej 160 znaków.
+        type: text
         required: true
+        options:
+          maxlength: 160
+      - name: text
+        label: Dalsza treść (po kliknięciu)
+        description: Niewymagane. Widać ją dopiero po otwarciu ogłoszenia na stronie „Aktualności”, pod krótką treścią. Krótkiej treści nie trzeba tu powtarzać.
+        type: rich-text
         options:
           media: false
           switcher: false
@@ -41,22 +47,9 @@ content:
         description: Pierwszy dzień, w którym ogłoszenie widać na stronie.
         type: date
         required: true
-      - name: period
-        label: Pokazuj przez
-        description: Po tym czasie ogłoszenie samo znika ze strony.
-        type: select
-        default: 3m
-        options:
-          values:
-            - { value: 7d, label: 1 tydzień }
-            - { value: 14d, label: 2 tygodnie }
-            - { value: 1m, label: 1 miesiąc }
-            - { value: 3m, label: 3 miesiące }
-            - { value: 6m, label: 6 miesięcy }
-            - { value: 12m, label: 1 rok }
       - name: to
-        label: Albo pokazuj do dnia
-        description: Niewymagane. Ostatni dzień, w którym ogłoszenie widać na stronie. Ta data zastępuje okres wybrany powyżej.
+        label: Pokaż do
+        description: Ostatni dzień, w którym ogłoszenie widać na stronie. Potem samo znika. Puste pole oznacza 3 miesiące.
         type: date
         default: ''
 
@@ -69,25 +62,22 @@ content:
       create: false
       delete: false
     fields:
-      - name: summary
-        label: W skrócie
-        description: Jeden wiersz na stronie głównej, na przykład „pon.–pt. 9:00–16:00”.
+      - name: hours
+        label: Poniedziałek–piątek
+        description: Godziny wspólne dla wszystkich dni roboczych, na przykład „8:00–15:30”.
         type: string
+        required: true
         options:
           maxlength: 40
-      - name: monday
-        label: Poniedziałek
-        description: Na przykład „9:00–16:00” albo „nieczynne”. Puste pola są oznaczone na stronie jako „do uzupełnienia”.
-        type: string
-      - name: tuesday
-        label: Wtorek
-        type: string
-      - name: wednesday
-        label: Środa
-        type: string
-      - name: thursday
-        label: Czwartek
-        type: string
-      - name: friday
-        label: Piątek
-        type: string
+      - name: exceptions
+        label: Inne godziny w wybrane dni
+        description: Niewymagane. Wypełnić tylko te dni, w których godziny są inne, na przykład „10:00–18:00” albo „nieczynne”.
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+          - { name: monday, label: Poniedziałek, type: string, options: { maxlength: 40 } }
+          - { name: tuesday, label: Wtorek, type: string, options: { maxlength: 40 } }
+          - { name: wednesday, label: Środa, type: string, options: { maxlength: 40 } }
+          - { name: thursday, label: Czwartek, type: string, options: { maxlength: 40 } }
+          - { name: friday, label: Piątek, type: string, options: { maxlength: 40 } }

@@ -7,7 +7,7 @@ import { Photo } from '../components/Photo.tsx'
 import { Seal } from '../components/Seal.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
 import { office } from '../content/office.ts'
-import { openingHoursSummary } from '../content/openingHours.ts'
+import { openingHours } from '../content/openingHours.ts'
 import { pageMeta, paths } from '../content/pages.ts'
 import { photos } from '../content/photos.ts'
 import { serviceGroups } from '../content/services.ts'
@@ -97,7 +97,11 @@ export function HomePage() {
           </div>
           <div>
             <dt>Godziny otwarcia</dt>
-            <dd>{openingHoursSummary ?? <Missing />}</dd>
+            {openingHours.map(({ shortDays, hours }) => (
+              <dd key={shortDays}>
+                {shortDays} {hours ?? <Missing />}
+              </dd>
+            ))}
           </div>
         </dl>
       </section>

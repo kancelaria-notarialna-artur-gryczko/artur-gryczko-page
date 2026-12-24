@@ -1,21 +1,35 @@
 import data from './opening-hours.json'
 
-const days = {
-  monday: 'Poniedziałek',
-  tuesday: 'Wtorek',
-  wednesday: 'Środa',
-  thursday: 'Czwartek',
-  friday: 'Piątek',
-}
+const days = [
+  { key: 'monday', name: 'Poniedziałek', short: 'pon.' },
+  { key: 'tuesday', name: 'Wtorek', short: 'wt.' },
+  { key: 'wednesday', name: 'Środa', short: 'śr.' },
+  { key: 'thursday', name: 'Czwartek', short: 'czw.' },
+  { key: 'friday', name: 'Piątek', short: 'pt.' },
+]
 
 // The file is edited in Pages CMS (see .pages.yml), which can leave a value out.
-const saved: Partial<Record<string, string | null>> = data
+const { hours: usual, exceptions }: { hours?: string | null; exceptions?: Record<string, string | null> | null } = data
 
-/** Missing hours are `null` and render a visible placeholder. */
-export const openingHours = Object.entries(days).map(([key, day]) => ({
-  day,
-  hours: saved[key]?.trim() || null,
-}))
+type Row = {
+  /** For example "Poniedziałek–piątek" and "pon.–pt.". */
+  days: string
+  shortDays: string
+  /** Missing hours are `null` and render a visible placeholder. */
+  hours: string | null
+}
 
-/** One line for the home page, for example "pon.–pt. 9:00–16:00". */
-export const openingHoursSummary = saved.summary?.trim() || null
+/** The opening hours, with one row for neighboring days that have the same hours. */
+export const openingHours: Row[] = days
+  .map((day) => ({ ...day, hours: exceptions?.[day.key]?.trim() || usual?.trim() || null }))
+  .reduce<{ first: (typeof days)[number]; last: (typeof days)[number]; hours: string | null }[]>((rows, day) => {
+    const row = rows.at(-1)
+    if (row?.hours === day.hours) row.last = day
+    else rows.push({ first: day, last: day, hours: day.hours })
+    return rows
+  }, [])
+  .map(({ first, last, hours }) => ({
+    days: first === last ? first.name : `${first.name}–${last.name.toLowerCase()}`,
+    shortDays: first === last ? first.short : `${first.short}–${last.short}`,
+    hours,
+  }))

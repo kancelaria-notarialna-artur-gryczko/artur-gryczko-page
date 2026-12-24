@@ -43,9 +43,9 @@ export function ContactPage() {
         <section id="godziny">
           <h2>Godziny otwarcia</h2>
           <dl className={styles.hours}>
-            {openingHours.map(({ day, hours }) => (
-              <div key={day}>
-                <dt>{day}</dt>
+            {openingHours.map(({ days, hours }) => (
+              <div key={days}>
+                <dt>{days}</dt>
                 <dd>{hours ?? <Missing />}</dd>
               </div>
             ))}

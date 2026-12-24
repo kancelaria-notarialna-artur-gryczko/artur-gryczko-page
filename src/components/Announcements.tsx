@@ -1,5 +1,4 @@
 import { paths } from '../content/pages.ts'
-import { excerpt } from '../lib/text.ts'
 import { useAnnouncements } from '../lib/useAnnouncements.ts'
 import styles from './Announcements.module.css'
 import { AppLink } from './AppLink.tsx'
@@ -15,10 +14,10 @@ export function Announcements() {
   return (
     <section className={styles.announcements} aria-label="Aktualności">
       <ul>
-        {announcements.slice(0, SHOWN).map(({ id, title, plain }) => (
+        {announcements.slice(0, SHOWN).map(({ id, title, intro }) => (
           <li key={id}>
             <h2>{title}</h2>
-            {plain && <p>{excerpt(plain, 150)}</p>}
+            {intro && <p>{intro}</p>}
           </li>
         ))}
       </ul>

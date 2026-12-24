@@ -34,7 +34,10 @@ const markdown = new Marked({
   },
 })
 
-/** Converts the text of each announcement from Markdown to HTML, so visitors do not download a converter. */
+/**
+ * Joins the short and the further text of each announcement and converts them to HTML, so visitors do not
+ * download a converter.
+ */
 export function announcementTexts(): Plugin {
   return {
     name: 'announcement-texts',
@@ -42,15 +45,17 @@ export function announcementTexts(): Plugin {
     transform: {
       filter: { id: /\/src\/content\/announcements\/[^/]+\.json$/ },
       handler(code) {
-        const { text, ...saved } = JSON.parse(code)
-        const html = markdown.parse(t(text ?? ''), { async: false })
+        const { intro, text, ...saved } = JSON.parse(code)
+        const short = t((intro ?? '').replace(/\s+/g, ' ').trim())
+        const further = markdown.parse(t(text ?? ''), { async: false })
+        const html = short ? `<p>${escape(short)}</p>\n${further}` : further
         const plain = html
           .replace(/<[^>]*>/g, ' ')
           .replace(/&(amp|lt|gt|quot|#39);/g, (entity) => ENTITIES[entity])
           .replace(/ +([.,;:!?)])/g, '$1')
           .replace(/[ \n]+/g, ' ')
           .trim()
-        return { code: JSON.stringify({ ...saved, html, plain }), map: null }
+        return { code: JSON.stringify({ ...saved, intro: short, html, plain }), map: null }
       },
     },
   }

@@ -14,7 +14,7 @@ Website built with React, Vite and TypeScript.
 All text lives in `src/content/`. Search picks up changes automatically.
 
 - `office.ts`: name, address, phone, e-mail
-- `opening-hours.json`: opening hours
+- `opening-hours.json`: opening hours for Monday to Friday, and days with different hours
 - `announcements/`: announcements (Aktualności), one file each
 - `services.ts`: notarial acts (Czynności notarialne)
 - `documents.ts`: document checklists
@@ -30,13 +30,13 @@ Announcements and opening hours can be edited in forms at https://app.pagescms.o
 `.pages.yml` describes the forms. Every save is a commit to `main`, so it is live after about a
 minute. Run `git pull` before working locally to get these commits.
 
-An announcement is shown from its "Pokaż od" day for the chosen period, or until the end of the
-exact last day when one is given, in Polish time. Without either it is shown for 3 months. Then it
-disappears from the whole site by itself. The file stays in the folder until someone deletes it.
+An announcement is shown from its "Pokaż od" day until the end of its "Pokaż do" day, in Polish time.
+Without a "Pokaż do" day it is shown for 3 months. Then it disappears from the whole site by itself. The file stays in the folder until someone deletes it.
 
-The box on the home page shows the start of the two newest announcements and disappears when there
-are none. The Aktualności page shows the three newest ones and a button for the older ones.
-`announcementTexts.ts` converts their text from Markdown to HTML during the build.
+The box on the home page shows the title and the short text ("Krótka treść") of the two newest
+announcements and disappears when there are none. The Aktualności page shows the three newest ones and
+a button for the older ones. An opened announcement shows the short text and below it the further text
+("Dalsza treść"). `announcementTexts.ts` converts both to HTML during the build.
 
 ## Hosting
 
