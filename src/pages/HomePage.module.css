@@ -58,6 +58,8 @@
 
 .visual {
   position: relative;
+  /* Announcements can make the text column taller than the photo. */
+  align-self: start;
 }
 
 .heroPhoto {

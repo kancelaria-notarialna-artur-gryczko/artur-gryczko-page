@@ -1,3 +1,4 @@
+import { Announcements } from '../components/Announcements.tsx'
 import { AppLink } from '../components/AppLink.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { Missing } from '../components/Missing.tsx'
@@ -6,6 +7,7 @@ import { Photo } from '../components/Photo.tsx'
 import { Seal } from '../components/Seal.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
 import { office } from '../content/office.ts'
+import { openingHoursSummary } from '../content/openingHours.ts'
 import { pageMeta, paths } from '../content/pages.ts'
 import { photos } from '../content/photos.ts'
 import { serviceGroups } from '../content/services.ts'
@@ -63,6 +65,7 @@ export function HomePage() {
               ))}
             </ul>
           </div>
+          <Announcements />
         </div>
         <div className={styles.visual}>
           <Photo photo={photos.interior} eager className={styles.heroPhoto} />
@@ -94,9 +97,7 @@ export function HomePage() {
           </div>
           <div>
             <dt>Godziny otwarcia</dt>
-            <dd>
-              <Missing />
-            </dd>
+            <dd>{openingHoursSummary ?? <Missing />}</dd>
           </div>
         </dl>
       </section>

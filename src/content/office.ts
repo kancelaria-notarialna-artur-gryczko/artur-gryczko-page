@@ -15,12 +15,3 @@ export const office = {
     'https://www.google.com/maps/dir/?api=1&destination=' +
     encodeURIComponent('1 Maja 3, 19-400 Olecko'),
 }
-
-/** `null` renders a visible placeholder. */
-export const openingHours: { day: string; hours: string | null }[] = [
-  { day: 'Poniedziałek', hours: null },
-  { day: 'Wtorek', hours: null },
-  { day: 'Środa', hours: null },
-  { day: 'Czwartek', hours: null },
-  { day: 'Piątek', hours: null },
-]

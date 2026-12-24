@@ -13,14 +13,26 @@ Website built with React, Vite and TypeScript.
 
 All text lives in `src/content/`. Search picks up changes automatically.
 
-- `office.ts`: name, address, phone, e-mail, opening hours
+- `office.ts`: name, address, phone, e-mail
+- `opening-hours.json`: opening hours
+- `announcements/`: announcements on the home page, one file each
 - `services.ts`: notarial acts (Czynności notarialne)
 - `documents.ts`: document checklists
 - `fees.ts`: fees
 - `photos.ts`: photo slots
 
-A value of `null` shows a "do uzupełnienia" placeholder on the page. To add a photo, put the
+A value of `null` (or an empty value in a `.json` file) shows a "do uzupełnienia" placeholder on the page. To add a photo, put the
 file in `public/photos/` and set `src` for its slot, for example `src: '/photos/portret.jpg'`.
+
+## Editing in Pages CMS
+
+Announcements and opening hours can be edited in forms at https://app.pagescms.org, without Git.
+`.pages.yml` describes the forms. Every save is a commit to `main`, so it is live after about a
+minute. Run `git pull` before working locally to get these commits.
+
+Every announcement needs both dates. It is shown from its "Pokaż od" day to the end of its
+"Pokaż do" day, in Polish time, and then disappears by itself. With no current announcements, the
+box on the home page disappears too.
 
 ## Hosting
 

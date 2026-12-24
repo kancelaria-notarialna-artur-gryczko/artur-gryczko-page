@@ -1,0 +1,79 @@
+# Forms for editing the site at https://app.pagescms.org.
+# Saving a form commits to `main`, which publishes the site.
+content:
+  - name: announcements
+    label: Ogłoszenia
+    type: collection
+    icon: Megaphone01
+    path: src/content/announcements
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    subfolders: false
+    create:
+      label: Dodaj ogłoszenie
+    operations:
+      rename: false
+    view:
+      primary: title
+      fields: [title, from, to]
+      sort: [from, to, title]
+      default:
+        sort: from
+        order: desc
+    fields:
+      - name: title
+        label: Tytuł
+        description: Na przykład „Kancelaria nieczynna 24–26 grudnia”.
+        type: string
+        required: true
+        options:
+          maxlength: 90
+      - name: text
+        label: Treść
+        description: Najlepiej jedno lub dwa zdania. To pole może być puste.
+        type: text
+        options:
+          maxlength: 500
+      - name: from
+        label: Pokaż od
+        description: Pierwszy dzień, w którym ogłoszenie widać na stronie.
+        type: date
+        required: true
+      - name: to
+        label: Pokaż do
+        description: Ostatni dzień, w którym ogłoszenie widać na stronie. Następnego dnia samo znika.
+        type: date
+        required: true
+        default: ''
+
+  - name: opening-hours
+    label: Godziny otwarcia
+    type: file
+    icon: Clock01
+    path: src/content/opening-hours.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: summary
+        label: W skrócie
+        description: Jeden wiersz na stronie głównej, na przykład „pon.–pt. 9:00–16:00”.
+        type: string
+        options:
+          maxlength: 40
+      - name: monday
+        label: Poniedziałek
+        description: Na przykład „9:00–16:00” albo „nieczynne”. Puste pola są oznaczone na stronie jako „do uzupełnienia”.
+        type: string
+      - name: tuesday
+        label: Wtorek
+        type: string
+      - name: wednesday
+        label: Środa
+        type: string
+      - name: thursday
+        label: Czwartek
+        type: string
+      - name: friday
+        label: Piątek
+        type: string
