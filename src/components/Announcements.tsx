@@ -22,12 +22,11 @@ export function Announcements() {
   const shown = showAll ? current : current.slice(0, SHOWN_AT_FIRST)
 
   return (
-    <section className={styles.announcements} aria-labelledby="ogloszenia">
-      <h2 id="ogloszenia">Ogłoszenia</h2>
+    <section className={styles.announcements} aria-label="Ogłoszenia">
       <ul>
         {shown.map(({ id, title, text }) => (
           <li key={id}>
-            <h3>{title}</h3>
+            <h2>{title}</h2>
             {text && <p>{text}</p>}
           </li>
         ))}
