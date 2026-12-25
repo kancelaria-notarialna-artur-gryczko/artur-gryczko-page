@@ -1,3 +1,7 @@
+import { office } from './office.ts'
+
+const street = office.street.replace(/\s/g, ' ')
+
 export const paths = {
   home: '/',
   contact: '/lokalizacja-i-kontakt',
@@ -14,12 +18,12 @@ export const pageMeta: Record<PageKey, { title: string | null; description: stri
   home: {
     title: null,
     description:
-      'KANCELARIA NOTARIALNA W OLECKU Artur Gryczko, ul. 1 Maja 3/F. Akty notarialne, sprawy spadkowe, pełnomocnictwa i poświadczenia.',
+      `KANCELARIA NOTARIALNA W OLECKU Artur Gryczko, ${street}. Akty notarialne, sprawy spadkowe, pełnomocnictwa i poświadczenia.`,
   },
   contact: {
     title: 'Lokalizacja i kontakt',
     description:
-      'Adres, telefon, e-mail, godziny otwarcia i dojazd do Kancelarii Notarialnej w Olecku, ul. 1 Maja 3/F.',
+      `Adres, telefon, e-mail, godziny otwarcia i dojazd do Kancelarii Notarialnej w Olecku, ${street}.`,
   },
   services: {
     title: 'Czynności notarialne',

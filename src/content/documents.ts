@@ -1,105 +1,42 @@
-import { t } from '../lib/text.ts'
+import { entries, idMaker, line, lines, type Saved } from '../lib/saved.ts'
+import always from './documents-always.json' with { type: 'json' }
+import data from './documents.json' with { type: 'json' }
+import { paths } from './pages.ts'
+
+const savedAlways: Saved<{ items: string }> = always
+// `id` ties a list to the entries that link to it, also after its title changes.
+const saved: Saved<{ id: string; title: string; items: string; keywords: string }[]> = data
 
 export type DocumentList = {
   id: string
   title: string
   items: string[]
-  keywords?: string
+  /** Extra words people may type in the search. */
+  keywords: string
 }
 
-export const alwaysNeeded: string[] = [
-  t('Dowód osobisty lub paszport każdej osoby, która bierze udział w czynności lub jest przy niej obecna'),
-  t('Pełnomocnictwa, o ile ich udzielono, oraz adresy zamieszkania stron'),
-  t('Informacja o stanie cywilnym i ustroju majątkowym małżonków'),
-  t('W przypadku spółek: numer KRS, dane osób uprawnionych do reprezentacji, zgody korporacyjne, umowy spółek, pełnomocnictwa'),
-]
+/** One item per line, with or without a dash or another bullet in front of it. */
+function checklist(text: string | null | undefined): string[] {
+  return lines(text?.replace(/^[^\S\n]*[-–—•·*][^\S\n]*/gm, ''))
+}
 
-export const documentLists: DocumentList[] = [
-  {
-    id: 'dokumenty-sprzedaz',
-    title: 'Sprzedaż mieszkania, domu lub działki',
-    keywords: 'kupno zakup nieruchomość lokal umowa przedwstępna księga wieczysta',
-    items: [
-      t('Numer księgi wieczystej'),
-      t('Podstawa nabycia, np. akt notarialny, postanowienie sądu albo akt poświadczenia dziedziczenia'),
-      t('Cena oraz termin i sposób zapłaty, numer rachunku bankowego sprzedającego'),
-      t('Świadectwo charakterystyki energetycznej budynku lub lokalu'),
-      t('Przy mieszkaniu: zaświadczenie o braku osób zameldowanych'),
-      t('Przy działce: wypis z rejestru gruntów i zaświadczenie z gminy o przeznaczeniu w planie miejscowym lub planie ogólnym, wydanych decyzjach o warunkach zabudowy, dostępie do drogi i strefie rewitalizacji'),
-      t('Przy zakupie na kredyt: umowa kredytu lub zaświadczenie z banku'),
-    ],
-  },
-  {
-    id: 'dokumenty-darowizna',
-    title: 'Darowizna lub dożywocie',
-    keywords: 'przepisanie mieszkanie dom rodzina',
-    items: [
-      t('Numer księgi wieczystej nieruchomości'),
-      t('Podstawa nabycia przez darczyńcę'),
-      t('Stopień pokrewieństwa między stronami (akty urodzenia)'),
-      t('Szacunkowa wartość rynkowa przedmiotu umowy'),
-      t('Przy działce: wypis z rejestru gruntów'),
-    ],
-  },
-  {
-    id: 'dokumenty-spadek',
-    title: 'Sprawa spadkowa',
-    keywords: 'spadek akt poświadczenie dziedziczenie odrzucenie dział zgon śmierć',
-    items: [
-      t('Odpis aktu zgonu i numer PESEL osoby zmarłej'),
-      t('Odpisy aktów urodzenia lub małżeństwa spadkobierców'),
-      t('Testament, jeżeli został sporządzony'),
-      t('Numery ksiąg wieczystych nieruchomości wchodzących w skład spadku'),
-    ],
-  },
-  {
-    id: 'dokumenty-testament',
-    title: 'Testament',
-    keywords: 'ostatnia wola spadek',
-    items: [
-      t('Dane osób powoływanych do spadku: imiona, nazwisko, imiona rodziców i data urodzenia'),
-      t('Opis składników majątku, jeżeli mają przypaść konkretnym osobom (zapis windykacyjny)'),
-      t('Informacja o wcześniejszych testamentach'),
-    ],
-  },
-  {
-    id: 'dokumenty-malzenstwo',
-    title: 'Umowa majątkowa małżeńska lub podział majątku',
-    keywords: 'intercyza rozdzielność rozwód',
-    items: [
-      t('Odpis aktu małżeństwa, jeżeli zostało już zawarte'),
-      t('Przy podziale majątku: dokument potwierdzający ustanie wspólności, np. wyrok rozwodowy'),
-      t('Przy podziale majątku: numery ksiąg wieczystych i wartość składników'),
-    ],
-  },
-  {
-    id: 'dokumenty-pelnomocnictwo',
-    title: 'Pełnomocnictwo',
-    keywords: 'upoważnienie pełnomocnik',
-    items: [
-      t('Dane pełnomocnika: imiona, nazwisko, imiona rodziców, adres i numer PESEL'),
-      t('Zakres spraw, do których pełnomocnik ma być upoważniony'),
-      t('Numer księgi wieczystej, jeżeli pełnomocnictwo dotyczy nieruchomości'),
-    ],
-  },
-  {
-    id: 'dokumenty-poswiadczenie',
-    title: 'Poświadczenie podpisu, kopii lub daty',
-    keywords: 'podpis ksero odpis data pewna',
-    items: [
-      t('Do poświadczenia podpisu: dokument jeszcze niepodpisany'),
-      t('Do poświadczenia kopii: oryginał dokumentu'),
-      t('Do poświadczenia daty: dokument, który ma zostać okazany'),
-    ],
-  },
-  {
-    id: 'dokumenty-spolka',
-    title: 'Umowa spółki',
-    keywords: 'firma sp. z o.o. krs',
-    items: [
-      t('Dane wspólników i członków zarządu'),
-      t('Nazwa, siedziba i przedmiot działalności (PKD)'),
-      t('Wysokość kapitału i podział udziałów'),
-    ],
-  },
-]
+export const alwaysNeeded: string[] = checklist(savedAlways?.items)
+
+const linkId = idMaker('dokumenty-')
+const lists = entries(saved)
+  .map(({ id, title, items, keywords }) => ({
+    savedId: id,
+    title: line(title),
+    items: checklist(items),
+    keywords: keywords ?? '',
+  }))
+  .filter(({ title }) => title)
+  .map((list) => ({ ...list, id: linkId(list.title) }))
+
+export const documentLists: DocumentList[] = lists
+
+/** Address of the list of documents with this saved id, or `null` if the list no longer exists. */
+export function documentsLink(savedId: string | null | undefined): string | null {
+  const list = savedId ? lists.find((item) => item.savedId === savedId) : undefined
+  return list ? `${paths.documents}#${list.id}` : null
+}

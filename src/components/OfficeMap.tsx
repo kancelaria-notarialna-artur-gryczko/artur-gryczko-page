@@ -4,13 +4,11 @@ import { t } from '../lib/text.ts'
 import { Contours } from './Contours.tsx'
 import styles from './OfficeMap.module.css'
 
-const { lat, lng } = office.coordinates
-const bounds = [lng - 0.006, lat - 0.0028, lng + 0.006, lat + 0.0028].join(',')
-const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bounds)}&layer=mapnik&marker=${lat}%2C${lng}`
-
 /** Loads the map only on request, so visitors' data does not reach a third party without their action. */
-export function OfficeMap() {
+export function OfficeMap({ lat, lng }: { lat: number; lng: number }) {
   const [shown, setShown] = useState(false)
+  const bounds = [lng - 0.006, lat - 0.0028, lng + 0.006, lat + 0.0028].join(',')
+  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bounds)}&layer=mapnik&marker=${lat}%2C${lng}`
 
   return (
     <div className={styles.map}>

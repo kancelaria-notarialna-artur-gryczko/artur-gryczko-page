@@ -2,9 +2,9 @@ import { AppLink } from '../components/AppLink.tsx'
 import { Disclosure } from '../components/Disclosure.tsx'
 import { PageHeader } from '../components/PageHeader.tsx'
 import { SideNav } from '../components/SideNav.tsx'
-import { pageMeta, paths } from '../content/pages.ts'
+import { pageMeta } from '../content/pages.ts'
 import { serviceGroups } from '../content/services.ts'
-import { t } from '../lib/text.ts'
+import { texts } from '../content/texts.ts'
 import { usePageMeta } from '../lib/usePageMeta.ts'
 
 export function ServicesPage() {
@@ -12,23 +12,22 @@ export function ServicesPage() {
 
   return (
     <>
-      <PageHeader
-        title="Czynności notarialne"
-        lead={t('Najczęstsze sprawy załatwiane w kancelarii. Jeżeli jakiejś brakuje na liście, prosimy o kontakt.')}
-      />
+      <PageHeader title="Czynności notarialne" lead={texts.servicesLead} />
       <div className="container with-side-nav">
         <SideNav items={serviceGroups} />
         <div>
           {serviceGroups.map((group) => (
             <section key={group.id} id={group.id} className="entry-group">
               <h2>{group.title}</h2>
-              <p className="entry-summary">{group.summary}</p>
+              {group.summary && <p className="entry-summary">{group.summary}</p>}
               {group.services.map((service) => (
                 <Disclosure key={service.id} id={service.id} title={service.title}>
-                  <p>{service.text}</p>
-                  {service.documentsId && (
+                  {service.text.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                  {service.documentsLink && (
                     <p>
-                      <AppLink to={`${paths.documents}#${service.documentsId}`}>Potrzebne dokumenty</AppLink>
+                      <AppLink to={service.documentsLink}>Potrzebne dokumenty</AppLink>
                     </p>
                   )}
                 </Disclosure>

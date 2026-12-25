@@ -24,6 +24,7 @@
   font-weight: 550;
   letter-spacing: 0;
   line-height: 1.4;
+  overflow-wrap: anywhere;
   transition: color 0.2s;
 }
 
@@ -82,7 +83,6 @@
 
 .dated summary :is(h2, h3) {
   padding-right: 1.5rem;
-  overflow-wrap: anywhere;
 }
 
 .dated time {

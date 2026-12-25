@@ -1,5 +1,31 @@
 # Forms for editing the site at https://app.pagescms.org.
 # Saving a form commits to `main`, which publishes the site.
+# A field that is missing here is deleted from the file on the next save, so describe every one.
+media:
+  - name: photos
+    label: Pliki zdjęć
+    icon: Image01
+    input: src/content/photos
+    output: /photos
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 20MB
+
+components:
+  documents-link:
+    label: Lista dokumentów
+    type: reference
+    options:
+      collection: documents
+      value: '{id}'
+      label: '{title}'
+      search: title
+  photo:
+    type: image
+    options:
+      media: photos
+
+# New rows of a list start closed. A default name makes them recognizable, and `pattern` stops it from being saved.
 content:
   - name: announcements
     label: Aktualności
@@ -81,3 +107,416 @@ content:
           - { name: wednesday, label: Środa, type: string, options: { maxlength: 40 } }
           - { name: thursday, label: Czwartek, type: string, options: { maxlength: 40 } }
           - { name: friday, label: Piątek, type: string, options: { maxlength: 40 } }
+      - name: note
+        label: Dopisek pod godzinami
+        description: Niewymagane.
+        type: text
+        options:
+          maxlength: 200
+
+  - name: fees
+    label: Opłaty
+    type: file
+    icon: Invoice01
+    path: src/content/fees.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: table
+        label: Cennik
+        description: Kliknięcie wiersza otwiera go do zmiany. Przycisk „Add item” dodaje nowy wiersz. Kolejność można zmienić, przeciągając wiersze.
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{service}: {price}'
+        fields:
+          - name: service
+            label: Czynność
+            type: string
+            required: true
+            default: Nowa pozycja
+            pattern:
+              regex: '^(?!Nowa pozycja$)'
+              message: Proszę wpisać nazwę czynności.
+            options:
+              maxlength: 120
+          - name: price
+            label: Kwota
+            description: Na przykład „200 zł”. Kilka kwot można wpisać jedna pod drugą, każda pojawi się w osobnym wierszu.
+            type: text
+            required: true
+            options:
+              maxlength: 400
+      - name: priceNote
+        label: Dopisek w nagłówku cennika
+        description: Pojawia się w nawiasie po słowie „Kwota”.
+        type: string
+        options:
+          maxlength: 120
+      - name: intro
+        label: Zdanie pod nagłówkiem „Opłaty”
+        type: text
+        options:
+          maxlength: 400
+      - name: parts
+        label: Z czego składa się koszt
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Nazwa
+            type: string
+            required: true
+            default: Nowa pozycja
+            pattern:
+              regex: '^(?!Nowa pozycja$)'
+              message: Proszę wpisać nazwę.
+            options:
+              maxlength: 60
+          - name: text
+            label: Wyjaśnienie
+            type: text
+            options:
+              maxlength: 400
+
+  - name: services
+    label: Czynności notarialne
+    type: file
+    icon: Legal01
+    path: src/content/services.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: groups
+        label: Działy
+        description: Kliknięcie działu otwiera listę jego czynności. Tam można dodać nową czynność albo zmienić istniejącą.
+        type: object
+        list:
+          min: 1
+          # Without the button for new groups, "Add item" always adds a service. Raise it to add a group.
+          max: 5
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: services
+            label: Czynności w tym dziale
+            description: Przycisk „Add item” dodaje nowy wiersz, który trzeba otworzyć kliknięciem i wypełnić. Kolejność można zmienić, przeciągając wiersze.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Nazwa czynności
+                type: string
+                required: true
+                default: Nowa czynność
+                pattern:
+                  regex: '^(?!Nowa czynność$)'
+                  message: Proszę wpisać nazwę czynności.
+                options:
+                  maxlength: 90
+              - name: text
+                label: Opis
+                description: Enter zaczyna nowy akapit.
+                type: text
+                required: true
+                options:
+                  maxlength: 1500
+              - name: documents
+                component: documents-link
+                description: Niewymagane. Wybór listy dodaje pod opisem link „Potrzebne dokumenty”.
+              - name: keywords
+                label: Dodatkowe słowa dla wyszukiwarki
+                description: Niewymagane i niewidoczne na stronie. Słowa, które ktoś może wpisać, szukając tej czynności, na przykład „intercyza rozdzielność”.
+                type: string
+                options:
+                  maxlength: 300
+          - name: title
+            label: Nazwa działu
+            type: string
+            required: true
+            default: Nowy dział
+            pattern:
+              regex: '^(?!Nowy dział$)'
+              message: Proszę wpisać nazwę działu.
+            options:
+              maxlength: 60
+          - name: summary
+            label: Krótki opis działu
+            description: Widać go na stronie głównej i pod nazwą działu.
+            type: text
+            options:
+              maxlength: 400
+
+  - name: documents-always
+    label: 'Dokumenty: zawsze'
+    type: file
+    icon: FileStar
+    path: src/content/documents-always.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: items
+        label: Potrzebne zawsze
+        description: Każdy dokument w osobnej linii.
+        type: text
+        required: true
+        options:
+          maxlength: 4000
+
+  - name: documents
+    label: 'Dokumenty: według sprawy'
+    type: file
+    icon: File02
+    path: src/content/documents.json
+    operations:
+      create: false
+      delete: false
+    list:
+      min: 1
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+      - name: id
+        type: uuid
+        hidden: true
+      - name: title
+        label: Rodzaj sprawy
+        type: string
+        required: true
+        default: Nowa lista
+        pattern:
+          regex: '^(?!Nowa lista$)'
+          message: Proszę wpisać rodzaj sprawy.
+        options:
+          maxlength: 90
+      - name: items
+        label: Potrzebne dokumenty
+        description: Każdy dokument w osobnej linii. Listę można też wkleić, na przykład z Worda.
+        type: text
+        required: true
+        options:
+          maxlength: 4000
+      - name: keywords
+        label: Dodatkowe słowa dla wyszukiwarki
+        description: Niewymagane i niewidoczne na stronie. Słowa, które ktoś może wpisać, szukając tej listy.
+        type: string
+        options:
+          maxlength: 300
+
+  - name: office
+    label: Dane kontaktowe
+    type: file
+    icon: ContactBook
+    path: src/content/office.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: phone
+        label: Telefon
+        type: string
+        required: true
+        pattern:
+          regex: '^\+?[\d ()-]{7,20}$'
+          message: Proszę wpisać jeden numer, na przykład „87 520 19 19”.
+      - name: mobile
+        label: Drugi telefon
+        description: Niewymagane.
+        type: string
+        pattern:
+          regex: '^\+?[\d ()-]{7,20}$'
+          message: Proszę wpisać jeden numer, na przykład „+48 605 421 919”.
+      - name: email
+        label: E-mail
+        type: string
+        required: true
+        pattern:
+          regex: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          message: Proszę wpisać adres e-mail, na przykład „kancelaria@agnotariusz1.pl”.
+      - name: deputy
+        label: Zastępca notarialny
+        description: Imię i nazwisko. Puste pole usuwa ten wiersz ze strony.
+        type: string
+        options:
+          maxlength: 80
+      - name: address
+        label: Adres
+        type: object
+        collapsible:
+          collapsed: true
+          summary: '{street}, {city}'
+        fields:
+          - name: street
+            label: Ulica i numer
+            type: string
+            required: true
+            options:
+              maxlength: 60
+          - name: city
+            label: Kod pocztowy i miejscowość
+            type: string
+            required: true
+            options:
+              maxlength: 60
+          - name: position
+            label: Położenie na mapie
+            description: Dwie liczby z Map Google. Trzeba kliknąć tam budynek prawym przyciskiem myszy, a potem kliknąć liczby na górze menu, aby je skopiować.
+            type: string
+            required: true
+            pattern:
+              regex: '^\s*(49|5[0-4])\.\d+\s*,\s*(1[4-9]|2[0-4])\.\d+\s*$'
+              message: Proszę wpisać dwie liczby z kropkami, rozdzielone przecinkiem, na przykład „54.038461, 22.507984”.
+
+  - name: texts
+    label: Teksty na stronach
+    type: file
+    icon: TextFont
+    path: src/content/texts.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: home
+        label: Kancelaria (strona główna)
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+          - name: lead
+            label: Zdanie pod nazwą kancelarii
+            type: text
+            required: true
+            options:
+              maxlength: 250
+          - name: matters
+            label: Linki pod wyszukiwarką
+            description: Najczęstsze sprawy. Każdy link prowadzi do wybranej listy dokumentów.
+            type: object
+            list:
+              max: 8
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            fields:
+              - name: label
+                label: Tekst linku
+                type: string
+                required: true
+                default: Nowy link
+                pattern:
+                  regex: '^(?!Nowy link$)'
+                  message: Proszę wpisać tekst linku.
+                options:
+                  maxlength: 60
+              - name: documents
+                component: documents-link
+                required: true
+          - name: aboutLead
+            label: '„O kancelarii”: pierwsze zdania większą czcionką'
+            type: text
+            options:
+              maxlength: 400
+          - name: about
+            label: '„O kancelarii”: dalszy tekst'
+            description: Enter zaczyna nowy akapit.
+            type: text
+            options:
+              maxlength: 2000
+          - name: steps
+            label: Jak przygotować się do wizyty
+            type: object
+            list:
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: '{index}. {title}'
+            fields:
+              - name: title
+                label: Nazwa kroku
+                type: string
+                required: true
+                default: Nowy krok
+                pattern:
+                  regex: '^(?!Nowy krok$)'
+                  message: Proszę wpisać nazwę kroku.
+                options:
+                  maxlength: 60
+              - name: text
+                label: Opis
+                description: Enter zaczyna nowy akapit.
+                type: text
+                required: true
+                options:
+                  maxlength: 1500
+      - name: contact
+        label: Lokalizacja i kontakt
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+          - name: lead
+            label: Zdanie pod tytułem
+            type: text
+            options:
+              maxlength: 250
+          - name: directions
+            label: Jak nas znaleźć
+            description: Enter zaczyna nowy akapit.
+            type: text
+            required: true
+            options:
+              maxlength: 2000
+      - name: servicesLead
+        label: 'Strona „Czynności notarialne”: zdanie pod tytułem'
+        type: text
+        options:
+          maxlength: 250
+      - name: documentsLead
+        label: 'Strona „Dokumenty i opłaty”: zdanie pod tytułem'
+        type: text
+        options:
+          maxlength: 250
+      - name: newsLead
+        label: 'Strona „Aktualności”: zdanie pod tytułem'
+        type: text
+        options:
+          maxlength: 250
+
+  - name: photos
+    label: Zdjęcia na stronie
+    type: file
+    icon: Image02
+    path: src/content/photos.json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: interior
+        label: Wnętrze kancelarii
+        description: Duże zdjęcie na górze strony głównej. Zdjęcia prosto z telefonu są w porządku, strona sama je zmniejszy.
+        component: photo
+      - name: portrait
+        label: Portret notariusza
+        description: Strona główna, obok „O kancelarii”. Najlepiej pionowe.
+        component: photo
+      - name: entrance
+        label: Wejście do kancelarii
+        description: Strona „Lokalizacja i kontakt”. Najlepiej poziome.
+        component: photo
+      - name: town
+        label: Olecko
+        description: Szerokie zdjęcie na dole strony głównej, na przykład jezioro lub rynek. Najlepiej poziome.
+        component: photo

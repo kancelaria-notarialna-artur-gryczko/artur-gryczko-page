@@ -1,0 +1,46 @@
+{
+  "home": {
+    "lead": "Akty notarialne, sprawy spadkowe, pełnomocnictwa i poświadczenia dla mieszkańców Olecka i okolic.",
+    "matters": [
+      {
+        "label": "Sprzedaż mieszkania i nieruchomości gruntowej",
+        "documents": "bd5fbaaa-379f-4867-bc64-11de62d8df50"
+      },
+      {
+        "label": "Darowizna",
+        "documents": "7be61ef3-45d9-4250-bdcf-62ca335f5702"
+      },
+      {
+        "label": "Spadek, sukcesja majątku",
+        "documents": "eea78662-4d79-4608-941c-687b605ceaee"
+      },
+      {
+        "label": "Pełnomocnictwo",
+        "documents": "9e11993e-05a5-4805-b273-f9713eae1ef3"
+      }
+    ],
+    "aboutLead": "Notariusz jest osobą zaufania publicznego. Dba o to, by czynność była zgodna z prawem, a każda ze stron rozumiała jej skutki.",
+    "about": "Jesteśmy do Państwa dyspozycji, aby przeprowadzić rzetelnie i sprawnie czynność notarialną adekwatną w Państwa sprawie. Udzielimy pomocy i wsparcia w załatwieniu formalności, zadbamy o poufność i bezpieczeństwo transakcji, aby każda Państwa czynność była zgodna z prawem.",
+    "steps": [
+      {
+        "title": "Kontakt z kancelarią",
+        "text": "Prosimy zadzwonić lub napisać i krótko opisać sprawę. Ustalimy, w jaki sposób możemy Państwu najlepiej pomóc, jaka czynność notarialna będzie optymalna. Wskażemy niezbędne dokumenty potrzebne do przygotowania i podpisania w dogodnym dla Państwa terminie aktu notarialnego. Czynności poświadczeniowe dostępne są „od ręki”."
+      },
+      {
+        "title": "Zebranie dokumentów",
+        "text": "Lista wymaganych dokumentów zależy od rodzaju czynności. Skany lub kopie warto jest dostarczyć nam wcześniej lub przesłać elektronicznie w bezpieczny sposób, aby projekt aktu był gotowy na czas."
+      },
+      {
+        "title": "Podpisanie aktu",
+        "text": "Notariusz lub Zastępca Notarialny w razie konieczności wstępnie omówi z Państwem sprawę. Również podczas dokonywania czynności notarialnej przekażemy Państwu wszelkie przydatne informacje i udzielimy niezbędnych wyjaśnień zarówno co do treści samej czynności prawnej, jak i jej skutków. Odpowiemy na Państwa pytania, wskażemy optymalną drogę załatwienia sprawy. Podczas odczytania aktu notarialnego Notariusz upewni się co do woli stron i zadba o ważność czynności, weryfikując stan prawny przedmiotu umowy i brak wad oświadczeń woli.\nProsimy pamiętać o zabraniu dokumentu tożsamości. Jeżeli numer PESEL jest zastrzeżony, przed wizytą należy cofnąć zastrzeżenie."
+      }
+    ]
+  },
+  "contact": {
+    "lead": "Termin wizyty w naszej Kancelarii najlepiej ustalić wcześniej, telefonicznie lub e-mailem.",
+    "directions": "Kancelaria mieści się w centrum miasta, na I piętrze budynku położonego przy ulicy 1 Maja 3 lok. F (obok kina i Szkoły Muzycznej). Wejście od ulicy 1 Maja.\nBezpośrednio przed budynkiem, na dwóch parkingach i wzdłuż jezdni, dostępnych jest kilkanaście miejsc parkingowych. Wszystkie miejsca są ogólnodostępne.\nDostępność dla osób z niepełnosprawnościami: pomożemy w dotarciu do nas, zejdziemy do Państwa na parter, wesprzemy w zebraniu dokumentów do aktu."
+  },
+  "servicesLead": "Najczęstsze sprawy załatwiane w kancelarii. Jeżeli jakiejś brakuje na liście, prosimy o kontakt.",
+  "documentsLead": "Co przygotować przed wizytą i z czego składa się koszt. Listy są orientacyjne, ostateczną potwierdza kancelaria.",
+  "newsLead": "Bieżące informacje o najnowszych zmianach prawa w zakresie działalności Notariusza i ogłoszenia naszej Kancelarii."
+}

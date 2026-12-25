@@ -1,0 +1,56 @@
+{
+  "table": [
+    {
+      "service": "Umowa sprzedaży nieruchomości",
+      "price": "Co do zasady naliczana od wartości przedmiotu umowy"
+    },
+    {
+      "service": "Umowa darowizny",
+      "price": "Od wartości przedmiotu umowy"
+    },
+    {
+      "service": "Testament",
+      "price": "zwykły: 200 zł\nz zapisem, poleceniem lub wydziedziczeniem: 300 zł\nzapis windykacyjny: 400 zł"
+    },
+    {
+      "service": "Akt poświadczenia dziedziczenia",
+      "price": "200 zł plus opłaty za protokoły"
+    },
+    {
+      "service": "Umowa majątkowa małżeńska",
+      "price": "400 zł"
+    },
+    {
+      "service": "Pełnomocnictwo",
+      "price": "do jednej czynności: 100 zł\ndo kilku: 200 zł"
+    },
+    {
+      "service": "Poświadczenie podpisu",
+      "price": "60 zł za pełnomocnictwo i inny dokument bez określenia sumy w jego treści"
+    }
+  ],
+  "priceNote": "należy do niej doliczyć podatek VAT i opłatę za wypisy",
+  "intro": "Koszt zależy od rodzaju czynności i wartości jej przedmiotu. Dokładną kwotę podajemy przed podpisaniem aktu.",
+  "parts": [
+    {
+      "title": "Taksa notarialna",
+      "text": "Wynagrodzenie notariusza. Maksymalne stawki określa rozporządzenie Ministra Sprawiedliwości."
+    },
+    {
+      "title": "Podatek VAT",
+      "text": "Doliczany do wynagrodzenia notariusza."
+    },
+    {
+      "title": "Podatek od czynności",
+      "text": "W zależności od sprawy podatek od czynności cywilnoprawnych albo od spadków i darowizn. Notariusz pobiera go i przekazuje do urzędu skarbowego."
+    },
+    {
+      "title": "Opłata sądowa",
+      "text": "Pobierana, gdy akt zawiera wniosek o wpis do księgi wieczystej."
+    },
+    {
+      "title": "Wypisy aktu",
+      "text": "Egzemplarze aktu dla stron, sądu i urzędów, rozliczane od strony."
+    }
+  ]
+}

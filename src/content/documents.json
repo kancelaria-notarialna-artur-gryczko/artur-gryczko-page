@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bd5fbaaa-379f-4867-bc64-11de62d8df50",
+    "title": "Sprzedaż mieszkania, domu lub działki",
+    "items": "- Numer księgi wieczystej\n- Podstawa nabycia, np. akt notarialny, postanowienie sądu albo akt poświadczenia dziedziczenia\n- Cena oraz termin i sposób zapłaty, numer rachunku bankowego sprzedającego\n- Świadectwo charakterystyki energetycznej budynku lub lokalu\n- Przy mieszkaniu: zaświadczenie o braku osób zameldowanych\n- Przy działce: wypis z rejestru gruntów i zaświadczenie z gminy o przeznaczeniu w planie miejscowym lub planie ogólnym, wydanych decyzjach o warunkach zabudowy, dostępie do drogi i strefie rewitalizacji\n- Przy zakupie na kredyt: umowa kredytu lub zaświadczenie z banku",
+    "keywords": "kupno zakup nieruchomość lokal umowa przedwstępna księga wieczysta"
+  },
+  {
+    "id": "7be61ef3-45d9-4250-bdcf-62ca335f5702",
+    "title": "Darowizna lub dożywocie",
+    "items": "- Numer księgi wieczystej nieruchomości\n- Podstawa nabycia przez darczyńcę\n- Stopień pokrewieństwa między stronami (akty urodzenia)\n- Szacunkowa wartość rynkowa przedmiotu umowy\n- Przy działce: wypis z rejestru gruntów",
+    "keywords": "przepisanie mieszkanie dom rodzina"
+  },
+  {
+    "id": "eea78662-4d79-4608-941c-687b605ceaee",
+    "title": "Sprawa spadkowa",
+    "items": "- Odpis aktu zgonu i numer PESEL osoby zmarłej\n- Odpisy aktów urodzenia lub małżeństwa spadkobierców\n- Testament, jeżeli został sporządzony\n- Numery ksiąg wieczystych nieruchomości wchodzących w skład spadku",
+    "keywords": "spadek akt poświadczenie dziedziczenie odrzucenie dział zgon śmierć"
+  },
+  {
+    "id": "6cc9db14-b62c-4f31-95c1-49f2dbdc74ed",
+    "title": "Testament",
+    "items": "- Dane osób powoływanych do spadku: imiona, nazwisko, imiona rodziców i data urodzenia\n- Opis składników majątku, jeżeli mają przypaść konkretnym osobom (zapis windykacyjny)\n- Informacja o wcześniejszych testamentach",
+    "keywords": "ostatnia wola spadek"
+  },
+  {
+    "id": "8695f4eb-c341-45bd-8031-b7425fa25630",
+    "title": "Umowa majątkowa małżeńska lub podział majątku",
+    "items": "- Odpis aktu małżeństwa, jeżeli zostało już zawarte\n- Przy podziale majątku: dokument potwierdzający ustanie wspólności, np. wyrok rozwodowy\n- Przy podziale majątku: numery ksiąg wieczystych i wartość składników",
+    "keywords": "intercyza rozdzielność rozwód"
+  },
+  {
+    "id": "9e11993e-05a5-4805-b273-f9713eae1ef3",
+    "title": "Pełnomocnictwo",
+    "items": "- Dane pełnomocnika: imiona, nazwisko, imiona rodziców, adres i numer PESEL\n- Zakres spraw, do których pełnomocnik ma być upoważniony\n- Numer księgi wieczystej, jeżeli pełnomocnictwo dotyczy nieruchomości",
+    "keywords": "upoważnienie pełnomocnik"
+  },
+  {
+    "id": "6d1daa20-961b-407b-9aa8-3d60aa2236ba",
+    "title": "Poświadczenie podpisu, kopii lub daty",
+    "items": "- Do poświadczenia podpisu: dokument jeszcze niepodpisany\n- Do poświadczenia kopii: oryginał dokumentu\n- Do poświadczenia daty: dokument, który ma zostać okazany",
+    "keywords": "podpis ksero odpis data pewna"
+  },
+  {
+    "id": "1b21e08e-aff2-4d0d-bd2b-347e3a4ef380",
+    "title": "Umowa spółki",
+    "items": "- Dane wspólników i członków zarządu\n- Nazwa, siedziba i przedmiot działalności (PKD)\n- Wysokość kapitału i podział udziałów",
+    "keywords": "firma sp. z o.o. krs"
+  }
+]

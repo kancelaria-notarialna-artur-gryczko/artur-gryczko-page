@@ -83,7 +83,7 @@
   border-block: 1px solid var(--line);
 }
 
-.longerHours {
+.hoursNote {
   margin: 1rem 0 0;
   color: var(--ink-soft);
   text-align: right;
@@ -289,7 +289,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .longerHours {
+  .hoursNote {
     text-align: left;
   }
 

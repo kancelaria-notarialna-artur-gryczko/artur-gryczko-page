@@ -10,12 +10,17 @@ type PhotoProps = {
   className?: string
 }
 
-/** Shows the photo, or a labeled placeholder until the slot has a `src`. */
+/** Shows the photo, or a labeled placeholder until one is chosen. */
 export function Photo({ photo, eager = false, className = '' }: PhotoProps) {
-  if (photo.src) {
+  if (photo.file) {
     return (
       <div className={`${styles.photo} ${className}`}>
-        <img src={photo.src} alt={photo.label} loading={eager ? 'eager' : 'lazy'} />
+        <img
+          {...photo.file}
+          alt={photo.label}
+          loading={eager ? 'eager' : 'lazy'}
+          sizes={eager ? '(max-width: 860px) 100vw, 50vw' : 'auto, 100vw'}
+        />
       </div>
     )
   }

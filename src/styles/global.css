@@ -96,6 +96,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* Long web addresses must not make a phone scroll sideways. */
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -120,6 +122,12 @@ h2 {
 p,
 li {
   text-wrap: pretty;
+}
+
+/* Splits the lines evenly, so no short leftover ends up on the last one. */
+.lead,
+.entry-summary {
+  text-wrap: balance;
 }
 
 a {
@@ -353,7 +361,6 @@ main:focus {
 }
 
 .entry-summary {
-  max-width: 60ch;
   margin: 0.75rem 0 1.25rem;
   color: var(--ink-soft);
 }

@@ -1,7 +1,5 @@
-import { t } from '../lib/text.ts'
-import data from './opening-hours.json'
-
-export const longerHours = t('W zależności od potrzeb konkretnej sprawy wydłużymy dla Państwa godziny urzędowania.')
+import { line, type Saved } from '../lib/saved.ts'
+import data from './opening-hours.json' with { type: 'json' }
 
 const days = [
   { key: 'monday', name: 'Poniedziałek', short: 'pon.' },
@@ -11,8 +9,10 @@ const days = [
   { key: 'friday', name: 'Piątek', short: 'pt.' },
 ]
 
-// The file is edited in Pages CMS (see .pages.yml), which can leave a value out.
-const { hours: usual, exceptions }: { hours?: string | null; exceptions?: Record<string, string | null> | null } = data
+const saved: Saved<{ hours: string; exceptions: Record<string, string>; note: string }> = data
+
+/** The sentence below the hours. */
+export const hoursNote = line(saved?.note)
 
 type Row = {
   /** For example "Poniedziałek–piątek" and "pon.–pt.". */
@@ -24,7 +24,7 @@ type Row = {
 
 /** The opening hours, with one row for neighboring days that have the same hours. */
 export const openingHours: Row[] = days
-  .map((day) => ({ ...day, hours: exceptions?.[day.key]?.trim() || usual?.trim() || null }))
+  .map((day) => ({ ...day, hours: line(saved?.exceptions?.[day.key]) || line(saved?.hours) || null }))
   .reduce<{ first: (typeof days)[number]; last: (typeof days)[number]; hours: string | null }[]>((rows, day) => {
     const row = rows.at(-1)
     if (row?.hours === day.hours) row.last = day

@@ -1,0 +1,174 @@
+{
+  "groups": [
+    {
+      "services": [
+        {
+          "title": "Umowa sprzedaży",
+          "text": "Przeniesienie własności mieszkania, domu lub działki. Umowa sprzedaży nieruchomości wymaga formy aktu notarialnego.",
+          "documents": "bd5fbaaa-379f-4867-bc64-11de62d8df50",
+          "keywords": "kupno zakup mieszkanie dom działka grunt lokal garaż nieruchomość"
+        },
+        {
+          "title": "Umowa przedwstępna",
+          "text": "Zobowiązuje strony do zawarcia umowy sprzedaży w ustalonym terminie i na ustalonych warunkach.",
+          "documents": "bd5fbaaa-379f-4867-bc64-11de62d8df50",
+          "keywords": "zadatek zaliczka rezerwacja kredyt mieszkanie"
+        },
+        {
+          "title": "Umowa darowizny",
+          "text": "Nieodpłatne przekazanie nieruchomości lub innego majątku, najczęściej w kręgu rodziny.",
+          "documents": "7be61ef3-45d9-4250-bdcf-62ca335f5702",
+          "keywords": "darowizna prezent przepisanie dzieci rodzice mieszkanie dom"
+        },
+        {
+          "title": "Umowa dożywocia",
+          "text": "Przeniesienie własności nieruchomości w zamian za dożywotnie utrzymanie zbywcy, pomoc i opiekę w wieku senioralnym.",
+          "documents": "7be61ef3-45d9-4250-bdcf-62ca335f5702",
+          "keywords": "opieka utrzymanie dożywocie przepisanie"
+        },
+        {
+          "title": "Ustanowienie służebności",
+          "text": "Prawo do korzystania z cudzej nieruchomości w określonym zakresie, na przykład przejazdu i przechodu albo służebność osobista mieszkania.",
+          "keywords": "droga konieczna przejazd przechód mieszkanie służebność"
+        },
+        {
+          "title": "Ustanowienie hipoteki",
+          "text": "Zabezpieczenie spłaty kredytu lub innej wierzytelności na nieruchomości.",
+          "keywords": "bank kredyt pożyczka zabezpieczenie hipoteka"
+        },
+        {
+          "title": "Zniesienie współwłasności",
+          "text": "Podział wspólnej nieruchomości pomiędzy współwłaścicieli albo przyznanie jej jednemu ze współwłaścicieli.",
+          "keywords": "podział udział spłata"
+        },
+        {
+          "title": "Poddanie się egzekucji i najem okazjonalny",
+          "text": "Oświadczenia dłużników o poddaniu się egzekucji jako zabezpieczenie spełnienia świadczenia, w tym oświadczenie najemcy o poddaniu się egzekucji, dołączane do umowy najmu okazjonalnego.",
+          "keywords": "wynajem lokator mieszkanie egzekucja dłużnik dług 777"
+        }
+      ],
+      "title": "Nieruchomości",
+      "summary": "Sprzedaż, darowizna, służebności i hipoteki. Mieszkania, domy, działki i grunty rolne."
+    },
+    {
+      "services": [
+        {
+          "title": "Testament notarialny",
+          "text": "Rozrządzenia na wypadek śmierci spisane przez notariusza w formie aktu notarialnego.",
+          "documents": "6cc9db14-b62c-4f31-95c1-49f2dbdc74ed",
+          "keywords": "ostatnia wola spadek zapis windykacyjny wydziedziczenie"
+        },
+        {
+          "title": "Akt poświadczenia dziedziczenia",
+          "text": "Potwierdza, kto nabył spadek i w jakich udziałach. Co do zasady wymaga obecności wszystkich spadkobierców.",
+          "documents": "eea78662-4d79-4608-941c-687b605ceaee",
+          "keywords": "spadek stwierdzenie nabycia spadku śmierć zgon spadkobierca"
+        },
+        {
+          "title": "Przyjęcie lub odrzucenie spadku",
+          "text": "Oświadczenia spadkobiercy składane w ustawowym terminie. Spadek odrzuca się, jeżeli zmarły pozostawił długi przewyższające majątek spadkowy.",
+          "documents": "eea78662-4d79-4608-941c-687b605ceaee",
+          "keywords": "długi spadek odrzucić dobrodziejstwo inwentarza"
+        },
+        {
+          "title": "Umowa o dział spadku",
+          "text": "Zgodny podział odziedziczonego majątku pomiędzy spadkobierców, kompleksowe rozliczenie wszelkich nakładów, roszczeń i wierzytelności związanych ze spadkiem.",
+          "documents": "eea78662-4d79-4608-941c-687b605ceaee",
+          "keywords": "podział spadek rodzeństwo spłata"
+        },
+        {
+          "title": "Zrzeczenie się dziedziczenia/zachowku",
+          "text": "Umowa z przyszłym spadkodawcą, zawierana za jego życia.",
+          "keywords": "spadek zachowek"
+        }
+      ],
+      "title": "Spadki i testamenty",
+      "summary": "Testament, poświadczenie dziedziczenia, przyjęcie i odrzucenie spadku, dział spadku, zarząd sukcesyjny dla przedsiębiorcy."
+    },
+    {
+      "services": [
+        {
+          "title": "Umowa majątkowa małżeńska",
+          "text": "Ustanawia rozdzielność majątkową albo rozszerza lub ogranicza wspólność. Można ją zawrzeć przed ślubem i w trakcie małżeństwa.",
+          "documents": "8695f4eb-c341-45bd-8031-b7425fa25630",
+          "keywords": "intercyza rozdzielność małżonkowie ślub wspólność"
+        },
+        {
+          "title": "Podział majątku wspólnego",
+          "text": "Podział całego majątku wspólnego lub jego części po ustaniu wspólności majątkowej, po rozwodzie lub ustanowieniu rozdzielności majątkowej. Umowa w sposób kompleksowy ureguluje wzajemne roszczenia stron wynikające ze wspólności majątku małżonków.",
+          "documents": "8695f4eb-c341-45bd-8031-b7425fa25630",
+          "keywords": "rozwód separacja małżonkowie spłata"
+        }
+      ],
+      "title": "Małżeństwo i majątek",
+      "summary": "Zmiana ustroju majątkowego: rozdzielność majątkowa (również z wyrównaniem dorobków), rozszerzenie wspólności i podział majątku."
+    },
+    {
+      "services": [
+        {
+          "title": "Umowa spółki",
+          "text": "Zawiązanie spółki z ograniczoną odpowiedzialnością, spółki akcyjnej lub innej spółki handlowej i osobowej oraz zmiana ich umów.",
+          "documents": "1b21e08e-aff2-4d0d-bd2b-347e3a4ef380",
+          "keywords": "firma sp. z o.o. zoo spółka krs działalność statut"
+        },
+        {
+          "title": "Protokoły zgromadzeń",
+          "text": "Protokołowanie zgromadzeń wspólników, walnych zgromadzeń oraz zebrań wspólnot mieszkaniowych.",
+          "keywords": "uchwała zarząd wspólnota spółdzielnia stowarzyszenie"
+        },
+        {
+          "title": "Zbycie udziałów",
+          "text": "Umowa sprzedaży lub darowizny udziałów w spółce z podpisami notarialnie poświadczonymi.",
+          "keywords": "udziały wspólnik sprzedaż firmy"
+        },
+        {
+          "title": "Fundacja i fundacja rodzinna",
+          "text": "Akt założycielski i statut sporządzane w formie aktu notarialnego. Umowy wniesienia nieruchomości do fundacji rodzinnej.",
+          "keywords": "fundator statut sukcesja firma rodzinna"
+        },
+        {
+          "title": "Zarząd sukcesyjny",
+          "text": "Powołanie zarządcy sukcesyjnego po śmierci przedsiębiorcy. Przedsiębiorstwo zmarłego może wtedy dalej działać do czasu uregulowania spraw spadkowych.",
+          "keywords": "sukcesja zarządca firma śmierć zgon przedsiębiorca działalność gospodarcza spadek"
+        }
+      ],
+      "title": "Spółki i przedsiębiorcy",
+      "summary": "Umowy spółek, protokoły zgromadzeń, zbycie udziałów i fundacje, a po śmierci przedsiębiorcy ustanowienie zarządu sukcesyjnego jako sposobu na dalsze funkcjonowanie przedsiębiorstwa zmarłego do czasu uregulowania spraw spadkowych."
+    },
+    {
+      "services": [
+        {
+          "title": "Pełnomocnictwo",
+          "text": "Upoważnia wskazaną osobę do działania w Państwa imieniu, na przykład do sprzedaży mieszkania. Można je także odwołać.",
+          "documents": "9e11993e-05a5-4805-b273-f9713eae1ef3",
+          "keywords": "upoważnienie prokura odwołanie pełnomocnik zagranica"
+        },
+        {
+          "title": "Poświadczenie podpisu",
+          "text": "Potwierdzenie, że podpis złożyła konkretna osoba. Prosimy nie podpisywać dokumentu przed wizytą.",
+          "documents": "6d1daa20-961b-407b-9aa8-3d60aa2236ba",
+          "keywords": "podpis własnoręczność wzór podpisu"
+        },
+        {
+          "title": "Poświadczenie zgodności kopii z oryginałem",
+          "text": "Kopia lub odpis dokumentu z potwierdzeniem, że kopia jest zgodna z okazanym oryginałem.",
+          "documents": "6d1daa20-961b-407b-9aa8-3d60aa2236ba",
+          "keywords": "kopia ksero odpis skan dyplom"
+        },
+        {
+          "title": "Poświadczenie daty",
+          "text": "Potwierdza, że dokument istniał w dniu okazania go notariuszowi.",
+          "documents": "6d1daa20-961b-407b-9aa8-3d60aa2236ba",
+          "keywords": "data pewna umowa"
+        },
+        {
+          "title": "Przechowanie dokumentów",
+          "text": "Przyjęcie na przechowanie dokumentów, danych na nośniku lub pieniędzy w związku z czynnością w kancelarii.",
+          "keywords": "depozyt pieniądze sejf"
+        }
+      ],
+      "title": "Pełnomocnictwa i poświadczenia",
+      "summary": "Pełnomocnictwa, poświadczenia podpisu i zgodności z okazanym dokumentem, przechowanie dokumentów."
+    }
+  ]
+}

@@ -1,19 +1,48 @@
+import { line, type Saved } from '../lib/saved.ts'
+import data from './office.json' with { type: 'json' }
+
+const saved: Saved<{
+  phone: string
+  mobile: string
+  email: string
+  deputy: string
+  address: { street: string; city: string; position: string }
+}> = data
+
+type Phone = { label: string; href: string }
+
+function phone(number: string | null | undefined): Phone | null {
+  const label = line(number)
+  const digits = label.replace(/[^\d+]/g, '').replace(/^00/, '+')
+  if (!digits) return null
+  return { label, href: `tel:${digits.startsWith('+') ? digits : `+48${digits}`}` }
+}
+
+function coordinates(position: string | null | undefined): { lat: number; lng: number } | null {
+  const [lat, lng] = (position ?? '').split(',').map((part) => Number.parseFloat(part))
+  return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null
+}
+
+const street = line(saved?.address?.street)
+const city = line(saved?.address?.city)
+
 export const office = {
   name: 'KANCELARIA NOTARIALNA W\u00a0OLECKU Artur Gryczko',
   officeName: 'KANCELARIA NOTARIALNA W\u00a0OLECKU',
   notaryTitle: 'NOTARIUSZ',
   notary: 'Artur Gryczko',
-  deputy: 'Michał Gryczko',
-  street: 'ul.\u00a01\u00a0Maja\u00a03/F',
-  city: '19-400\u00a0OLECKO',
+  deputy: line(saved?.deputy),
+  street,
+  city,
   region: 'woj. warmińsko-mazurskie',
-  phone: { label: '87\u00a0520\u00a019\u00a019', href: 'tel:+48875201919' },
-  mobile: { label: '+48\u00a0605\u00a0421\u00a0919', href: 'tel:+48605421919' },
-  email: 'kancelaria@agnotariusz1.pl',
+  /** The main number, and the second one if there is any. */
+  phone: phone(saved?.phone) ?? phone(saved?.mobile) ?? { label: '', href: '' },
+  mobile: phone(saved?.phone) && phone(saved?.mobile),
+  email: (saved?.email ?? '').trim(),
   chamber: 'Izba Notarialna w\u00a0Białymstoku',
-  languages: 'polski',
-  coordinates: { lat: 54.038461, lng: 22.507984 },
+  coordinates: coordinates(saved?.address?.position),
   directionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=' +
-    encodeURIComponent('1 Maja 3, 19-400 Olecko'),
+    // Without the number of the unit, which Google Maps does not know.
+    encodeURIComponent(`${street.replace(/\/.*/, '')}, ${city}`.replace(/\s/g, ' ')),
 }

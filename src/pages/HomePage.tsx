@@ -7,42 +7,14 @@ import { Photo } from '../components/Photo.tsx'
 import { Seal } from '../components/Seal.tsx'
 import { SearchBox } from '../components/SearchBox.tsx'
 import { office } from '../content/office.ts'
-import { longerHours, openingHours } from '../content/openingHours.ts'
+import { hoursNote, openingHours } from '../content/openingHours.ts'
 import { pageMeta, paths } from '../content/pages.ts'
 import { photos } from '../content/photos.ts'
 import { serviceGroups } from '../content/services.ts'
+import { texts } from '../content/texts.ts'
 import { t } from '../lib/text.ts'
 import { usePageMeta } from '../lib/usePageMeta.ts'
 import styles from './HomePage.module.css'
-
-const commonMatters = [
-  { label: t('Sprzedaż mieszkania i nieruchomości gruntowej'), to: `${paths.documents}#dokumenty-sprzedaz` },
-  { label: 'Darowizna', to: `${paths.documents}#dokumenty-darowizna` },
-  { label: 'Spadek, sukcesja majątku', to: `${paths.documents}#dokumenty-spadek` },
-  { label: 'Pełnomocnictwo', to: `${paths.documents}#dokumenty-pelnomocnictwo` },
-]
-
-const visitSteps = [
-  {
-    title: 'Kontakt z kancelarią',
-    text: [
-      t('Prosimy zadzwonić lub napisać i krótko opisać sprawę. Ustalimy, w jaki sposób możemy Państwu najlepiej pomóc, jaka czynność notarialna będzie optymalna. Wskażemy niezbędne dokumenty potrzebne do przygotowania i podpisania w dogodnym dla Państwa terminie aktu notarialnego. Czynności poświadczeniowe dostępne są „od ręki”.'),
-    ],
-  },
-  {
-    title: 'Zebranie dokumentów',
-    text: [
-      t('Lista wymaganych dokumentów zależy od rodzaju czynności. Skany lub kopie warto jest dostarczyć nam wcześniej lub przesłać elektronicznie w bezpieczny sposób, aby projekt aktu był gotowy na czas.'),
-    ],
-  },
-  {
-    title: 'Podpisanie aktu',
-    text: [
-      t('Notariusz lub Zastępca Notarialny w razie konieczności wstępnie omówi z Państwem sprawę. Również podczas dokonywania czynności notarialnej przekażemy Państwu wszelkie przydatne informacje i udzielimy niezbędnych wyjaśnień zarówno co do treści samej czynności prawnej, jak i jej skutków. Odpowiemy na Państwa pytania, wskażemy optymalną drogę załatwienia sprawy. Podczas odczytania aktu notarialnego Notariusz upewni się co do woli stron i zadba o ważność czynności, weryfikując stan prawny przedmiotu umowy i brak wad oświadczeń woli.'),
-      t('Prosimy pamiętać o zabraniu dokumentu tożsamości. Jeżeli numer PESEL jest zastrzeżony, przed wizytą należy cofnąć zastrzeżenie.'),
-    ],
-  },
-]
 
 export function HomePage() {
   usePageMeta(pageMeta.home)
@@ -55,22 +27,22 @@ export function HomePage() {
             <span className={styles.officeName}>{office.officeName}</span>{' '}
             <NotaryName className={styles.notary} />
           </h1>
-          <p className="lead">
-            {t('Akty notarialne, sprawy spadkowe, pełnomocnictwa i poświadczenia dla mieszkańców Olecka i okolic.')}
-          </p>
+          {texts.home.lead && <p className="lead">{texts.home.lead}</p>}
           <div className={styles.finder}>
             <SearchBox
               size="large"
               label={t('W czym możemy Państwu pomóc?')}
               placeholder="np. testament"
             />
-            <ul className={styles.matters} aria-label="Najczęstsze sprawy">
-              {commonMatters.map(({ label, to }) => (
-                <li key={label}>
-                  <AppLink to={to}>{label}</AppLink>
-                </li>
-              ))}
-            </ul>
+            {texts.home.matters.length > 0 && (
+              <ul className={styles.matters} aria-label="Najczęstsze sprawy">
+                {texts.home.matters.map(({ label, to }, index) => (
+                  <li key={index}>
+                    <AppLink to={to}>{label}</AppLink>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <Announcements />
         </div>
@@ -95,9 +67,11 @@ export function HomePage() {
             <dd>
               <a href={office.phone.href}>{office.phone.label}</a>
             </dd>
-            <dd>
-              <a href={office.mobile.href}>{office.mobile.label}</a>
-            </dd>
+            {office.mobile && (
+              <dd>
+                <a href={office.mobile.href}>{office.mobile.label}</a>
+              </dd>
+            )}
           </div>
           <div>
             <dt>E-mail</dt>
@@ -114,35 +88,31 @@ export function HomePage() {
             ))}
           </div>
         </dl>
-        <p className={styles.longerHours}>{longerHours}</p>
+        {hoursNote && <p className={styles.hoursNote}>{hoursNote}</p>}
       </section>
 
       <section className={`container section ${styles.about}`}>
         <Photo photo={photos.portrait} className={`${styles.portrait} reveal`} />
         <div className="reveal">
           <h2>{t('O kancelarii')}</h2>
-          <p className="lead">
-            {t('Notariusz jest osobą zaufania publicznego. Dba o to, by czynność była zgodna z prawem, a każda ze stron rozumiała jej skutki.')}
-          </p>
-          <p>
-            {t('Jesteśmy do Państwa dyspozycji, aby przeprowadzić rzetelnie i sprawnie czynność notarialną adekwatną w Państwa sprawie. Udzielimy pomocy i wsparcia w załatwieniu formalności, zadbamy o poufność i bezpieczeństwo transakcji, aby każda Państwa czynność była zgodna z prawem.')}
-          </p>
+          {texts.home.aboutLead && <p className="lead">{texts.home.aboutLead}</p>}
+          {texts.home.about.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
           <dl className={styles.details}>
             <div>
               <dt>Notariusz</dt>
               <dd>{office.notary}</dd>
             </div>
-            <div>
-              <dt>Zastępca notarialny</dt>
-              <dd>{office.deputy}</dd>
-            </div>
+            {office.deputy && (
+              <div>
+                <dt>Zastępca notarialny</dt>
+                <dd>{office.deputy}</dd>
+              </div>
+            )}
             <div>
               <dt>Izba</dt>
               <dd>{office.chamber}</dd>
-            </div>
-            <div>
-              <dt>Język obsługi</dt>
-              <dd>{office.languages}</dd>
             </div>
           </dl>
         </div>
@@ -155,7 +125,7 @@ export function HomePage() {
             <li key={group.id} className="reveal">
               <AppLink to={`${paths.services}#${group.id}`}>
                 <h3>{group.title}</h3>
-                <p>{group.summary}</p>
+                {group.summary && <p>{group.summary}</p>}
                 <Icon name="arrow" size={26} />
               </AppLink>
             </li>
@@ -163,22 +133,24 @@ export function HomePage() {
         </ul>
       </section>
 
-      <section className="container section">
-        <h2 className="reveal">Jak przygotować się do wizyty</h2>
-        <ol className={styles.steps}>
-          {visitSteps.map((step) => (
-            <li key={step.title} className="reveal">
-              <h3>{t(step.title)}</h3>
-              {step.text.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </li>
-          ))}
-        </ol>
-        <AppLink className="button quiet" to={`${paths.documents}#dokumenty`}>
-          Sprawdź potrzebne dokumenty
-        </AppLink>
-      </section>
+      {texts.home.steps.length > 0 && (
+        <section className="container section">
+          <h2 className="reveal">Jak przygotować się do wizyty</h2>
+          <ol className={styles.steps}>
+            {texts.home.steps.map((step, index) => (
+              <li key={index} className="reveal">
+                <h3>{step.title}</h3>
+                {step.text.map((paragraph, paragraphIndex) => (
+                  <p key={paragraphIndex}>{paragraph}</p>
+                ))}
+              </li>
+            ))}
+          </ol>
+          <AppLink className="button quiet" to={`${paths.documents}#dokumenty`}>
+            Sprawdź potrzebne dokumenty
+          </AppLink>
+        </section>
+      )}
 
       <section className={`container section ${styles.visit}`}>
         <Photo photo={photos.town} className={styles.townPhoto} />

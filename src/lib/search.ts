@@ -1,7 +1,7 @@
 import { abbreviations } from '../content/abbreviations.ts'
 import { announcementsOn, officeToday } from '../content/announcements.ts'
 import { documentLists, alwaysNeeded } from '../content/documents.ts'
-import { costParts, feeTable } from '../content/fees.ts'
+import { fees } from '../content/fees.ts'
 import { office } from '../content/office.ts'
 import { navigation, paths } from '../content/pages.ts'
 import { serviceGroups } from '../content/services.ts'
@@ -47,7 +47,7 @@ const entries: Entry[] = [
       entry(
         { title: service.title, section: group.title, to: `${paths.services}#${service.id}` },
         service.keywords,
-        service.text,
+        service.text.join(' '),
       ),
     ),
   ]),
@@ -59,19 +59,19 @@ const entries: Entry[] = [
   ...documentLists.map((list) =>
     entry(
       { title: list.title, section: 'Potrzebne dokumenty', to: `${paths.documents}#${list.id}` },
-      `dokumenty ${list.keywords ?? ''}`,
+      `dokumenty ${list.keywords}`,
       list.items.join(' '),
     ),
   ),
   entry(
     { title: 'Opłaty notarialne', section: 'Opłaty', to: `${paths.documents}#oplaty` },
     'cennik cena koszt koszty ile kosztuje taksa stawki podatek vat pcc płatność',
-    [...costParts.map((part) => `${part.title} ${part.text}`), ...feeTable.map((row) => row.service)].join(' '),
+    [...fees.parts.map((part) => `${part.title} ${part.text}`), ...fees.table.map((row) => row.service)].join(' '),
   ),
   entry(
     { title: 'Telefon i\u00a0e-mail', section: 'Kontakt', to: `${paths.contact}#kontakt` },
     'numer zadzwonić telefon mail poczta umówić wizyta termin spotkanie',
-    `${office.phone.label} ${office.mobile.label} ${office.email}`,
+    `${office.phone.label} ${office.mobile?.label ?? ''} ${office.email}`,
   ),
   entry(
     { title: 'Godziny otwarcia', section: 'Kontakt', to: `${paths.contact}#godziny` },

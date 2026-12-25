@@ -11,24 +11,38 @@ Website built with React, Vite and TypeScript.
 
 ## Where to edit content
 
-All text lives in `src/content/`. Search picks up changes automatically.
+Most of the content is edited in Pages CMS (next section). It lives in `src/content/`, in JSON files
+that the forms save. The `.ts` file with the same name tidies the saved text for the pages. Search
+picks up changes automatically.
 
-- `office.ts`: name, address, phone, e-mail
-- `opening-hours.json`: opening hours for Monday to Friday, and days with different hours
+- `office.json`: phone numbers, e-mail, deputy, address and map position
+- `opening-hours.json`: opening hours for Monday to Friday, days with different hours, and a note
 - `announcements/`: announcements (Aktualności), one file each
-- `services.ts`: notarial acts (Czynności notarialne)
-- `documents.ts`: document checklists
-- `fees.ts`: fees
-- `photos.ts`: photo slots
+- `services.json`: notarial acts (Czynności notarialne)
+- `documents-always.json`, `documents.json`: document checklists
+- `fees.json`: price list and the explanation of costs
+- `texts.json`: other texts on the pages
+- `photos.json`, `photos/`: photos
 
-Empty opening hours show a "do uzupełnienia" placeholder on the page. To add a photo, put the file in
-`public/photos/` and set `src` for its slot, for example `src: '/photos/portret.jpg'`.
+Only in code: names and the notary's chamber (`office.ts`), page titles and descriptions
+(`pages.ts`), headings and the privacy policy (`src/pages/`).
 
 ## Editing in Pages CMS
 
-Announcements and opening hours can be edited in forms at https://app.pagescms.org, without Git.
+The notary edits everything listed above in forms at https://app.pagescms.org, without Git.
 `.pages.yml` describes the forms. Every save is a commit to `main`, so it is live after about a
 minute. Run `git pull` before working locally to get these commits.
+
+Things to know when changing the forms or the code that reads them:
+
+- Pages CMS drops empty fields, and fields that `.pages.yml` does not describe. The site must work
+  without any of them; `src/lib/saved.ts` has the types and helpers for that.
+- The number of groups in Czynności notarialne is fixed at five. Raise `max` in `.pages.yml` to add one.
+- Services and home page links refer to a document list by its hidden `id`, so its title can change.
+  When a list is deleted, the links to it disappear or lead to the Dokumenty page.
+- Uploaded photos stay in their original size in `src/content/photos/`. The build makes smaller WebP
+  copies without location data (`photoFiles.ts`). A photo it cannot read shows as a placeholder.
+- If a build fails, the previous version of the site stays online.
 
 An announcement is shown from its "Pokaż od" day until the end of its "Pokaż do" day, in Polish time.
 Without a "Pokaż do" day it is shown for 3 months. Then it disappears from the whole site by itself. The file stays in the folder until someone deletes it.

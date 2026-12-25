@@ -3,10 +3,14 @@ import { office } from './src/content/office.ts'
 import { pageMeta, paths, type PageKey } from './src/content/pages.ts'
 import { site } from './src/content/site.ts'
 
+function escape(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+}
+
 function withMeta(html: string, title: string, description: string): string {
   return html
-    .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*/, (_, start: string) => start + description)
+    .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, (_, start: string) => start + escape(description))
 }
 
 /**

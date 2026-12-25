@@ -3,9 +3,10 @@ import { OfficeMap } from '../components/OfficeMap.tsx'
 import { PageHeader } from '../components/PageHeader.tsx'
 import { Photo } from '../components/Photo.tsx'
 import { office } from '../content/office.ts'
-import { longerHours, openingHours } from '../content/openingHours.ts'
+import { hoursNote, openingHours } from '../content/openingHours.ts'
 import { pageMeta } from '../content/pages.ts'
 import { photos } from '../content/photos.ts'
+import { texts } from '../content/texts.ts'
 import { t } from '../lib/text.ts'
 import { usePageMeta } from '../lib/usePageMeta.ts'
 import styles from './ContactPage.module.css'
@@ -15,10 +16,7 @@ export function ContactPage() {
 
   return (
     <>
-      <PageHeader
-        title={t('Lokalizacja i kontakt')}
-        lead={t('Termin wizyty w naszej Kancelarii najlepiej ustalić wcześniej, telefonicznie lub e-mailem.')}
-      />
+      <PageHeader title={t('Lokalizacja i kontakt')} lead={texts.contact.lead} />
 
       <div className={`container ${styles.top}`}>
         <section id="kontakt" className={styles.contact}>
@@ -26,9 +24,11 @@ export function ContactPage() {
           <a className={styles.phone} href={office.phone.href}>
             {office.phone.label}
           </a>
-          <a className={styles.mobile} href={office.mobile.href}>
-            {office.mobile.label}
-          </a>
+          {office.mobile && (
+            <a className={styles.mobile} href={office.mobile.href}>
+              {office.mobile.label}
+            </a>
+          )}
           <a className={styles.email} href={`mailto:${office.email}`}>
             {office.email}
           </a>
@@ -53,7 +53,7 @@ export function ContactPage() {
               </div>
             ))}
           </dl>
-          <p className={styles.longerHours}>{longerHours}</p>
+          {hoursNote && <p className={styles.hoursNote}>{hoursNote}</p>}
         </section>
       </div>
 
@@ -64,22 +64,16 @@ export function ContactPage() {
             Wyznacz trasę
           </a>
         </div>
-        <OfficeMap />
+        {office.coordinates && <OfficeMap {...office.coordinates} />}
       </section>
 
       <section className={`container section ${styles.entrance}`}>
         <Photo photo={photos.entrance} className={`${styles.entrancePhoto} reveal`} />
         <div className="reveal">
           <h2>Jak nas znaleźć</h2>
-          <p>
-            {t('Kancelaria mieści się w centrum miasta, na I piętrze budynku położonego przy ulicy 1\u00a0Maja\u00a03 lok.\u00a0F (obok kina i Szkoły Muzycznej). Wejście od ulicy 1\u00a0Maja.')}
-          </p>
-          <p>
-            {t('Bezpośrednio przed budynkiem, na dwóch parkingach i wzdłuż jezdni, dostępnych jest kilkanaście miejsc parkingowych. Wszystkie miejsca są ogólnodostępne.')}
-          </p>
-          <p>
-            {t('Dostępność dla osób z niepełnosprawnościami: pomożemy w dotarciu do nas, zejdziemy do Państwa na parter, wesprzemy w zebraniu dokumentów do aktu.')}
-          </p>
+          {texts.contact.directions.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
+          ))}
         </div>
       </section>
     </>
