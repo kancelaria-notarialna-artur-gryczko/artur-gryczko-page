@@ -13,18 +13,6 @@
   border-color: var(--brand);
 }
 
-.announcements ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.announcements li + li {
-  margin-top: 0.9rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--line);
-}
-
 .announcements h2 {
   font-size: 1.1875rem;
   line-height: 1.3;

@@ -4,23 +4,18 @@ import styles from './Announcements.module.css'
 import { AppLink } from './AppLink.tsx'
 import { Icon } from './Icon.tsx'
 
-const SHOWN = 2
-
-/** The latest announcements. The whole box leads to the news page. Renders nothing when there are none. */
+/**
+ * Only the newest announcement, so that the box stays small. The whole box leads to the news page,
+ * which has them all. Renders nothing when there are none.
+ */
 export function Announcements() {
-  const announcements = useAnnouncements()
-  if (announcements.length === 0) return null
+  const [latest] = useAnnouncements()
+  if (!latest) return null
 
   return (
     <section className={styles.announcements} aria-label="Aktualności">
-      <ul>
-        {announcements.slice(0, SHOWN).map(({ id, title, intro }) => (
-          <li key={id}>
-            <h2>{title}</h2>
-            {intro && <p>{intro}</p>}
-          </li>
-        ))}
-      </ul>
+      <h2>{latest.title}</h2>
+      {latest.intro && <p>{latest.intro}</p>}
       <AppLink to={paths.news}>
         Więcej w{'\u00a0'}aktualnościach
         <Icon name="arrow" size={18} />

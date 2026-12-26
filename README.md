@@ -47,8 +47,8 @@ Things to know when changing the forms or the code that reads them:
 An announcement is shown from its "Pokaż od" day until the end of its "Pokaż do" day, in Polish time.
 Without a "Pokaż do" day it is shown for 3 months. Then it disappears from the whole site by itself. The file stays in the folder until someone deletes it.
 
-The box on the home page shows the title and the short text ("Krótka treść") of the two newest
-announcements and disappears when there are none. The Aktualności page shows the three newest ones and
+The box on the home page shows the title and the short text ("Krótka treść") of the newest
+announcement and disappears when there are none. The Aktualności page shows the three newest ones and
 a button for the older ones. An opened announcement shows the short text and below it the further text
 ("Dalsza treść"). `announcementTexts.ts` converts both to HTML during the build.
 
