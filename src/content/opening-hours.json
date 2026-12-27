@@ -1,5 +1,7 @@
 {
   "hours": "8:00–15:30",
-  "exceptions": {},
+  "exceptions": {
+    "tuesday": "8:00–16:00"
+  },
   "note": "W zależności od potrzeb konkretnej sprawy wydłużymy dla Państwa godziny urzędowania."
 }
