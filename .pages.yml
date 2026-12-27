@@ -326,19 +326,19 @@ content:
       delete: false
     fields:
       - name: phone
-        label: Telefon
+        label: Główny telefon
         type: string
         required: true
         pattern:
           regex: '^\+?[\d ()-]{7,20}$'
-          message: Proszę wpisać jeden numer, na przykład „87 520 19 19”.
-      - name: mobile
+          message: Proszę wpisać jeden numer, na przykład „+48 605 421 919”.
+      - name: secondPhone
         label: Drugi telefon
         description: Niewymagane.
         type: string
         pattern:
           regex: '^\+?[\d ()-]{7,20}$'
-          message: Proszę wpisać jeden numer, na przykład „+48 605 421 919”.
+          message: Proszę wpisać jeden numer, na przykład „87 520 19 19”.
       - name: email
         label: E-mail
         type: string

@@ -3,7 +3,7 @@ import data from './office.json' with { type: 'json' }
 
 const saved: Saved<{
   phone: string
-  mobile: string
+  secondPhone: string
   email: string
   deputy: string
   address: { street: string; city: string; position: string }
@@ -36,8 +36,8 @@ export const office = {
   city,
   region: 'woj. warmińsko-mazurskie',
   /** The main number, and the second one if there is any. */
-  phone: phone(saved?.phone) ?? phone(saved?.mobile) ?? { label: '', href: '' },
-  mobile: phone(saved?.phone) && phone(saved?.mobile),
+  phone: phone(saved?.phone) ?? phone(saved?.secondPhone) ?? { label: '', href: '' },
+  secondPhone: phone(saved?.phone) && phone(saved?.secondPhone),
   email: (saved?.email ?? '').trim(),
   chamber: 'Izba Notarialna w\u00a0Białymstoku',
   coordinates: coordinates(saved?.address?.position),

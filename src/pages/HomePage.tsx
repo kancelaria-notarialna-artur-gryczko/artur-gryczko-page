@@ -67,9 +67,9 @@ export function HomePage() {
             <dd>
               <a href={office.phone.href}>{office.phone.label}</a>
             </dd>
-            {office.mobile && (
+            {office.secondPhone && (
               <dd>
-                <a href={office.mobile.href}>{office.mobile.label}</a>
+                <a href={office.secondPhone.href}>{office.secondPhone.label}</a>
               </dd>
             )}
           </div>

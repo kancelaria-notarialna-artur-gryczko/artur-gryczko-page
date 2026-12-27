@@ -6,6 +6,7 @@
 }
 
 .contact {
+  container-type: inline-size;
   display: grid;
   justify-items: start;
 }
@@ -13,7 +14,8 @@
 .phone {
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 1.6rem + 5.4vw, 5.25rem);
+  /* The second value keeps a number with +48 on one line in its column. */
+  font-size: min(clamp(2.75rem, 1.6rem + 5.4vw, 5.25rem), 13.4cqi);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -25,7 +27,7 @@
   color: var(--brand);
 }
 
-.mobile {
+.secondPhone {
   margin-top: 0.75rem;
   color: var(--ink);
   font-family: var(--font-display);
@@ -37,7 +39,7 @@
   transition: color 0.2s;
 }
 
-.mobile:hover {
+.secondPhone:hover {
   color: var(--brand);
 }
 

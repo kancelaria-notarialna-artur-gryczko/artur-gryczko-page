@@ -26,9 +26,9 @@ export function Footer() {
         <p>
           <a href={office.phone.href}>{office.phone.label}</a>
           <br />
-          {office.mobile && (
+          {office.secondPhone && (
             <>
-              <a href={office.mobile.href}>{office.mobile.label}</a>
+              <a href={office.secondPhone.href}>{office.secondPhone.label}</a>
               <br />
             </>
           )}

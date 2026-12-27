@@ -24,9 +24,9 @@ export function ContactPage() {
           <a className={styles.phone} href={office.phone.href}>
             {office.phone.label}
           </a>
-          {office.mobile && (
-            <a className={styles.mobile} href={office.mobile.href}>
-              {office.mobile.label}
+          {office.secondPhone && (
+            <a className={styles.secondPhone} href={office.secondPhone.href}>
+              {office.secondPhone.label}
             </a>
           )}
           <a className={styles.email} href={`mailto:${office.email}`}>
