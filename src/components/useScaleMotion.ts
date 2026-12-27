@@ -1,5 +1,7 @@
 import { useEffect, type RefObject } from 'react'
-import type { SealShapes } from './sealShapes.ts'
+import { sealShapes } from './sealShapes.ts'
+
+const { pivot, arm } = sealShapes
 
 /** How far the beam leans when the pointer is at the edge of the logo, in degrees. */
 const LEAN = 8
@@ -8,17 +10,16 @@ const LEAN = 8
 const PUSH = 72
 
 /**
- * Tips the scale in the logo towards the pointer, only while the pointer is over the logo
- * (or over the link around it). A tap on a touch screen makes it swing once.
+ * Tips the scale in the logo towards the pointer, only while the pointer is over the logo.
+ * A tap on a touch screen makes it swing once.
  */
-export function useScaleMotion(ref: RefObject<SVGSVGElement | null>, { pivot, arm }: SealShapes) {
+export function useScaleMotion(ref: RefObject<SVGSVGElement | null>) {
   useEffect(() => {
     const svg = ref.current
     const beam = svg?.querySelector('[data-part="beam"]')
     const pans = svg?.querySelectorAll('[data-part="pan"]')
     if (!svg || !beam || !pans) return
 
-    const area: Element = svg.closest('a') ?? svg
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     let target = 0
@@ -66,8 +67,7 @@ export function useScaleMotion(ref: RefObject<SVGSVGElement | null>, { pivot, ar
       frame = requestAnimationFrame(step)
     }
 
-    function onMove(event: Event) {
-      const { pointerType, clientX } = event as PointerEvent
+    function onMove({ pointerType, clientX }: PointerEvent) {
       if (pointerType === 'touch' || reducedMotion.matches) return
       const { left, width } = svg!.getBoundingClientRect()
       released = false
@@ -75,28 +75,28 @@ export function useScaleMotion(ref: RefObject<SVGSVGElement | null>, { pivot, ar
       wake()
     }
 
-    function onLeave(event: Event) {
-      if ((event as PointerEvent).pointerType === 'touch') return
+    function onLeave({ pointerType }: PointerEvent) {
+      if (pointerType === 'touch') return
       released = true
       target = 0
       wake()
     }
 
-    function onTap(event: Event) {
-      if ((event as PointerEvent).pointerType !== 'touch' || reducedMotion.matches) return
+    function onTap({ pointerType }: PointerEvent) {
+      if (pointerType !== 'touch' || reducedMotion.matches) return
       released = false
       speed += PUSH
       wake()
     }
 
-    area.addEventListener('pointermove', onMove)
-    area.addEventListener('pointerleave', onLeave)
-    area.addEventListener('pointerup', onTap)
+    svg.addEventListener('pointermove', onMove)
+    svg.addEventListener('pointerleave', onLeave)
+    svg.addEventListener('pointerup', onTap)
     return () => {
       cancelAnimationFrame(frame)
-      area.removeEventListener('pointermove', onMove)
-      area.removeEventListener('pointerleave', onLeave)
-      area.removeEventListener('pointerup', onTap)
+      svg.removeEventListener('pointermove', onMove)
+      svg.removeEventListener('pointerleave', onLeave)
+      svg.removeEventListener('pointerup', onTap)
     }
-  }, [ref, pivot, arm])
+  }, [ref])
 }

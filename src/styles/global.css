@@ -15,7 +15,9 @@
   --button-hover: var(--brand-hover);
   --on-brand: #ffffff;
   --seal: #dc143c;
-  --mark: #1f24a6;
+  --mark-deep: #1a1e8a;
+  --mark-mid: #272dc4;
+  --mark-soft: #565ce0;
   --highlight: #d3e1fb;
   --focus-halo: rgb(0 87 217 / 0.18);
   --contour-deep: #a9c3ee;
@@ -55,7 +57,9 @@
   --button-hover: #0057d9;
   --on-brand: #ffffff;
   --seal: #dc143c;
-  --mark: #3b86ff;
+  --mark-deep: #a9cbff;
+  --mark-mid: #3b86ff;
+  --mark-soft: #0065fc;
   --highlight: #0b3a82;
   --focus-halo: rgb(0 101 252 / 0.35);
   --contour-deep: #0c2f66;

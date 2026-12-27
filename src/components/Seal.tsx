@@ -1,21 +1,28 @@
 import { useRef } from 'react'
+import { guillocheBand } from '../lib/patterns.ts'
 import styles from './Seal.module.css'
-import { largeSeal, smallSeal, type SealShapes } from './sealShapes.ts'
+import { sealShapes } from './sealShapes.ts'
 import { useScaleMotion } from './useScaleMotion.ts'
 
-function Drawing({ shapes, className }: { shapes: SealShapes; className: string }) {
-  const { rings, stand, details, knob, beam, pivot, arm, cords, bowl } = shapes
+const markBands = [
+  guillocheBand({ radius: 79, amplitude: 14, lobes: 10, strands: 4 }),
+  guillocheBand({ radius: 53, amplitude: 10, lobes: 8, strands: 4 }),
+]
+
+/** The office's logo, a scale on a column. The scale moves only while the pointer is over it. */
+export function Seal() {
+  const { rings, stand, details, knob, beam, pivot, arm, cords, bowl } = sealShapes
   const ref = useRef<SVGSVGElement>(null)
-  useScaleMotion(ref, shapes)
+  useScaleMotion(ref)
 
   return (
-    <svg ref={ref} className={`${styles.seal} ${className}`} viewBox="-100 -100 200 200" aria-hidden="true">
+    <svg ref={ref} className={styles.seal} viewBox="-100 -100 200 200" aria-hidden="true">
       <circle className={styles.ground} r="98" />
       {rings.map(([r, width]) => (
         <circle key={r} className={styles.line} r={r} strokeWidth={width} />
       ))}
       <path d={stand} />
-      {details?.map(({ d, width }) => (
+      {details.map(({ d, width }) => (
         <path key={d} className={styles.line} d={d} strokeWidth={width} />
       ))}
       <circle {...knob} />
@@ -30,15 +37,21 @@ function Drawing({ shapes, className }: { shapes: SealShapes; className: string 
   )
 }
 
-/** The office's logo. The scale moves only while the pointer is over it. */
-export function Seal() {
-  return <Drawing shapes={largeSeal} className={styles.large} />
-}
-
 /**
- * Simplified version for the header and footer.
+ * Small rosette for the header and footer, which keeps drawing itself.
  * Set `--mark-size` on a parent to change its size.
  */
 export function SealMark() {
-  return <Drawing shapes={smallSeal} className={styles.mark} />
+  return (
+    <svg className={styles.mark} viewBox="-100 -100 200 200" aria-hidden="true">
+      {markBands.map((band, i) => (
+        <g key={i}>
+          {band.map((d) => (
+            <path key={d} d={d} pathLength={1} />
+          ))}
+        </g>
+      ))}
+      <circle r="34" />
+    </svg>
+  )
 }

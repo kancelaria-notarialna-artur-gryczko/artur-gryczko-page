@@ -1,11 +1,13 @@
 .seal {
   display: block;
+  width: 100%;
+  height: auto;
   color: #fff;
   fill: currentColor;
 }
 
 .ground {
-  fill: var(--seal-ground);
+  fill: var(--seal);
 }
 
 .line {
@@ -15,17 +17,49 @@
   stroke-linejoin: round;
 }
 
-.large {
-  --seal-ground: var(--seal);
-
-  width: 100%;
-  height: auto;
-}
-
 .mark {
-  --seal-ground: var(--mark);
-
+  display: block;
   flex: none;
   width: var(--mark-size, 2.625rem);
   height: var(--mark-size, 2.625rem);
+}
+
+.mark path {
+  fill: none;
+  stroke: var(--mark-mid);
+  stroke-width: 4;
+}
+
+.mark path:nth-child(1) {
+  stroke: var(--mark-soft);
+}
+
+.mark path:nth-child(3) {
+  stroke: var(--mark-deep);
+}
+
+.mark circle {
+  fill: var(--mark-deep);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark path {
+    stroke-dasharray: 1;
+    animation: redraw 6s ease-in-out infinite;
+  }
+}
+
+@keyframes redraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  40%,
+  65% {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -1;
+  }
 }
