@@ -9,9 +9,11 @@ import styles from './SearchBox.module.css'
 type SearchBoxProps = {
   label: string
   placeholder: string
-  /** `large` shows the label above the field. */
+  /** `large` has a taller field. */
   size?: 'compact' | 'large'
   onNavigate?: () => void
+  /** Gets the address of the chosen result. Returns true if it has shown the result itself. */
+  onPick?: (to: string) => boolean
 }
 
 function Highlighted({ text, tokens }: { text: string; tokens: string[] }) {
@@ -28,7 +30,7 @@ function Highlighted({ text, tokens }: { text: string; tokens: string[] }) {
   })
 }
 
-export function SearchBox({ label, placeholder, size = 'compact', onNavigate }: SearchBoxProps) {
+export function SearchBox({ label, placeholder, size = 'compact', onNavigate, onPick }: SearchBoxProps) {
   const id = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
@@ -45,6 +47,7 @@ export function SearchBox({ label, placeholder, size = 'compact', onNavigate }: 
     setOpen(false)
     setQuery('')
     inputRef.current?.blur()
+    if (onPick?.(to)) return
     onNavigate?.()
     void navigate(to, { viewTransition: to.split('#')[0] !== pathname })
   }
@@ -73,7 +76,7 @@ export function SearchBox({ label, placeholder, size = 'compact', onNavigate }: 
         if (result) go(result.to)
       }}
     >
-      <label htmlFor={`${id}-input`} className={size === 'large' ? styles.label : 'visually-hidden'}>
+      <label htmlFor={`${id}-input`} className="visually-hidden">
         {label}
       </label>
       <div className={styles.field}>

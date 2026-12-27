@@ -32,9 +32,10 @@
       },
       {
         "title": "Podpisanie aktu",
-        "text": "Notariusz lub Zastępca Notarialny w razie konieczności wstępnie omówi z Państwem sprawę. Również podczas dokonywania czynności notarialnej przekażemy Państwu wszelkie przydatne informacje i udzielimy niezbędnych wyjaśnień zarówno co do treści samej czynności prawnej, jak i jej skutków. Odpowiemy na Państwa pytania, wskażemy optymalną drogę załatwienia sprawy. Podczas odczytania aktu notarialnego Notariusz upewni się co do woli stron i zadba o ważność czynności, weryfikując stan prawny przedmiotu umowy i brak wad oświadczeń woli.\nProsimy pamiętać o zabraniu dokumentu tożsamości. Jeżeli numer PESEL jest zastrzeżony, przed wizytą należy cofnąć zastrzeżenie."
+        "text": "Notariusz lub Zastępca Notarialny w razie konieczności wstępnie omówi z Państwem sprawę. Również podczas dokonywania czynności notarialnej przekażemy Państwu wszelkie przydatne informacje i udzielimy niezbędnych wyjaśnień zarówno co do treści samej czynności prawnej, jak i jej skutków. Odpowiemy na Państwa pytania, wskażemy optymalną drogę załatwienia sprawy. Podczas odczytania aktu notarialnego Notariusz upewni się co do woli stron i zadba o ważność czynności, weryfikując stan prawny przedmiotu umowy i brak wad oświadczeń woli."
       }
-    ]
+    ],
+    "reminder": "Prosimy pamiętać o zabraniu dokumentu tożsamości. Jeżeli numer PESEL jest zastrzeżony, przed wizytą należy cofnąć zastrzeżenie."
   },
   "contact": {
     "lead": "Termin wizyty w naszej Kancelarii najlepiej ustalić wcześniej, telefonicznie lub e-mailem.",

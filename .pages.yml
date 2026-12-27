@@ -20,10 +20,6 @@ components:
       value: '{id}'
       label: '{title}'
       search: title
-  photo:
-    type: image
-    options:
-      media: photos
 
 # New rows of a list start closed. A default name makes them recognizable, and `pattern` stops it from being saved.
 content:
@@ -135,6 +131,7 @@ content:
         fields:
           - name: service
             label: Czynność
+            description: Cena pojawia się też przy sprawach, których nazwa zaczyna się od tych samych słów, na przykład „Testament” przy „Testament notarialny”.
             type: string
             required: true
             default: Nowa pozycja
@@ -151,11 +148,11 @@ content:
             options:
               maxlength: 400
       - name: priceNote
-        label: Dopisek w nagłówku cennika
-        description: Pojawia się w nawiasie po słowie „Kwota”.
+        label: Zdanie przy cenach
+        description: Pojawia się nad cennikiem i przy cenach poszczególnych spraw, na przykład „Do podanych kwot należy doliczyć podatek VAT”.
         type: string
         options:
-          maxlength: 120
+          maxlength: 160
       - name: intro
         label: Zdanie pod nagłówkiem „Opłaty”
         type: text
@@ -234,7 +231,7 @@ content:
                   maxlength: 1500
               - name: documents
                 component: documents-link
-                description: Niewymagane. Wybór listy dodaje pod opisem link „Potrzebne dokumenty”.
+                description: Niewymagane. Wybrana lista pojawia się przy tej czynności.
               - name: keywords
                 label: Dodatkowe słowa dla wyszukiwarki
                 description: Niewymagane i niewidoczne na stronie. Słowa, które ktoś może wpisać, szukając tej czynności, na przykład „intercyza rozdzielność”.
@@ -253,7 +250,7 @@ content:
               maxlength: 60
           - name: summary
             label: Krótki opis działu
-            description: Widać go na stronie głównej i pod nazwą działu.
+            description: Widać go pod nazwą działu na stronie „Czynności notarialne”.
             type: text
             options:
               maxlength: 400
@@ -373,7 +370,7 @@ content:
               maxlength: 60
           - name: position
             label: Położenie na mapie
-            description: Dwie liczby z Map Google. Trzeba kliknąć tam budynek prawym przyciskiem myszy, a potem kliknąć liczby na górze menu, aby je skopiować.
+            description: Dwie liczby z Map Google. Trzeba kliknąć tam budynek prawym przyciskiem myszy, a potem kliknąć liczby na górze menu, aby je skopiować. Mapa na stronie obejmuje centrum Olecka.
             type: string
             required: true
             pattern:
@@ -402,8 +399,8 @@ content:
             options:
               maxlength: 250
           - name: matters
-            label: Linki pod wyszukiwarką
-            description: Najczęstsze sprawy. Każdy link prowadzi do wybranej listy dokumentów.
+            label: Najczęstsze sprawy
+            description: Linki pod przyciskami na górze strony. Każdy otwiera sprawę, przy której jest wybrana lista dokumentów.
             type: object
             list:
               max: 8
@@ -461,6 +458,12 @@ content:
                 required: true
                 options:
                   maxlength: 1500
+          - name: reminder
+            label: 'Jak przygotować się do wizyty: przypomnienie w ramce'
+            description: Niewymagane.
+            type: text
+            options:
+              maxlength: 300
       - name: contact
         label: Lokalizacja i kontakt
         type: object
@@ -496,7 +499,7 @@ content:
           maxlength: 250
 
   - name: photos
-    label: Zdjęcia na stronie
+    label: Zdjęcie kancelarii
     type: file
     icon: Image02
     path: src/content/photos.json
@@ -506,17 +509,7 @@ content:
     fields:
       - name: interior
         label: Wnętrze kancelarii
-        description: Duże zdjęcie na górze strony głównej. Zdjęcia prosto z telefonu są w porządku, strona sama je zmniejszy.
-        component: photo
-      - name: portrait
-        label: Portret notariusza
-        description: Strona główna, obok „O kancelarii”. Najlepiej pionowe.
-        component: photo
-      - name: entrance
-        label: Wejście do kancelarii
-        description: Strona „Lokalizacja i kontakt”. Najlepiej poziome.
-        component: photo
-      - name: town
-        label: Olecko
-        description: Szerokie zdjęcie na dole strony głównej, na przykład jezioro lub rynek. Najlepiej poziome.
-        component: photo
+        description: Pojawia się na stronie głównej, w części „O kancelarii”. Najlepiej poziome. Zdjęcie prosto z telefonu jest w porządku, strona sama je zmniejszy.
+        type: image
+        options:
+          media: photos

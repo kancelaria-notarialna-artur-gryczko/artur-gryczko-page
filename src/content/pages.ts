@@ -11,6 +11,13 @@ export const paths = {
   privacy: '/polityka-prywatnosci',
 } as const
 
+/** Address of a service or a group of services in the finder on the home page. */
+export function matterLink(id: string): string {
+  return `${paths.home}#${MATTER_PREFIX}${id}`
+}
+
+export const MATTER_PREFIX = 'sprawa-'
+
 export type PageKey = keyof typeof paths
 
 /** Browser tab titles and descriptions shown in search results. */

@@ -10,7 +10,7 @@ const year = new Date().getFullYear()
 export function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={`container ${styles.grid}`}>
+      <div className={`container ${styles.top}`}>
         <div className={styles.brand}>
           <SealMark />
           <p>
@@ -18,22 +18,6 @@ export function Footer() {
             <NotaryName className={styles.notary} />
           </p>
         </div>
-        <address>
-          {office.street}
-          <br />
-          {office.city}
-        </address>
-        <p>
-          <a href={office.phone.href}>{office.phone.label}</a>
-          <br />
-          {office.secondPhone && (
-            <>
-              <a href={office.secondPhone.href}>{office.secondPhone.label}</a>
-              <br />
-            </>
-          )}
-          <a href={`mailto:${office.email}`}>{office.email}</a>
-        </p>
         <nav aria-label="Menu w stopce">
           {navigation.map(({ to, label }) => (
             <AppLink key={to} to={to}>

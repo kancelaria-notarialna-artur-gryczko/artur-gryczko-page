@@ -69,7 +69,7 @@ export function photoFiles(): Plugin {
             const sources = versions.map(({ width }, index) => `\${${names[index]}} ${width}w`)
             photos.push(`${JSON.stringify(slot)}: { src: ${names.at(-1)}, srcSet: \`${sources.join(', ')}\` }`)
           } catch (error) {
-            // One bad photo must not stop other changes from being published. The page shows a placeholder.
+            // One bad photo must not stop other changes from being published. The page leaves it out.
             this.warn(`The photo ${address} was left out: ${error instanceof Error ? error.message : error}`)
           }
         }

@@ -17,11 +17,33 @@
   display: none;
 }
 
-.disclosure summary :is(h2, h3) {
+.plain {
+  padding-block: 1.1rem;
+}
+
+.heading {
+  max-width: 62ch;
+}
+
+.heading p {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+}
+
+.more {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--brand);
+  font-size: 1rem;
+}
+
+.disclosure :is(h2, h3) {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1.125rem;
-  font-weight: 550;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -34,7 +56,6 @@
 
 .disclosure summary svg {
   flex: none;
-  color: var(--brand);
   transition: rotate 0.35s var(--ease-out);
 }
 
@@ -57,9 +78,12 @@
   opacity: 1;
 }
 
-.content {
+:where(.content > *) {
   max-width: 62ch;
-  padding-bottom: 1.4rem;
+}
+
+.content {
+  padding-block: 0.3rem 1.4rem;
   color: var(--ink-soft);
 }
 
@@ -95,6 +119,17 @@
 }
 
 @media (max-width: 700px) {
+  /* The words go under the text, in line with the plus sign. */
+  .disclosure summary:has(.words) {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .disclosure .words {
+    justify-content: space-between;
+    width: 100%;
+  }
+
   .dated {
     --date-width: 0;
   }

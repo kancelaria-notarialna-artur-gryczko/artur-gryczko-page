@@ -1,0 +1,135 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--section);
+  background: var(--band);
+  color: #fff;
+}
+
+/* The pattern stays on the empty edge, away from the text. */
+.plots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.2;
+  mask-image: linear-gradient(to left, #000, transparent 32%);
+}
+
+.plots path {
+  vector-effect: non-scaling-stroke;
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.5rem clamp(2.5rem, 7vw, 6rem);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.band a {
+  color: inherit;
+}
+
+.call {
+  container-type: inline-size;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+}
+
+.call h2 {
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+}
+
+.phone,
+.secondPhone {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.phone {
+  margin-top: 1rem;
+  font-size: min(4.25rem, 12.6cqi);
+}
+
+.secondPhone {
+  margin-top: 0.4rem;
+  font-size: min(1.75rem, 7cqi);
+}
+
+.phone:hover,
+.secondPhone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.email {
+  margin-top: 1rem;
+  font-size: 1.1875rem;
+}
+
+.facts {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+  margin: 0;
+}
+
+.facts dt {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--on-band-soft);
+}
+
+.facts .note {
+  max-width: 44ch;
+  margin-top: 0.5rem;
+}
+
+.route {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-weight: 550;
+}
+
+.facts .route {
+  color: #fff;
+}
+
+.route svg {
+  transition: translate 0.25s var(--ease-out);
+}
+
+.route:hover svg {
+  translate: 0.25rem;
+}
+
+.band :focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* No empty edge here. */
+  .plots {
+    display: none;
+  }
+}

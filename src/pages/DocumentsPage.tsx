@@ -1,5 +1,7 @@
+import { Checklist } from '../components/Checklist.tsx'
 import { Disclosure } from '../components/Disclosure.tsx'
 import { PageHeader } from '../components/PageHeader.tsx'
+import { PriceList } from '../components/PriceList.tsx'
 import { SideNav } from '../components/SideNav.tsx'
 import { alwaysNeeded, documentLists } from '../content/documents.ts'
 import { fees } from '../content/fees.ts'
@@ -26,11 +28,7 @@ export function DocumentsPage() {
         <div>
           <section id="dokumenty" className={`entry-group ${styles.always}`}>
             <h2>Potrzebne zawsze</h2>
-            <ul className="checklist">
-              {alwaysNeeded.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
-            </ul>
+            <Checklist items={alwaysNeeded} />
           </section>
 
           <section id="dokumenty-wedlug-sprawy" className="entry-group">
@@ -38,11 +36,7 @@ export function DocumentsPage() {
             <p className="entry-summary">{t('Prosimy wybrać rodzaj sprawy, aby zobaczyć listę.')}</p>
             {documentLists.map((list) => (
               <Disclosure key={list.id} id={list.id} title={list.title}>
-                <ul className="checklist">
-                  {list.items.map((item, index) => (
-                    <li key={index}>{item}</li>
-                  ))}
-                </ul>
+                <Checklist items={list.items} />
               </Disclosure>
             ))}
           </section>
@@ -50,6 +44,27 @@ export function DocumentsPage() {
           <section id="oplaty" className="entry-group">
             <h2>Opłaty</h2>
             {fees.intro && <p className="entry-summary">{fees.intro}</p>}
+
+            <h3 className={styles.subheading}>Wynagrodzenie notariusza</h3>
+            {fees.priceNote && <p className={styles.priceNote}>{fees.priceNote}</p>}
+            <table className={styles.fees}>
+              <thead className="visually-hidden">
+                <tr>
+                  <th scope="col">Czynność</th>
+                  <th scope="col">Kwota</th>
+                </tr>
+              </thead>
+              <tbody>
+                {fees.table.map(({ service, prices }, index) => (
+                  <tr key={index}>
+                    <th scope="row">{service}</th>
+                    <td>
+                      <PriceList prices={prices} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
 
             {fees.parts.length > 0 && (
               <>
@@ -64,28 +79,6 @@ export function DocumentsPage() {
                 </dl>
               </>
             )}
-
-            <h3 className={styles.subheading}>Wynagrodzenie notariusza</h3>
-            <table className={styles.fees}>
-              <thead>
-                <tr>
-                  <th scope="col">Czynność</th>
-                  <th scope="col">Kwota{fees.priceNote && ` (${fees.priceNote})`}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {fees.table.map((row, index) => (
-                  <tr key={index}>
-                    <th scope="row">{row.service}</th>
-                    <td>
-                      {row.price.map((line, lineIndex) => (
-                        <span key={lineIndex}>{line}</span>
-                      ))}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </section>
         </div>
       </div>

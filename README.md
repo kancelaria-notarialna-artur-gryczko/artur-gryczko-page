@@ -22,7 +22,7 @@ picks up changes automatically.
 - `documents-always.json`, `documents.json`: document checklists
 - `fees.json`: price list and the explanation of costs
 - `texts.json`: other texts on the pages
-- `photos.json`, `photos/`: photos
+- `photos.json`, `photos/`: photo of the office
 
 Only in code: names and the notary's chamber (`office.ts`), page titles and descriptions
 (`pages.ts`), headings and the privacy policy (`src/pages/`).
@@ -38,10 +38,13 @@ Things to know when changing the forms or the code that reads them:
 - Pages CMS drops empty fields, and fields that `.pages.yml` does not describe. The site must work
   without any of them; `src/lib/saved.ts` has the types and helpers for that.
 - The number of groups in Czynności notarialne is fixed at five. Raise `max` in `.pages.yml` to add one.
+- A price from `fees.json` also shows next to every service whose name starts with the same words
+  (`pricesFor` in `fees.ts`), so „Testament” belongs to „Testament notarialny”.
 - Services and home page links refer to a document list by its hidden `id`, so its title can change.
   When a list is deleted, the links to it disappear or lead to the Dokumenty page.
 - Uploaded photos stay in their original size in `src/content/photos/`. The build makes smaller WebP
-  copies without location data (`photoFiles.ts`). A photo it cannot read shows as a placeholder.
+  copies without location data (`photoFiles.ts`). Without a photo, or when the build cannot read
+  it, the home page leaves it out.
 - If a build fails, the previous version of the site stays online.
 
 An announcement is shown from its "Pokaż od" day until the end of its "Pokaż do" day, in Polish time.
@@ -51,6 +54,14 @@ The box on the home page shows the title and the short text ("Krótka treść") 
 announcement and disappears when there are none. The Aktualności page shows the three newest ones and
 a button for the older ones. An opened announcement shows the short text and below it the further text
 ("Dalsza treść"). `announcementTexts.ts` converts both to HTML during the build.
+
+## Map
+
+The map is a drawing that is part of the site, so it loads nothing from other servers.
+`src/components/mapShapes.ts` holds the shapes, taken from OpenStreetMap, whose license requires the
+note in the corner of the map. The drawing covers the center of Olecko (2.8 × 1.5 km). The logo stands
+at the position from `office.json`. If the office moves outside the drawing, only the logo is shown,
+until `mapShapes.ts` and `CENTER` in `src/lib/mapPosition.ts` are replaced.
 
 ## Hosting
 

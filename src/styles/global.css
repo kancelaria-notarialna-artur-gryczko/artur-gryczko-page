@@ -23,6 +23,15 @@
   --contour-deep: #a9c3ee;
   --contour-line: rgb(0 87 217 / 0.22);
   --backdrop-opacity: 0.1;
+  --band: #0057d9;
+  --on-band-soft: rgb(255 255 255 / 0.84);
+  --map-ground: #e8edf6;
+  --map-water: #a9c6f2;
+  --map-green: #d6e6de;
+  --map-building: #c7d2e6;
+  --map-road: #ffffff;
+  --map-label: #3d4a62;
+  --map-lake: #1f4f9c;
   --shadow: 0 1px 2px rgb(20 28 43 / 0.04), 0 8px 24px -8px rgb(20 28 43 / 0.12);
   --shadow-lg: 0 2px 6px rgb(20 28 43 / 0.05), 0 24px 48px -16px rgb(20 28 43 / 0.24);
 
@@ -65,6 +74,15 @@
   --contour-deep: #0c2f66;
   --contour-line: rgb(59 134 255 / 0.28);
   --backdrop-opacity: 0.13;
+  --band: #0a2f6e;
+  --on-band-soft: rgb(255 255 255 / 0.78);
+  --map-ground: #10141b;
+  --map-water: #0e346f;
+  --map-green: #13241f;
+  --map-building: #222b3a;
+  --map-road: #2f3a4e;
+  --map-label: #c3cede;
+  --map-lake: #8fb8f7;
   --shadow: 0 8px 24px -8px rgb(0 0 0 / 0.6);
   --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.8);
 }
@@ -140,6 +158,13 @@ a {
   border-radius: 4px;
   outline: 2px solid var(--brand);
   outline-offset: 3px;
+}
+
+#root {
+  display: flex;
+  position: relative;
+  min-height: 100vh;
+  flex-direction: column;
 }
 
 main:focus {
@@ -265,24 +290,6 @@ main:focus {
   translate: 0;
 }
 
-/* Content eases in as it enters the viewport. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 32px;
-  }
-}
-
 /* Page changes */
 ::view-transition-old(root) {
   animation: page-out 0.16s ease-in both;
@@ -345,6 +352,26 @@ main:focus {
     animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* "Drukuj" on the home page leaves only the open matter. */
+@media print {
+  /* Dark letters on white paper, also when the visitor uses the dark theme. */
+  :root {
+    color-scheme: light;
+
+    --bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --tint: #ffffff !important;
+    --ink: #141c2b !important;
+    --ink-soft: #4b586e !important;
+    --line: #d5dce8 !important;
+    --line-strong: #adb9cd !important;
+  }
+
+  :root[data-print='matter'] :is(header, footer, .skip-link, main > :not(:has([data-matter]))) {
+    display: none;
   }
 }
 

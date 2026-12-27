@@ -161,12 +161,7 @@ export function PrivacyPage() {
                   {t('Zasady prywatności GitHub')}
                 </a>
               </li>
-              <li>
-                {t('Mapa pochodzi z serwisu OpenStreetMap i wczytuje się dopiero po kliknięciu „Pokaż mapę”. Wtedy serwis otrzymuje Państwa adres IP.')}{' '}
-                <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noreferrer">
-                  {t('Zasady prywatności OpenStreetMap')}
-                </a>
-              </li>
+              <li>{t('Mapa Olecka jest rysunkiem zapisanym na tej stronie. Jej wyświetlenie nie łączy się z żadnym innym serwisem.')}</li>
               <li>{t('Przycisk „Wyznacz trasę” otwiera Mapy Google, gdzie obowiązują zasady Google.')}</li>
             </ul>
           </section>

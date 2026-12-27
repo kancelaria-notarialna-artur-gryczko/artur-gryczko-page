@@ -1,5 +1,6 @@
 import { entries, idMaker, line, lines, type Saved } from '../lib/saved.ts'
-import { documentsLink } from './documents.ts'
+import { documentList, type DocumentList } from './documents.ts'
+import { pricesFor, type Price } from './fees.ts'
 import data from './services.json' with { type: 'json' }
 
 const saved: Saved<{
@@ -16,8 +17,10 @@ export type Service = {
   text: string[]
   /** Extra words people may type in the search. */
   keywords: string
-  /** Address of the matching list of documents. */
-  documentsLink: string | null
+  /** The matching list of documents. */
+  documents: DocumentList | null
+  /** The matching rows of the price list. */
+  prices: Price[]
 }
 
 export type ServiceGroup = {
@@ -41,8 +44,15 @@ export const serviceGroups: ServiceGroup[] = entries(saved?.groups)
         title: line(service.title),
         text: lines(service.text),
         keywords: service.keywords ?? '',
-        documentsLink: documentsLink(service.documents),
+        documents: documentList(service.documents),
+        prices: pricesFor(line(service.title)),
       }))
       .filter((service) => service.title)
       .map((service) => ({ ...service, id: linkId(service.title) })),
   }))
+
+/** The first service with the list of documents that has this saved id. */
+export function serviceWithDocuments(savedId: string | null | undefined): Service | undefined {
+  const list = documentList(savedId)
+  return list ? serviceGroups.flatMap(({ services }) => services).find(({ documents }) => documents === list) : undefined
+}

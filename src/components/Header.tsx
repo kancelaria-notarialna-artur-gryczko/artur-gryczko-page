@@ -85,6 +85,10 @@ export function Header() {
             {to === pathname && <span className={styles.indicator} />}
           </NavLink>
         ))}
+        <a className={styles.phone} href={office.phone.href}>
+          <Icon name="phone" size={18} />
+          {office.phone.label}
+        </a>
       </nav>
 
       <div ref={panelRef} id="menu-panel" className={styles.panel} data-open={menuOpen || undefined} inert={!menuOpen}>

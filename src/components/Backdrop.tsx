@@ -7,7 +7,6 @@ import {
   PARAGRAPH_SIGN,
   banknoteWaves,
   lakeContours,
-  landPlots,
   sealRings,
 } from '../lib/patterns.ts'
 import styles from './Backdrop.module.css'
@@ -24,15 +23,12 @@ type Pattern = {
 const page = `0 0 ${BACKDROP_WIDTH} ${BACKDROP_HEIGHT}`
 
 const patterns = {
-  landPlots: { viewBox: page, strength: 1.5, draw: () => <path d={landPlots()} /> },
   banknoteWaves: { viewBox: page, strength: 1.5, draw: () => <path d={banknoteWaves()} /> },
   sealRings: { viewBox: page, side: 'right', strength: 1, draw: drawSealRings },
   lakeContours: { viewBox: '-200 -150 400 300', strength: 1, draw: () => <path d={lakeContours(4.2).join('')} /> },
 } satisfies Record<string, Pattern>
 
 const patternByPath: Record<string, keyof typeof patterns> = {
-  [paths.home]: 'landPlots',
-  [paths.contact]: 'landPlots',
   [paths.services]: 'banknoteWaves',
   [paths.documents]: 'banknoteWaves',
   [paths.news]: 'sealRings',
@@ -56,11 +52,16 @@ function drawSealRings() {
   )
 }
 
-/** Faint line pattern behind the whole page. */
+/** Pages that begin with the map instead. */
+const withMap: string[] = [paths.home, paths.contact]
+
+/** Faint line pattern behind the top of the page. It fades out before the longer texts begin. */
 export function Backdrop() {
   const { pathname } = useLocation()
   const { viewBox, side, strength, draw }: Pattern = patterns[patternByPath[pathname] ?? 'lakeContours']
   const lines = useMemo(() => draw(), [draw])
+
+  if (withMap.includes(pathname)) return null
 
   return (
     <svg

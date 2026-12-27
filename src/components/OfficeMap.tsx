@@ -1,29 +1,41 @@
-import { useState } from 'react'
+import { lazy, Suspense, type CSSProperties } from 'react'
 import { office } from '../content/office.ts'
+import { mapPoint } from '../lib/mapPosition.ts'
 import { t } from '../lib/text.ts'
-import { Contours } from './Contours.tsx'
 import styles from './OfficeMap.module.css'
+import { Seal } from './Seal.tsx'
 
-/** Loads the map only on request, so visitors' data does not reach a third party without their action. */
-export function OfficeMap({ lat, lng }: { lat: number; lng: number }) {
-  const [shown, setShown] = useState(false)
-  const bounds = [lng - 0.006, lat - 0.0028, lng + 0.006, lat + 0.0028].join(',')
-  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bounds)}&layer=mapnik&marker=${lat}%2C${lng}`
+const MapDrawing = lazy(() => import('./MapDrawing.tsx'))
 
+const point = mapPoint(office.coordinates)
+
+/**
+ * Map of the center of Olecko with the logo standing on the office. It is part of the site, so no visitor
+ * data reaches a third party. Set `--office-x`, `--office-y` (place of the office in the box) and `--scale`
+ * (pixels per meter) in `className`.
+ */
+export function OfficeMap({ className = '' }: { className?: string }) {
   return (
-    <div className={styles.map}>
-      {shown ? (
-        <iframe src={mapUrl} title={`Mapa: ${office.street}, ${office.city}`} />
-      ) : (
-        <>
-          <Contours seed={2.1} />
-          <div className={styles.prompt}>
-            <button type="button" className="button" onClick={() => setShown(true)}>
-              Pokaż mapę
-            </button>
-            <p>{t('Mapa zostanie pobrana z serwisu OpenStreetMap.')}</p>
-          </div>
-        </>
+    <div
+      className={`${styles.map} ${className}`}
+      style={point ? ({ '--map-x': point.x, '--map-y': point.y } as CSSProperties) : undefined}
+      role="group"
+      aria-label={t(`Mapa: ${office.street}, ${office.city}`)}
+    >
+      {point && (
+        <div className={styles.ground}>
+          <Suspense>
+            <MapDrawing office={point} />
+          </Suspense>
+        </div>
+      )}
+      <div className={styles.pin}>
+        <Seal />
+      </div>
+      {point && (
+        <a className={styles.source} href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+          © autorzy OpenStreetMap
+        </a>
       )}
     </div>
   )

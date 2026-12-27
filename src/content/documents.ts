@@ -35,8 +35,13 @@ const lists = entries(saved)
 
 export const documentLists: DocumentList[] = lists
 
+/** The list of documents with this saved id, or `null` if it no longer exists. */
+export function documentList(savedId: string | null | undefined): DocumentList | null {
+  return (savedId && lists.find((list) => list.savedId === savedId)) || null
+}
+
 /** Address of the list of documents with this saved id, or `null` if the list no longer exists. */
 export function documentsLink(savedId: string | null | undefined): string | null {
-  const list = savedId ? lists.find((item) => item.savedId === savedId) : undefined
-  return list ? `${paths.documents}#${list.id}` : null
+  const list = documentList(savedId)
+  return list && `${paths.documents}#${list.id}`
 }

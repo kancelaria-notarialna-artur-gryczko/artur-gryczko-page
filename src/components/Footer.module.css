@@ -1,26 +1,27 @@
+/* On short pages the footer stays at the bottom of the screen. */
 .footer {
-  margin-top: var(--section);
-  padding-block: 3.5rem 1.5rem;
+  margin-top: auto;
+  padding-block: 2.75rem 1.5rem;
   background: var(--tint);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1.2fr 1fr;
-  gap: 2rem 2.5rem;
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
 }
 
-.grid p,
-.grid address {
+.top p {
   margin: 0;
-  font-style: normal;
 }
 
 .brand {
   --mark-size: 3.5rem;
 
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 1rem;
 }
 
@@ -41,18 +42,18 @@
   line-height: 1.2;
 }
 
-.grid nav {
-  display: grid;
-  justify-items: start;
-  gap: 0.35rem;
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.75rem;
 }
 
-.grid a {
+.top a {
   color: var(--ink);
   text-decoration-color: var(--line-strong);
 }
 
-.grid a:hover {
+.top a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -61,7 +62,7 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.35rem 2rem;
-  margin-block: 3rem 0;
+  margin-block: 2.25rem 0;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line-strong);
   color: var(--ink-soft);
@@ -80,18 +81,6 @@
 .credit a:hover {
   color: var(--ink);
   text-decoration-color: currentColor;
-}
-
-@media (max-width: 900px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 560px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 359px) {

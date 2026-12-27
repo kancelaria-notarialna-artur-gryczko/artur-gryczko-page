@@ -1,9 +1,48 @@
 .hero {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+.map {
+  --office-x: 67%;
+  --office-y: 66%;
+
+  position: absolute;
+  inset: 0;
+}
+
+/* The map comes out of the page beside the text, never under it. */
+.map > :first-child {
+  mask-image: linear-gradient(
+    to right,
+    transparent 49%,
+    rgb(0 0 0 / 0.08) 53%,
+    rgb(0 0 0 / 0.32) 58%,
+    rgb(0 0 0 / 0.68) 64%,
+    rgb(0 0 0 / 0.92) 70%,
+    #000 75%
+  );
+}
+
+/* These names would lie where the map fades out. */
+.map [data-west] {
+  display: none;
+}
+
+.heroGrid {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: clamp(2.5rem, 6vw, 6rem);
   align-items: center;
-  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3rem, 6vw, 4.5rem);
+  min-height: clamp(30rem, 68vh, 40rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  /* Clicks go through the empty column to the logo on the map. */
+  pointer-events: none;
+}
+
+.intro {
+  pointer-events: auto;
 }
 
 /* Both lines scale with the column, so neither of them ever wraps. */
@@ -32,72 +71,61 @@
   margin: 1.5rem 0 0;
 }
 
-.finder {
-  position: relative;
-  z-index: 2;
-  margin-top: clamp(2rem, 4vw, 3rem);
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
 }
 
 .matters {
+  margin-top: 2rem;
+}
+
+.matters h2 {
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+}
+
+.matters ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin: 1rem 0 0;
+  gap: 0.15rem 1.5rem;
+  margin: 0.35rem 0 0;
   padding: 0;
   list-style: none;
 }
 
 .matters a {
   display: block;
-  padding-block: 0.25rem;
+  padding-block: 0.3rem;
 }
 
 .matters a:hover {
   text-decoration-thickness: 2px;
 }
 
-.visual {
-  position: relative;
-  /* Announcements can make the text column taller than the photo. */
-  align-self: start;
-}
-
-.heroPhoto {
-  height: clamp(24rem, 66vh, 39rem);
-}
-
-.seal {
-  position: absolute;
-  bottom: -2.25rem;
-  left: -3.5rem;
-  width: clamp(9.5rem, 15vw, 13rem);
+.factsBand {
+  background: var(--surface);
 }
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(3, auto);
   justify-content: space-between;
-  gap: 1.5rem 2rem;
-  margin: 0;
-  padding-block: 1.75rem;
-  border-block: 1px solid var(--line);
+  gap: 1.5rem 3rem;
+  margin-block: 0;
+  padding-block: 2rem;
 }
 
-.hoursNote {
-  margin: 1rem 0 0;
-  color: var(--ink-soft);
-  text-align: right;
-}
-
-.facts dt,
-.details dt {
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
+.facts dt {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 
 .facts dd {
-  margin: 0.15rem 0 0;
-  font-weight: 550;
+  margin: 0;
 }
 
 .facts a {
@@ -109,114 +137,61 @@
   text-decoration-color: currentColor;
 }
 
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(2.5rem, 7vw, 6.5rem);
-  align-items: center;
-}
-
-.portrait {
-  aspect-ratio: 4 / 5;
-}
-
-.about h2 {
-  margin-bottom: 1.25rem;
-}
-
-.about p {
-  margin: 0 0 1.25rem;
-}
-
-.details {
-  margin: 2rem 0 0;
-}
-
-.details div {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  gap: 1rem;
-  padding-block: 0.8rem;
-  border-top: 1px solid var(--line);
-}
-
-.details dd {
+.hoursNote {
+  grid-column: 1 / -1;
   margin: 0;
-}
-
-.services {
-  margin: 2.25rem 0 0;
-  padding: 0;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--line);
-  list-style: none;
-}
-
-.services li {
-  border-bottom: 1px solid var(--line);
-}
-
-.services a {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  gap: 0.5rem 2rem;
-  align-items: center;
-  padding-block: 1.6rem;
-  color: var(--ink);
-  text-decoration: none;
-  transition: padding 0.4s var(--ease-out);
-}
-
-.services a::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 -1.25rem;
-  border-radius: var(--radius);
-  background: var(--tint);
-  content: '';
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-
-.services h3 {
-  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
-}
-
-.services p {
-  margin: 0;
   color: var(--ink-soft);
 }
 
-.services svg {
-  color: var(--brand);
-  transition: translate 0.4s var(--ease-out);
+.finder {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: var(--tint);
 }
 
-.services a:hover::before {
-  opacity: 1;
+.visit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 2.5rem clamp(2.5rem, 7vw, 6.5rem);
+  align-items: start;
 }
 
-.services a:hover svg {
-  translate: 0.4rem 0;
+.visitIntro {
+  position: sticky;
+  top: calc(var(--header-height) + 2rem);
+}
+
+/* What people forget most often, so it stands apart from the steps. */
+.reminder {
+  margin: 1.75rem 0 0;
+  padding: 1.25rem 1.4rem;
+  border: 1.5px solid var(--seal);
+  border-radius: var(--radius);
+  font-weight: 550;
 }
 
 .steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.5rem clamp(2rem, 4vw, 4rem);
-  margin: 2.5rem 0;
+  margin: 0;
   padding: 0;
   counter-reset: step;
   list-style: none;
 }
 
 .steps li {
+  position: relative;
+  padding: 0 0 2.25rem 4.5rem;
   counter-increment: step;
 }
 
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
 .steps li::before {
-  display: block;
-  margin-bottom: 0.75rem;
+  position: absolute;
+  top: -0.1em;
+  left: 0;
   color: var(--brand);
   font-family: var(--font-display);
   font-size: 3rem;
@@ -230,105 +205,148 @@
 }
 
 .steps p {
+  max-width: 62ch;
   margin: 0.6rem 0 0;
   color: var(--ink-soft);
 }
 
-.visit {
-  position: relative;
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 2.5rem clamp(2.5rem, 7vw, 6.5rem);
+  align-items: start;
 }
 
-.townPhoto {
-  height: clamp(24rem, 52vw, 36rem);
+/* The photo of the office gets more room than the heading alone. */
+@media (min-width: 861px) {
+  .about:has(.interior) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
 }
 
-.visitPanel {
-  position: absolute;
-  bottom: clamp(1.25rem, 3vw, 2.5rem);
-  left: clamp(1.25rem, 3vw, 2.5rem);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
+.interior {
+  aspect-ratio: 4 / 3;
+  margin-top: 2rem;
 }
 
-.visitPanel p {
-  margin: 1rem 0 1.5rem;
-  font-size: 1.1875rem;
+.aboutLead {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
 }
 
-.actions {
+.about p {
+  max-width: 62ch;
+  margin: 0 0 1.25rem;
+}
+
+.details {
+  margin: 2rem 0 0;
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.details dt {
+  color: var(--ink-soft);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.chamber dd {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-@media (max-width: 1139px) {
-  .seal {
-    left: -2rem;
+/* The lake no longer fits with its whole name. */
+@media (max-width: 1220px) {
+  .map [data-lake] {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .map {
+    --office-x: 74%;
+    --pin-size: 9rem;
+    --scale: 0.7;
   }
 }
 
 @media (max-width: 860px) {
-  .hero,
-  .about,
-  .steps {
+  .heroGrid,
+  .visit,
+  .about {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .heroPhoto {
-    height: 22rem;
+  .heroGrid {
+    min-height: 0;
+    padding-block: 1.75rem 2rem;
   }
 
-  .seal {
-    right: 1rem;
-    left: auto;
+  .map {
+    --office-x: 50%;
+    --office-y: 70%;
+    --scale: 0.62;
+
+    position: relative;
+    height: 21rem;
   }
 
+  .map > :first-child {
+    mask-image: none;
+  }
+
+  /* The text comes first, then the map. */
+  .hero {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .visitIntro {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
   .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .hoursNote {
-    text-align: left;
-  }
-
-  .portrait {
-    max-width: 26rem;
-  }
-
-  .services a {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .services p {
-    grid-row: 2;
-  }
-
-  .services svg {
-    grid-row: 1 / 3;
-    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 560px) {
-  .facts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .townPhoto {
-    height: 18rem;
-  }
-
-  .visitPanel {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    margin: -4rem 0.75rem 0;
+  .actions {
+    margin-top: 1.5rem;
   }
 
   .actions > * {
-    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .steps li {
+    padding-left: 3.25rem;
+  }
+
+  .steps li::before {
+    font-size: 2.5rem;
+  }
+
+  .details div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 }

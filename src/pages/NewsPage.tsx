@@ -5,6 +5,7 @@ import { NotariatLogo } from '../components/NotariatLogo.tsx'
 import { PageHeader } from '../components/PageHeader.tsx'
 import { pageMeta } from '../content/pages.ts'
 import { texts } from '../content/texts.ts'
+import { t } from '../lib/text.ts'
 import { useAnnouncements } from '../lib/useAnnouncements.ts'
 import { usePageMeta } from '../lib/usePageMeta.ts'
 import styles from './NewsPage.module.css'
@@ -31,7 +32,12 @@ export function NewsPage() {
     <>
       <PageHeader title="Aktualności" lead={texts.newsLead} />
       <div className={`container ${styles.news}`}>
-        {announcements.length === 0 && <NotariatLogo />}
+        {announcements.length === 0 && (
+          <div className={styles.none}>
+            <NotariatLogo />
+            <p>{t('Obecnie nie ma nowych ogłoszeń.')}</p>
+          </div>
+        )}
         {(showOlder ? announcements : announcements.slice(0, SHOWN_AT_FIRST)).map(({ id, title, from, html }) => (
           <Disclosure key={id} id={id} title={title} date={from} heading="h2">
             <div className={styles.text} dangerouslySetInnerHTML={{ __html: html }} />

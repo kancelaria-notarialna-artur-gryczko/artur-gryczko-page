@@ -66,3 +66,13 @@
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
+
+.none {
+  text-align: center;
+}
+
+.none p {
+  margin: 2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+}

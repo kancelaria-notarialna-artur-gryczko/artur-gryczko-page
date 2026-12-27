@@ -1,0 +1,13 @@
+.hours {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(min-content, 1fr);
+}
