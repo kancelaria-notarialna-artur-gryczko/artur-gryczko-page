@@ -110,6 +110,9 @@ export function PrivacyPage() {
                 {t('Dane zebrane na podstawie przepisów o przeciwdziałaniu praniu pieniędzy: co do zasady 5 lat od przeprowadzenia transakcji lub zakończenia stosunków gospodarczych (art. 49 ustawy).')}
               </li>
               <li>{t('Dokumenty księgowe: przez okres wymagany przepisami podatkowymi.')}</li>
+              <li>
+                {t('Korespondencja (e-maile oraz informacje z rozmów telefonicznych): 6 miesięcy od ostatniego kontaktu.')}
+              </li>
             </ul>
           </section>
 
