@@ -1,100 +1,31 @@
 .seal {
-  display: grid;
+  display: block;
+  color: #fff;
+  fill: currentColor;
 }
 
-.seal svg {
-  display: block;
-  grid-area: 1 / 1;
+.ground {
+  fill: var(--seal-ground);
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.large {
+  --seal-ground: var(--seal);
+
   width: 100%;
   height: auto;
 }
 
-.disc {
-  fill: var(--bg);
-}
-
-.band path {
-  fill: none;
-  stroke: var(--seal);
-  stroke-width: 1.7;
-  stroke-dasharray: 1;
-  animation: draw 2.4s var(--ease-out) backwards;
-}
-
-.initials {
-  fill: var(--seal);
-  font-family: var(--font-display);
-  font-size: 40px;
-  font-weight: 600;
-  text-anchor: middle;
-  letter-spacing: -0.02em;
-}
-
 .mark {
-  display: block;
+  --seal-ground: var(--mark);
+
   flex: none;
   width: var(--mark-size, 2.625rem);
   height: var(--mark-size, 2.625rem);
-}
-
-.mark path {
-  fill: none;
-  stroke: var(--mark-mid);
-  stroke-width: 4;
-}
-
-.mark path:nth-child(1) {
-  stroke: var(--mark-soft);
-}
-
-.mark path:nth-child(3) {
-  stroke: var(--mark-deep);
-}
-
-.mark circle {
-  fill: var(--mark-deep);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  /* The delay lets the seal finish drawing itself first. */
-  .band {
-    animation: tick 2s cubic-bezier(0.4, 1.5, 0.5, 1) 3s infinite;
-  }
-
-  .mark path {
-    stroke-dasharray: 1;
-    animation: redraw 6s ease-in-out infinite;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes redraw {
-  from {
-    stroke-dashoffset: 1;
-  }
-
-  40%,
-  65% {
-    stroke-dashoffset: 0;
-  }
-
-  to {
-    stroke-dashoffset: -1;
-  }
-}
-
-@keyframes tick {
-  0%,
-  50% {
-    rotate: 0deg;
-  }
-
-  to {
-    rotate: var(--tick);
-  }
 }

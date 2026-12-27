@@ -8,23 +8,6 @@ function closedCurve(steps: number, at: (angle: number) => Point): string {
   return toPath(Array.from({ length: steps }, (_, i) => at((i / steps) * Math.PI * 2)))
 }
 
-/** One band of a guilloche rosette: the same wavy ring repeated with shifted phases. */
-export function guillocheBand(options: {
-  radius: number
-  amplitude: number
-  lobes: number
-  strands: number
-}): string[] {
-  const { radius, amplitude, lobes, strands } = options
-  return Array.from({ length: strands }, (_, strand) => {
-    const phase = (strand / strands) * Math.PI * 2
-    return closedCurve(lobes * 14, (angle) => {
-      const r = radius + amplitude * Math.sin(lobes * angle + phase)
-      return [r * Math.cos(angle), r * Math.sin(angle)]
-    })
-  })
-}
-
 /** Nested contour lines, like the depth chart of a lake. Outermost first, so they stack correctly. */
 export function lakeContours(seed: number, rings = 15): string[] {
   return Array.from({ length: rings }, (_, index) => {
