@@ -355,26 +355,6 @@ main:focus {
   }
 }
 
-/* "Drukuj" on the home page leaves only the open matter. */
-@media print {
-  /* Dark letters on white paper, also when the visitor uses the dark theme. */
-  :root {
-    color-scheme: light;
-
-    --bg: #ffffff !important;
-    --surface: #ffffff !important;
-    --tint: #ffffff !important;
-    --ink: #141c2b !important;
-    --ink-soft: #4b586e !important;
-    --line: #d5dce8 !important;
-    --line-strong: #adb9cd !important;
-  }
-
-  :root[data-print='matter'] :is(header, footer, .skip-link, main > :not(:has([data-matter]))) {
-    display: none;
-  }
-}
-
 /* Pages with a side index and expandable entries */
 .with-side-nav {
   display: grid;
@@ -395,5 +375,56 @@ main:focus {
 @media (max-width: 860px) {
   .with-side-nav {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  /* Dark letters on white paper, also when the visitor uses the dark theme. */
+  :root {
+    color-scheme: light;
+
+    --bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --tint: #ffffff !important;
+    --ink: #141c2b !important;
+    --ink-soft: #4b586e !important;
+    --line: #d5dce8 !important;
+    --line-strong: #adb9cd !important;
+  }
+
+  /* Browsers cut lines in half between two pages inside a flex box or a grid. */
+  #root,
+  .with-side-nav {
+    display: block;
+    min-height: 0;
+  }
+
+  /* Links to parts of the page do nothing on paper. */
+  .with-side-nav > nav {
+    display: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    break-after: avoid;
+  }
+
+  p,
+  li,
+  dl > div {
+    break-inside: avoid;
+  }
+
+  /* "Drukuj" on the home page leaves only the open matter. */
+  :root[data-print='matter'] :is(header, footer, .skip-link, main > :not(:has([data-matter]))) {
+    display: none;
+  }
+
+  /* The space around the section could end up alone on an empty second page. */
+  :root[data-print='matter'] main > * {
+    padding-block: 0;
   }
 }
