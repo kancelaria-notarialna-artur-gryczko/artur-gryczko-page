@@ -70,11 +70,10 @@ Live address: https://agnotariusz1.pl
 Every push to `main` builds the site and publishes it on GitHub Pages
 (`.github/workflows/deploy.yml`). The domain's DNS records are managed at OVHcloud.
 
-## Making the site visible in Google
+## Google
 
-The site currently asks search engines not to list it. Once the content is complete:
+Search engines may list the site: `visibleInSearchEngines` in `src/content/site.ts` is `true`, so the
+build adds `sitemap.xml` and `robots.txt`. With `false` every page gets a `noindex` tag instead.
 
-1. Set `visibleInSearchEngines` to `true` in `src/content/site.ts`.
-2. Commit and push. The build then drops the `noindex` tag and adds `sitemap.xml` and `robots.txt`.
-3. In Google Search Console, open the property for the domain, submit
-   `https://agnotariusz1.pl/sitemap.xml` and request indexing of the home page.
+To make Google notice the site sooner, open the property for the domain in Google Search Console, submit
+`https://agnotariusz1.pl/sitemap.xml` and request indexing of the home page.
