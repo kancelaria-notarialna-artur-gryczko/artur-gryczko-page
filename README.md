@@ -96,7 +96,8 @@ phone number, e-mail, map position and opening hours. `src/content/structuredDat
 as the pages, so changes in Pages CMS appear there too. Days whose hours are not times are left out.
 
 The same file gives Google the name of the site, which it shows above the title of a result (`siteData`). The
-titles are in `src/content/pages.ts`.
+titles are in `src/content/pages.ts`. Next to the name Google shows `public/favicon.png`, a copy of `favicon.svg`,
+which browsers use. After changing the SVG, make the PNG again (192 × 192 pixels).
 
 To make Google notice the site sooner, open the property for the domain in Google Search Console, submit
 `https://agnotariusz1.pl/sitemap.xml` and request indexing of the home page.
