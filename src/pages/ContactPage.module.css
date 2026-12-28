@@ -57,12 +57,12 @@
 /* Keeps a number with +48 on one line of the card. */
 .phone {
   margin-top: 1.75rem;
-  font-size: min(3.5rem, 12.6cqi);
+  font-size: min(3rem, 12.6cqi);
 }
 
 .secondPhone {
-  margin-top: 0.4rem;
-  font-size: min(1.75rem, 7cqi);
+  margin-top: 0.5rem;
+  font-size: min(2.25rem, 9.45cqi);
 }
 
 .phone:hover,
