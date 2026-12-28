@@ -358,8 +358,8 @@ main:focus {
 /* Pages with a side index and expandable entries */
 .with-side-nav {
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  gap: 2.5rem clamp(2.5rem, 7vw, 7rem);
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 2.5rem clamp(2.5rem, 6vw, 5rem);
   align-items: start;
 }
 
@@ -400,7 +400,7 @@ main:focus {
   }
 
   /* Links to parts of the page do nothing on paper. */
-  .with-side-nav > nav {
+  .with-side-nav > :first-child {
     display: none;
   }
 
@@ -418,13 +418,29 @@ main:focus {
     break-inside: avoid;
   }
 
-  /* "Drukuj" on the home page leaves only the open matter. */
-  :root[data-print='matter'] :is(header, footer, .skip-link, main > :not(:has([data-matter]))) {
+  /* "Drukuj" leaves only the matter with that button. */
+  :root[data-print='matter']
+    :is(
+      #root > :not(main),
+      main > :not(:has([data-printed])),
+      .entry-group:not(:has([data-printed])),
+      .entry-group > :not([data-printed])
+    ) {
     display: none;
   }
 
-  /* The space around the section could end up alone on an empty second page. */
-  :root[data-print='matter'] main > * {
+  /* The space around the matter could end up alone on an empty second page. */
+  :root[data-print='matter'] :is(main, .with-side-nav, .entry-group) {
+    margin-block: 0;
     padding-block: 0;
+  }
+
+  :root[data-print='matter'] [data-printed] {
+    border: 0;
+  }
+
+  :root[data-print='matter'] [data-printed] h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
   }
 }

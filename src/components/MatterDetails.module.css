@@ -1,0 +1,83 @@
+.matter {
+  max-width: none;
+  padding-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.matter p {
+  margin: 0;
+}
+
+.matter h4 {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.75rem 2.5rem;
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.35rem 1.5rem;
+  align-items: start;
+  margin-top: 1.75rem;
+}
+
+.price {
+  color: var(--ink);
+}
+
+.print {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  /* A larger area to press, without taking more space. */
+  margin-block: -0.6rem;
+  padding: 0.6rem 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  cursor: pointer;
+}
+
+.print:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.letterhead {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .print {
+    margin-top: 0;
+  }
+}
+
+@media print {
+  .print {
+    display: none;
+  }
+
+  :global([data-printed]) .letterhead {
+    display: block;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-strong);
+    color: var(--ink);
+  }
+}

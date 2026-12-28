@@ -1,6 +1,6 @@
 import { entries, line, lines, type Saved } from '../lib/saved.ts'
 import { documentsLink } from './documents.ts'
-import { matterLink, paths } from './pages.ts'
+import { paths } from './pages.ts'
 import { serviceWithDocuments } from './services.ts'
 import data from './texts.json' with { type: 'json' }
 
@@ -27,7 +27,8 @@ export const texts = {
     matters: entries(saved?.home?.matters)
       .map(({ label, documents }) => {
         const service = serviceWithDocuments(documents)
-        return { label: line(label), to: service ? matterLink(service.id) : (documentsLink(documents) ?? paths.documents) }
+        const to = service ? `${paths.services}#${service.id}` : (documentsLink(documents) ?? paths.documents)
+        return { label: line(label), to }
       })
       .filter(({ label }) => label),
     aboutLead: line(saved?.home?.aboutLead),

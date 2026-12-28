@@ -12,8 +12,6 @@ type SearchBoxProps = {
   /** `large` has a taller field. */
   size?: 'compact' | 'large'
   onNavigate?: () => void
-  /** Gets the address of the chosen result. Returns true if it has shown the result itself. */
-  onPick?: (to: string) => boolean
 }
 
 function Highlighted({ text, tokens }: { text: string; tokens: string[] }) {
@@ -30,7 +28,7 @@ function Highlighted({ text, tokens }: { text: string; tokens: string[] }) {
   })
 }
 
-export function SearchBox({ label, placeholder, size = 'compact', onNavigate, onPick }: SearchBoxProps) {
+export function SearchBox({ label, placeholder, size = 'compact', onNavigate }: SearchBoxProps) {
   const id = useId()
   const inputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
@@ -47,7 +45,6 @@ export function SearchBox({ label, placeholder, size = 'compact', onNavigate, on
     setOpen(false)
     setQuery('')
     inputRef.current?.blur()
-    if (onPick?.(to)) return
     onNavigate?.()
     void navigate(to, { viewTransition: to.split('#')[0] !== pathname })
   }

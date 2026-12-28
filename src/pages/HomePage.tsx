@@ -2,14 +2,15 @@ import { Announcements } from '../components/Announcements.tsx'
 import { AppLink } from '../components/AppLink.tsx'
 import { ChamberLogo } from '../components/ChamberLogo.tsx'
 import { Icon } from '../components/Icon.tsx'
-import { MatterFinder } from '../components/MatterFinder.tsx'
 import { NotaryName } from '../components/NotaryName.tsx'
 import { OpeningHours } from '../components/OpeningHours.tsx'
 import { Photo } from '../components/Photo.tsx'
+import { SearchBox } from '../components/SearchBox.tsx'
 import { office } from '../content/office.ts'
 import { hoursNote } from '../content/openingHours.ts'
 import { pageMeta, paths } from '../content/pages.ts'
 import { heroPhoto, interiorPhoto } from '../content/photos.ts'
+import { serviceGroups } from '../content/services.ts'
 import { texts } from '../content/texts.ts'
 import { t } from '../lib/text.ts'
 import { usePageMeta } from '../lib/usePageMeta.ts'
@@ -92,9 +93,22 @@ export function HomePage() {
         </dl>
       </section>
 
-      <section className={styles.finder}>
+      <section className={styles.areas}>
         <div className="container">
-          <MatterFinder />
+          <div className={styles.areasTop}>
+            <h2>{t('W czym możemy Państwu pomóc?')}</h2>
+            <SearchBox size="large" label="Szukaj czynności lub dokumentów" placeholder="Szukaj, np. testament" />
+          </div>
+          <ul className={styles.areaList}>
+            {serviceGroups.map(({ id, title }) => (
+              <li key={id}>
+                <AppLink to={`${paths.services}#${id}`}>
+                  {title}
+                  <Icon name="arrow" size={18} />
+                </AppLink>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -141,8 +155,8 @@ export function HomePage() {
             <div className={styles.chamber}>
               <dt>Izba</dt>
               <dd>
-                {office.chamber}
                 <ChamberLogo />
+                {office.chamber}
               </dd>
             </div>
           </dl>

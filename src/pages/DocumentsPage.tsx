@@ -6,6 +6,7 @@ import { SideNav } from '../components/SideNav.tsx'
 import { alwaysNeeded, documentLists } from '../content/documents.ts'
 import { fees } from '../content/fees.ts'
 import { pageMeta } from '../content/pages.ts'
+import { documentsPhoto } from '../content/photos.ts'
 import { texts } from '../content/texts.ts'
 import { t } from '../lib/text.ts'
 import { usePageMeta } from '../lib/usePageMeta.ts'
@@ -24,7 +25,7 @@ export function DocumentsPage() {
     <>
       <PageHeader title={t('Dokumenty i opłaty')} lead={texts.documentsLead} />
       <div className="container with-side-nav">
-        <SideNav items={sections} />
+        <SideNav items={sections} photo={documentsPhoto} />
         <div>
           <section id="dokumenty" className={`entry-group ${styles.always}`}>
             <h2>Potrzebne zawsze</h2>

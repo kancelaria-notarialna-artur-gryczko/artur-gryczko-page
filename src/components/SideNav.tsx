@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react'
+import type { PhotoSlot } from '../content/photos.ts'
 import { AppLink } from './AppLink.tsx'
+import { Photo } from './Photo.tsx'
 import styles from './SideNav.module.css'
 
+type Props = {
+  items: { id: string; title: string }[]
+  /** Shown below the index, except on phones. */
+  photo?: PhotoSlot
+}
+
 /** Index of the page's sections that marks the one being read. */
-export function SideNav({ items }: { items: { id: string; title: string }[] }) {
+export function SideNav({ items, photo }: Props) {
   const [current, setCurrent] = useState(items[0]?.id)
 
   useEffect(() => {
@@ -23,12 +31,15 @@ export function SideNav({ items }: { items: { id: string; title: string }[] }) {
   }, [items])
 
   return (
-    <nav className={styles.sideNav} aria-label="Na tej stronie">
-      {items.map(({ id, title }) => (
-        <AppLink key={id} to={`#${id}`} aria-current={id === current ? 'location' : undefined}>
-          {title}
-        </AppLink>
-      ))}
-    </nav>
+    <div className={styles.side}>
+      <nav className={styles.sideNav} aria-label="Na tej stronie">
+        {items.map(({ id, title }) => (
+          <AppLink key={id} to={`#${id}`} aria-current={id === current ? 'location' : undefined}>
+            {title}
+          </AppLink>
+        ))}
+      </nav>
+      {photo && <Photo photo={photo} className={styles.photo} />}
+    </div>
   )
 }

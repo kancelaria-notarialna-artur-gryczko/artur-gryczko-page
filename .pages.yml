@@ -519,3 +519,15 @@ content:
         type: image
         options:
           media: photos
+      - name: services
+        label: Zdjęcie na stronie Czynności notarialne
+        description: Po lewej stronie, pod spisem. Najlepiej pionowe. Na telefonie się nie pokazuje.
+        type: image
+        options:
+          media: photos
+      - name: documents
+        label: Zdjęcie na stronie Dokumenty i opłaty
+        description: Po lewej stronie, pod spisem. Najlepiej pionowe. Na telefonie się nie pokazuje.
+        type: image
+        options:
+          media: photos

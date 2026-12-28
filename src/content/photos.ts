@@ -11,3 +11,7 @@ export type PhotoSlot = {
 export const heroPhoto: PhotoSlot = { label: '', file: files.hero }
 
 export const interiorPhoto: PhotoSlot = { label: 'Wnętrze kancelarii', file: files.interior }
+
+/** Under the index of the page, only for the mood. */
+export const servicesPhoto: PhotoSlot = { label: '', file: files.services }
+export const documentsPhoto: PhotoSlot = { label: '', file: files.documents }

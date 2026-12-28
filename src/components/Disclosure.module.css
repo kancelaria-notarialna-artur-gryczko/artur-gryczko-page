@@ -118,6 +118,12 @@
   margin-left: var(--date-width);
 }
 
+@media print {
+  .more {
+    display: none;
+  }
+}
+
 @media (max-width: 700px) {
   /* The words go under the text, in line with the plus sign. */
   .disclosure summary:has(.words) {
