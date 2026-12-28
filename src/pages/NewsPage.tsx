@@ -31,7 +31,7 @@ export function NewsPage() {
   return (
     <>
       <PageHeader title="Aktualności" lead={texts.newsLead} />
-      <div className={`container ${styles.news}`}>
+      <div className={`container ${styles.news}`} data-news>
         {announcements.length === 0 && (
           <div className={styles.none}>
             <NotariatLogo />

@@ -1,13 +1,14 @@
 import { office } from '../content/office.ts'
 import { navigation, paths } from '../content/pages.ts'
+import { useToday } from '../lib/useToday.ts'
 import { AppLink } from './AppLink.tsx'
 import styles from './Footer.module.css'
 import { NotaryName } from './NotaryName.tsx'
 import { SealMark } from './Seal.tsx'
 
-const year = new Date().getFullYear()
-
 export function Footer() {
+  const year = useToday().slice(0, 4)
+
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.top}`}>

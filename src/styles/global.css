@@ -290,6 +290,11 @@ main:focus {
   translate: 0;
 }
 
+/* The announcements saved in the page are out of date. The app shows the current ones when it starts. */
+:root[data-old-news] [data-news] {
+  visibility: hidden;
+}
+
 /* Page changes */
 ::view-transition-old(root) {
   animation: page-out 0.16s ease-in both;

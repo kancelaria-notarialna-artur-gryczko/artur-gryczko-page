@@ -11,6 +11,11 @@
   transition: color 0.2s;
 }
 
+:root[data-theme='dark'] .button svg:first-child,
+:root:not([data-theme='dark']) .button svg:last-child {
+  display: none;
+}
+
 .button:hover {
   color: var(--ink);
 }

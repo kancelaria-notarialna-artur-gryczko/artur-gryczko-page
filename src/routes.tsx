@@ -1,5 +1,4 @@
-import { createBrowserRouter } from 'react-router'
-import { RouterProvider } from 'react-router/dom'
+import type { RouteObject } from 'react-router'
 import { Layout } from './components/Layout.tsx'
 import { paths } from './content/pages.ts'
 import { ContactPage } from './pages/ContactPage.tsx'
@@ -10,7 +9,7 @@ import { NotFoundPage } from './pages/NotFoundPage.tsx'
 import { PrivacyPage } from './pages/PrivacyPage.tsx'
 import { ServicesPage } from './pages/ServicesPage.tsx'
 
-const router = createBrowserRouter([
+export const routes: RouteObject[] = [
   {
     element: <Layout />,
     children: [
@@ -23,8 +22,4 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
-])
-
-export default function App() {
-  return <RouterProvider router={router} />
-}
+]

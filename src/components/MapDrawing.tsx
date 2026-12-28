@@ -1,6 +1,6 @@
 import { MAP_HEIGHT, MAP_WIDTH, type MapPoint } from '../lib/mapPosition.ts'
-import styles from './MapDrawing.module.css'
 import { mapShapes } from './mapShapes.ts'
+import styles from './OfficeMap.module.css'
 
 /** Names along the streets. Each path runs in the reading direction. `west` marks those left of the office. */
 const streets = [

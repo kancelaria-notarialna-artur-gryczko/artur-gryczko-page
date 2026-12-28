@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react'
-import { announcementsOn, officeToday, type Announcement } from '../content/announcements.ts'
+import { useLayoutEffect } from 'react'
+import { announcementsOn, type Announcement } from '../content/announcements.ts'
+import { officeToday } from './day.ts'
+import { useToday } from './useToday.ts'
 
 /** The current announcements, newest first. */
 export function useAnnouncements(): Announcement[] {
-  const [today, setToday] = useState(officeToday)
+  const today = useToday()
 
-  // A page left open past midnight catches up when the visitor returns to it.
-  useEffect(() => {
-    const update = () => setToday(officeToday())
-    document.addEventListener('visibilitychange', update)
-    return () => document.removeEventListener('visibilitychange', update)
-  }, [])
+  // Until now the script in index.html kept outdated announcements hidden.
+  useLayoutEffect(() => {
+    if (today === officeToday()) delete document.documentElement.dataset.oldNews
+  }, [today])
 
   return announcementsOn(today)
 }

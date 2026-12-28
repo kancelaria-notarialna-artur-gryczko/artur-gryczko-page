@@ -6,11 +6,11 @@ export type Theme = 'light' | 'dark'
 // The inline script in index.html reads the same key before the first paint.
 const STORAGE_KEY = 'theme'
 
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
+const SYSTEM_DARK = '(prefers-color-scheme: dark)'
 const listeners = new Set<() => void>()
 
-let override = readOverride()
-let theme = resolveTheme()
+let override: Theme | null = null
+let theme: Theme = 'light'
 let latestTransition: ViewTransition | null = null
 
 function readOverride(): Theme | null {
@@ -33,15 +33,11 @@ function saveOverride() {
 }
 
 function systemTheme(): Theme {
-  return systemDark.matches ? 'dark' : 'light'
-}
-
-function resolveTheme(): Theme {
-  return override ?? systemTheme()
+  return window.matchMedia(SYSTEM_DARK).matches ? 'dark' : 'light'
 }
 
 function applyTheme() {
-  theme = resolveTheme()
+  theme = override ?? systemTheme()
   const root = document.documentElement
   root.dataset.theme = theme
   document
@@ -50,8 +46,12 @@ function applyTheme() {
   listeners.forEach((listener) => listener())
 }
 
-applyTheme()
-systemDark.addEventListener('change', applyTheme)
+/** Follows the visitor's choice or the system. Call it once, before the app starts. */
+export function startTheme() {
+  override = readOverride()
+  applyTheme()
+  window.matchMedia(SYSTEM_DARK).addEventListener('change', applyTheme)
+}
 
 /** Switches the theme. The new one spreads from `origin`, the center of the pressed button. */
 export function toggleTheme(origin: { x: number; y: number }) {
@@ -86,5 +86,7 @@ export function useTheme(): Theme {
       return () => listeners.delete(listener)
     },
     () => theme,
+    // The pages are saved during the build in the light theme.
+    () => 'light',
   )
 }

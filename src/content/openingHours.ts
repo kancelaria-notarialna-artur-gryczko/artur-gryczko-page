@@ -22,9 +22,13 @@ type Row = {
   hours: string | null
 }
 
+export const dailyHours = days.map((day) => ({
+  ...day,
+  hours: line(saved?.exceptions?.[day.key]) || line(saved?.hours) || null,
+}))
+
 /** The opening hours, with one row for neighboring days that have the same hours. */
-export const openingHours: Row[] = days
-  .map((day) => ({ ...day, hours: line(saved?.exceptions?.[day.key]) || line(saved?.hours) || null }))
+export const openingHours: Row[] = dailyHours
   .reduce<{ first: (typeof days)[number]; last: (typeof days)[number]; hours: string | null }[]>((rows, day) => {
     const row = rows.at(-1)
     if (row?.hours === day.hours) row.last = day

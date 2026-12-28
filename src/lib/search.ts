@@ -1,10 +1,11 @@
 import { abbreviations } from '../content/abbreviations.ts'
-import { announcementsOn, officeToday } from '../content/announcements.ts'
+import { announcementsOn } from '../content/announcements.ts'
 import { documentLists, alwaysNeeded } from '../content/documents.ts'
 import { fees } from '../content/fees.ts'
 import { office } from '../content/office.ts'
 import { navigation, paths } from '../content/pages.ts'
 import { serviceGroups } from '../content/services.ts'
+import { officeToday } from './day.ts'
 import { fold } from './text.ts'
 
 export type SearchResult = {

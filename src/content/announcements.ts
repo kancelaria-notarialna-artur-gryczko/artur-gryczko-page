@@ -1,3 +1,4 @@
+import { nextDay } from '../lib/day.ts'
 import { t } from '../lib/text.ts'
 
 /** What Pages CMS saves (see .pages.yml), after announcementTexts.ts has converted the texts. */
@@ -38,12 +39,15 @@ const announcements: Announcement[] = Object.entries(files)
   })
   .sort((a, b) => b.from.localeCompare(a.from) || b.id.localeCompare(a.id))
 
-/** Today's date at the office, whatever the visitor's time zone (yyyy-mm-dd). */
-export function officeToday(): string {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Warsaw' }).format(new Date())
-}
-
 /** The announcements to show on the given day, newest first. */
 export function announcementsOn(today: string): Announcement[] {
   return announcements.filter(({ from, to }) => from <= today && today <= to)
+}
+
+/** The first day after the given one on which an announcement appears or disappears. */
+export function nextNewsDay(today: string): string | undefined {
+  return announcements
+    .flatMap(({ from, to }) => [from, nextDay(to)])
+    .filter((day) => day > today)
+    .sort()[0]
 }

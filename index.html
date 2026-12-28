@@ -18,11 +18,24 @@
           theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         }
         document.documentElement.dataset.theme = theme
+
+        // Hides announcements that have changed since the page was built. See src/lib/useAnnouncements.ts.
+        const { newsUntil } = document.documentElement.dataset
+        const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' })
+        if (newsUntil && today >= newsUntil) document.documentElement.dataset.oldNews = ''
       })()
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Opens the entry from the address before the first paint, so it does not slide open and push the
+      // page away. See src/components/RouteEffects.tsx.
+      ;(() => {
+        const entry = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+        if (entry?.tagName === 'DETAILS') entry.open = true
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

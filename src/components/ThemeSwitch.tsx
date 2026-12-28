@@ -18,7 +18,9 @@ export function ThemeSwitch() {
         toggleTheme({ x: left + width / 2, y: top + height / 2 })
       }}
     >
-      <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={22} />
+      {/* The stylesheet shows the right one, so it is also right before the app starts. */}
+      <Icon name="moon" size={22} />
+      <Icon name="sun" size={22} />
     </button>
   )
 }

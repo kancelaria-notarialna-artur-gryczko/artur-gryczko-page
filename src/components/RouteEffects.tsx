@@ -40,7 +40,9 @@ export function RouteEffects() {
     previousPath.current = pathname
 
     const entry = linkedEntry(hash)
-    entry?.querySelector('summary')?.focus({ preventScroll: true })
+    // Every full page load has the key "default". Firefox would then draw a frame around the entry.
+    const focusVisible = key === 'default' ? false : undefined
+    entry?.querySelector('summary')?.focus({ preventScroll: true, focusVisible })
     entry?.animate([{ backgroundColor: 'var(--highlight)' }, { backgroundColor: 'transparent' }], {
       duration: 1800,
       easing: 'ease-out',
