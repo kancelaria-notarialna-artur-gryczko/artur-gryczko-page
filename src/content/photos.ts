@@ -7,4 +7,7 @@ export type PhotoSlot = {
   file?: PhotoFile
 }
 
+/** Beside the name at the top of the home page. It only sets the mood, so screen readers skip it. */
+export const heroPhoto: PhotoSlot = { label: '', file: files.hero }
+
 export const interiorPhoto: PhotoSlot = { label: 'Wnętrze kancelarii', file: files.interior }

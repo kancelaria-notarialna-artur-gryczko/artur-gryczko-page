@@ -3,46 +3,37 @@
   border-bottom: 1px solid var(--line);
 }
 
-.map {
-  --office-x: 67%;
-  --office-y: 66%;
-
+/* The photo comes out of the page beside the text, with only its pale edge under the last words. */
+.hero .heroPhoto {
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 36%;
+  border-radius: 0;
+  background: none;
+  mask-image: linear-gradient(to right, transparent 3%, rgb(0 0 0 / 0.3) 15%, rgb(0 0 0 / 0.8) 27%, #000 36%);
 }
 
-/* The map comes out of the page beside the text, never under it. */
-.map > :first-child {
-  mask-image: linear-gradient(
-    to right,
-    transparent 49%,
-    rgb(0 0 0 / 0.08) 53%,
-    rgb(0 0 0 / 0.32) 58%,
-    rgb(0 0 0 / 0.68) 64%,
-    rgb(0 0 0 / 0.92) 70%,
-    #000 75%
-  );
+.heroPhoto img {
+  object-position: 75% 85%;
 }
 
-/* These names would lie where the map fades out. */
-.map [data-west] {
-  display: none;
+/* White paper would glare on a dark page. */
+:root[data-theme='dark'] .heroPhoto img {
+  filter: brightness(0.62);
 }
 
 .heroGrid {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
   gap: clamp(2.5rem, 6vw, 6rem);
   align-items: center;
   min-height: clamp(30rem, 68vh, 40rem);
   padding-block: clamp(2.5rem, 5vw, 4rem);
-  /* Clicks go through the empty column to the logo on the map. */
-  pointer-events: none;
 }
 
 .intro {
-  pointer-events: auto;
+  /* Darker than on other pages, as some of it lies on the photo. */
+  --ink-soft: color-mix(in srgb, var(--ink) 84%, var(--bg));
 }
 
 /* Both lines scale with the column, so neither of them ever wraps. */
@@ -271,18 +262,13 @@
   gap: 1rem;
 }
 
-/* The lake no longer fits with its whole name. */
-@media (max-width: 1220px) {
-  .map [data-lake] {
-    display: none;
-  }
-}
-
 @media (max-width: 1100px) {
-  .map {
-    --office-x: 74%;
-    --pin-size: 9rem;
-    --scale: 0.7;
+  .hero .heroPhoto {
+    left: 44%;
+  }
+
+  .heroPhoto img {
+    object-position: 48% 85%;
   }
 }
 
@@ -298,23 +284,11 @@
     padding-block: 1.75rem 2rem;
   }
 
-  .map {
-    --office-x: 50%;
-    --office-y: 70%;
-    --scale: 0.62;
-
+  .hero .heroPhoto {
     position: relative;
-    height: 21rem;
-  }
-
-  .map > :first-child {
+    inset: auto;
+    height: 15rem;
     mask-image: none;
-  }
-
-  /* The text comes first, then the map. */
-  .hero {
-    display: flex;
-    flex-direction: column-reverse;
   }
 
   .visitIntro {

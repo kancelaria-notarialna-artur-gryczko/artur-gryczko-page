@@ -6,7 +6,7 @@ import type { Plugin } from 'vite'
 
 const PHOTOS = 'src/content/photos.json'
 const FOLDER = 'src/content/photos'
-const WIDTHS = [640, 1280, 1920]
+const WIDTHS = [640, 1280, 1920, 2560]
 
 /**
  * Provides `virtual:photos`: the photos chosen in Pages CMS, made smaller for each screen size. This also

@@ -4,13 +4,12 @@ import { ChamberLogo } from '../components/ChamberLogo.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { MatterFinder } from '../components/MatterFinder.tsx'
 import { NotaryName } from '../components/NotaryName.tsx'
-import { OfficeMap } from '../components/OfficeMap.tsx'
 import { OpeningHours } from '../components/OpeningHours.tsx'
 import { Photo } from '../components/Photo.tsx'
 import { office } from '../content/office.ts'
 import { hoursNote } from '../content/openingHours.ts'
 import { pageMeta, paths } from '../content/pages.ts'
-import { interiorPhoto } from '../content/photos.ts'
+import { heroPhoto, interiorPhoto } from '../content/photos.ts'
 import { texts } from '../content/texts.ts'
 import { t } from '../lib/text.ts'
 import { usePageMeta } from '../lib/usePageMeta.ts'
@@ -22,7 +21,7 @@ export function HomePage() {
   return (
     <>
       <section className={styles.hero}>
-        <OfficeMap className={styles.map} />
+        <Photo photo={heroPhoto} className={styles.heroPhoto} topSizes="(max-width: 1240px) 100vw, 64vw" />
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.intro}>
             <h1>

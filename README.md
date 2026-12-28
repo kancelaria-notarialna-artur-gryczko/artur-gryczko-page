@@ -22,7 +22,7 @@ picks up changes automatically.
 - `documents-always.json`, `documents.json`: document checklists
 - `fees.json`: price list and the explanation of costs
 - `texts.json`: other texts on the pages
-- `photos.json`, `photos/`: photo of the office
+- `photos.json`, `photos/`: the two photos on the home page
 
 Only in code: names and the notary's chamber (`office.ts`), page titles and descriptions
 (`pages.ts`), headings and the privacy policy (`src/pages/`).

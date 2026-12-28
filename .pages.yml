@@ -499,7 +499,7 @@ content:
           maxlength: 250
 
   - name: photos
-    label: Zdjęcie kancelarii
+    label: Zdjęcia
     type: file
     icon: Image02
     path: src/content/photos.json
@@ -507,9 +507,15 @@ content:
       create: false
       delete: false
     fields:
+      - name: hero
+        label: Zdjęcie na górze strony głównej
+        description: Obok nazwy kancelarii. Najlepiej poziome, z tym, co najważniejsze, po prawej stronie. Zdjęcie prosto z telefonu jest w porządku, strona sama je zmniejszy.
+        type: image
+        options:
+          media: photos
       - name: interior
-        label: Wnętrze kancelarii
-        description: Pojawia się na stronie głównej, w części „O kancelarii”. Najlepiej poziome. Zdjęcie prosto z telefonu jest w porządku, strona sama je zmniejszy.
+        label: Zdjęcie w części „O kancelarii”
+        description: Niżej na stronie głównej. Najlepiej poziome. Zdjęcie prosto z telefonu jest w porządku, strona sama je zmniejszy.
         type: image
         options:
           media: photos
