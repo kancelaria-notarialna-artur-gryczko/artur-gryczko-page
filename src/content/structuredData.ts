@@ -2,6 +2,8 @@ import { office } from './office.ts'
 import { dailyHours } from './openingHours.ts'
 import { site } from './site.ts'
 
+const officialName = 'Kancelaria Notarialna w Olecku Artur Gryczko'
+
 const plain = (text: string) => text.replace(/\s/g, ' ')
 
 /** "OLECKO" becomes "Olecko". */
@@ -30,14 +32,29 @@ function hours() {
   )
 }
 
+function script(data: object): string {
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n  `
+}
+
+/** The name that Google shows above the title of a result. It reads it only from the home page. */
+export function siteData(): string {
+  return script({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: `Notariusz ${office.notary}`,
+    alternateName: officialName,
+    url: `${site.url}/`,
+  })
+}
+
 /** The office in the form that search engines read (https://schema.org/Notary). Visitors do not see it. */
 export function officeData(): string {
   const { phone, email, coordinates } = office
-  const data = {
+  return script({
     '@context': 'https://schema.org',
     '@type': 'Notary',
     '@id': `${site.url}/#kancelaria`,
-    name: 'Kancelaria Notarialna w Olecku Artur Gryczko',
+    name: officialName,
     url: `${site.url}/`,
     telephone: phone.href.replace('tel:', '') || undefined,
     email: email || undefined,
@@ -46,6 +63,5 @@ export function officeData(): string {
       ? { '@type': 'GeoCoordinates', latitude: coordinates.lat, longitude: coordinates.lng }
       : undefined,
     openingHoursSpecification: hours(),
-  }
-  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n  `
+  })
 }

@@ -95,5 +95,8 @@ The home page and the contact page also describe the office in a form that searc
 phone number, e-mail, map position and opening hours. `src/content/structuredData.ts` makes it from the same files
 as the pages, so changes in Pages CMS appear there too. Days whose hours are not times are left out.
 
+The same file gives Google the name of the site, which it shows above the title of a result (`siteData`). The
+titles are in `src/content/pages.ts`.
+
 To make Google notice the site sooner, open the property for the domain in Google Search Console, submit
 `https://agnotariusz1.pl/sitemap.xml` and request indexing of the home page.

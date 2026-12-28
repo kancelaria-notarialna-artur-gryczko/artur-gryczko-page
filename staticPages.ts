@@ -1,10 +1,9 @@
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import type { Plugin } from 'vite'
-import { office } from './src/content/office.ts'
-import { pageMeta, paths, type PageKey } from './src/content/pages.ts'
+import { fullTitle, pageMeta, paths, type PageKey } from './src/content/pages.ts'
 import { site } from './src/content/site.ts'
-import { officeData } from './src/content/structuredData.ts'
+import { officeData, siteData } from './src/content/structuredData.ts'
 
 /** Where vite.config.ts puts the app that src/prerender.tsx makes for the build. */
 export const PRERENDER_FOLDER = 'node_modules/.prerender'
@@ -62,11 +61,11 @@ export function staticPages(): Plugin {
       for (const key of pages) {
         const { title, description } = pageMeta[key]
         const content = await render(paths[key])
-        let source = withMeta(html, title ? `${title} | ${office.name}` : office.name, description)
+        let source = withMeta(html, fullTitle(title), description)
           .replace(ROOT, () => `<div id="root">${content}</div>`)
         if (newsUntil) source = source.replace('<html ', `<html data-news-until="${newsUntil}" `)
         if (pagesWithOfficeData.includes(key)) source = source.replace('</head>', () => `${officeData()}</head>`)
-        if (key === 'home') index.source = source
+        if (key === 'home') index.source = source.replace('</head>', () => `${siteData()}</head>`)
         else this.emitFile({ type: 'asset', fileName: `${paths[key].slice(1)}.html`, source })
       }
       const notFound = `${ROOT}<noscript>${await render('/404')}</noscript>`
